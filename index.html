@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kafi Money Manager</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f5b4a">
+<link rel="icon" href="icon-192.png">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6f2;--card:#fff;--ink:#17221d;--mute:#69756f;--line:#e0e5df;--g:#0f5b4a;--r:#c8372d;--y:#b7791f;--b:#2a5d9f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a16;--card:#19251f;--ink:#e8efe9;--mute:#93a39a;--line:#2a3a32;--g:#4cc2a0;--r:#ff7a6e;--y:#e5b350;--b:#7fb0ee}}
+:root[data-theme="dark"]{--bg:#111a16;--card:#19251f;--ink:#e8efe9;--mute:#93a39a;--line:#2a3a32;--g:#4cc2a0;--r:#ff7a6e;--y:#e5b350;--b:#7fb0ee}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',system-ui,sans-serif;font-size:16px;line-height:1.5}
+.w{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:19px;margin:4px 0 12px}
+.top{display:flex;gap:8px;align-items:center;justify-content:space-between}
+input,select,button{font:inherit;color:var(--ink)}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.big{background:var(--g);color:#fff;border-radius:16px;padding:18px;margin:12px 0}
+.big small{opacity:.85}
+.big b{display:block;font-size:32px;line-height:1.2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.c small{color:var(--mute);display:block}
+.c b{font-size:19px}
+.tabs{display:flex;gap:4px;margin:16px 0 8px}
+.tabs button{flex:1;white-space:nowrap;padding:9px 2px;font-size:13px;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+form{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.save{background:var(--g);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:700;cursor:pointer}
+.li{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border:0}
+.li small{color:var(--mute);display:block}
+.amt{text-align:right;white-space:nowrap;font-weight:700}
+.x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:13px;padding:0}
+.tag{font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid currentColor;margin-right:6px}
+.empty{color:var(--mute);text-align:center;padding:22px 0}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.tg{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:700}
+:root[data-theme="dark"] .big,:root[data-theme="dark"] .save{color:#06231a!important}
+#lock{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px}
+#dots{display:flex;gap:14px;margin:6px 0}#dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);display:block}#dots i.f{background:var(--ink)}
+#pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px}#pad button{height:64px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:24px;cursor:pointer}#pad button.e{visibility:hidden}
+</style>
+</head>
+<body>
+<div id="lock" hidden><div style="font-size:40px">🔒</div><b>Kafi Money Manager</b><div id="pt" style="color:var(--mute)"></div><div id="dots"><i></i><i></i><i></i><i></i></div><small id="le" style="color:var(--r);min-height:20px"></small><div id="pad"></div><button class="x" id="pc" type="button" style="font-size:16px" hidden>বাতিল</button></div>
+<div class="w">
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:6px"><button id="lg" class="tg" type="button">EN</button><button id="th" class="tg" type="button">🌙</button></div>
+  <div class="top"><h1>Kafi Money Manager</h1><div style="width:175px"><input type="month" id="mon"></div></div>
+
+  <div class="big"><small>এই মাসে হাতে আছে (বেতন − খরচ − দেশে পাঠানো)</small><b id="bal">€0</b></div>
+
+  <div class="grid">
+    <div class="c"><small>বেতন পেয়েছি</small><b id="s_sal" style="color:var(--g)">€0</b></div>
+    <div class="c"><small>খরচ</small><b id="s_exp" style="color:var(--r)">€0</b></div>
+    <div class="c"><small>দেশে পাঠিয়েছি</small><b id="s_rem" style="color:var(--b)">€0</b><small id="s_bdt"></small></div>
+    <div class="c"><small>এখনও পাইনি (সব মাস)</small><b id="s_due" style="color:var(--y)">€0</b></div>
+    <div class="c" style="grid-column:1/-1"><small>আমি দেব: পাওনাদারদের মোট বাকি (সব মাস)</small><b id="s_debt" style="color:var(--r)">€0</b></div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button data-t="salary" class="on">বেতন</button>
+    <button data-t="expense">খরচ</button>
+    <button data-t="remit">দেশে পাঠানো</button>
+    <button data-t="due">আমি পাব</button>
+    <button data-t="debt">আমি দেব</button>
+  </div>
+
+  <form id="f">
+    <div class="row"><input type="number" step="0.01" id="amt" placeholder="ইউরো (€)" required><input type="date" id="date" required></div>
+    <select id="cat"></select>
+    <input id="who" placeholder="পাওনাদারের নাম (কার কাছে দেনা)" hidden>
+    <div class="row" id="rr" hidden><input type="number" step="0.01" id="rate" placeholder="রেট (১€ = ? টাকা)"><input type="number" step="0.01" id="fee" placeholder="ফি (€)"></div>
+    <input id="nt" placeholder="নোট (ঐচ্ছিক)">
+    <button class="save" id="sv">বেতন সেভ করুন</button>
+  </form>
+
+  <h1 style="font-size:18px;margin-top:20px" id="lt">এই মাসের তালিকা</h1>
+  <div class="c" id="list"></div>
+
+  <div class="c" style="margin-top:16px"><b style="font-size:16px">Google Drive ব্যাকআপ</b>
+  <small id="st" style="margin:4px 0 10px"></small>
+  <button class="save" id="gs" type="button" style="width:100%">Google Drive সিঙ্ক</button>
+  <small style="margin-top:12px">Google Client ID (একবার বসান)</small>
+  <input id="cid" placeholder="xxxx.apps.googleusercontent.com">
+  <div class="row" style="margin-top:12px"><button class="save" id="bk" type="button">ফাইল ব্যাকআপ</button><label class="save" style="text-align:center;background:var(--b);color:#fff">ফাইল থেকে ফেরান<input type="file" id="rs" accept=".json" hidden></label></div>
+  <small style="margin-top:12px">অ্যাপ লক করতে ৪ সংখ্যার PIN</small>
+  <div style="display:grid;gap:8px;margin-top:8px"><button class="save" id="p_new" type="button" style="background:var(--ink);color:var(--bg)">PIN তৈরি করুন</button><button class="save" id="p_chg" type="button" style="background:var(--ink);color:var(--bg)" hidden>PIN বদলান</button><button class="save" id="p_off" type="button" style="background:var(--r)" hidden>PIN বন্ধ করুন</button></div></div>
+  <div class="note">হিসাব Drive-এর গোপন অ্যাপ-ফোল্ডারে থাকে, আপনার Drive-এর সাধারণ ফাইলের সাথে মেশে না।</div>
+</div>
+
+<script>
+var KEY='pt-hishab-v1', items=[], tab='salary', $=function(i){return document.getElementById(i)};
+var EN={'নতুন PIN দিন':'Enter new PIN','আবার PIN দিন':'Re-enter PIN','আবার নতুন PIN দিন':'Re-enter new PIN','দুটো PIN মেলেনি, আবার দিন':'PINs did not match, try again','PIN বন্ধ হয়েছে':'PIN lock turned off','PIN তৈরি হয়েছে':'PIN created','PIN বদলানো হয়েছে':'PIN changed','বাতিল':'Cancel','PIN তৈরি করুন':'Create PIN','PIN বদলান':'Change PIN','PIN বন্ধ করুন':'Remove PIN','অ্যাপ লক করতে ৪ সংখ্যার PIN':'4-digit PIN to lock the app','PIN দিন':'Enter PIN','খুলুন':'Unlock','ভুল PIN':'Wrong PIN','PIN লক সেট/বদলান':'Set/change PIN lock','বর্তমান PIN দিন':'Enter current PIN','নতুন PIN দিন (৪-৬ সংখ্যা)। ফাঁকা রাখলে লক বন্ধ হবে।':'Enter new PIN (4-6 digits). Leave empty to turn lock off.','PIN লক বন্ধ হয়েছে':'PIN lock turned off','PIN ৪-৬টি সংখ্যা হতে হবে':'PIN must be 4-6 digits','PIN সেট হয়েছে':'PIN set',"এই মাসে হাতে আছে (বেতন − খরচ − দেশে পাঠানো)": "In hand this month (salary − expenses − sent home)", "বেতন পেয়েছি": "Salary received", "খরচ": "Expenses", "দেশে পাঠিয়েছি": "Sent home", "এখনও পাইনি (সব মাস)": "Still to receive (all months)", "আমি দেব: পাওনাদারদের মোট বাকি (সব মাস)": "I owe: total due to creditors (all months)", "বেতন": "Salary", "দেশে পাঠানো": "Send home", "আমি পাব": "I will get", "আমি দেব": "I owe", "ইউরো (€)": "Euro (€)", "রেট (১€ = ? টাকা)": "Rate (1€ = ? Taka)", "ফি (€)": "Fee (€)", "নোট (ঐচ্ছিক)": "Note (optional)", "পাওনাদারের নাম (কার কাছে দেনা)": "Creditor name (who you owe)", "বেতন সেভ করুন": "Save salary", "খরচ সেভ করুন": "Save expense", "পাঠানো সেভ করুন": "Save transfer", "আমি পাব সেভ করুন": "Save receivable", "দেনা সেভ করুন": "Save debt", "এই মাসের তালিকা": "This month’s list", "মাসিক বেতন": "Monthly salary", "ওভারটাইম": "Overtime", "বোনাস": "Bonus", "অন্যান্য": "Other", "বাসা ভাড়া": "Rent", "খাবার": "Food", "যাতায়াত": "Transport", "মোবাইল/ইন্টারনেট": "Mobile/Internet", "কাগজপত্র/ভিসা": "Documents/Visa", "চিকিৎসা": "Medical", "ব্যাংক": "Bank", "বন্ধু/হুন্ডি": "Friend/Hundi", "বেতন বাকি": "Salary unpaid", "ওভারটাইম বাকি": "Overtime unpaid", "কেটে রেখেছে": "Withheld", "বন্ধু/আত্মীয়": "Friend/Relative", "ব্যাংক/লোন": "Bank/Loan", "দোকান/বাকি": "Shop credit", " (পেয়েছি)": " (received)", " (শোধ)": " (repaid)", "পেয়েছি ✓": "Received ✓", "মুছুন": "Delete", "শোধ দিলাম": "I repaid", "এই মাসে এখনও কিছু লেখা হয়নি। উপরের ফর্ম থেকে যোগ করুন।": "Nothing added this month yet. Use the form above.", "Google Drive ব্যাকআপ": "Google Drive backup", "Google Drive সিঙ্ক": "Sync Google Drive", "Google Client ID (একবার বসান)": "Google Client ID (enter once)", "ফাইল ব্যাকআপ": "File backup", "ফাইল থেকে ফেরান": "Restore from file", "হিসাব Drive-এর গোপন অ্যাপ-ফোল্ডারে থাকে, আপনার Drive-এর সাধারণ ফাইলের সাথে মেশে না।": "Data is kept in a hidden app folder in your Drive, separate from your normal files.", "ব্যাকআপ": "Backup", "ব্যাকআপ ফাইল নিন": "Download backup file", "ব্যাকআপ ফাইল সেভ করার সময় Google Drive বেছে নিন।": "Choose Google Drive when saving the backup file.", "Claude-এ লগইন থাকলে হিসাব আপনার অ্যাকাউন্টে প্রাইভেট ক্লাউডে সেভ হয়। না থাকলে শুধু এই ফোনে থাকে, তাই নিয়মিত ব্যাকআপ নিন।": "If you are logged in to Claude, data is saved privately to your account. Otherwise it stays on this phone only, so back up regularly.", "শুধু এই ফোনে সেভ আছে": "Saved on this phone only", "Drive সিঙ্ক বাকি — উপরের বাটন চাপুন": "Drive sync pending — tap the button above", "সিঙ্ক হচ্ছে…": "Syncing…", "✓ Google Drive-এ সেভ হয়েছে": "✓ Saved to Google Drive", "সিঙ্ক হয়নি। ইন্টারনেট দেখে আবার বাটন চাপুন": "Sync failed. Check internet and tap again", "সাইন ইন হয়নি": "Sign-in failed", "Client ID সেভ হয়েছে। এবার সিঙ্ক বাটন চাপুন": "Client ID saved. Now tap Sync.", "Drive-এ সেভ করতে সিঙ্ক বাটন চাপুন": "Tap Sync to save to Drive", "✓ ক্লাউডে সেভ হয়েছে": "✓ Saved to cloud", "শুধু এই ফোনে সেভ আছে (ক্লাউড বন্ধ)": "Saved on this phone only (cloud off)", "ব্যাকআপ কপি হয়েছে। কোথাও পেস্ট করে রাখুন।": "Backup copied. Paste it somewhere safe.", "মুছে ফেলবেন?": "Delete this?", "আগে Google Client ID বসান": "Enter Google Client ID first", "ইন্টারনেট দরকার": "Internet required", "হিসাব ফিরিয়ে আনা হয়েছে": "Data restored", "ফাইলটি ঠিক নেই": "Invalid file", "কত শোধ করলেন?": "How much did you repay?", "টাকা পেয়েছে ": "Received ", "রেট ": "Rate ", "ফি ": "Fee ", "শোধ ": "Repaid ", "বাকি ": "Left "},lang=localStorage.getItem('pt-lang')||'bn';
+function tx(s){return lang==='en'&&EN[s]!==undefined?EN[s]:s}
+var _al=window.alert,_cf=window.confirm;window.alert=function(m){_al(tx(m))};window.confirm=function(m){return _cf(tx(m))};
+function applyLang(){
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,L=[];
+  while(n=w.nextNode())L.push(n);
+  L.forEach(function(n){
+    if(n.parentNode.tagName==='SCRIPT')return;
+    if(n.__bn===undefined)n.__bn=n.nodeValue;
+    var k=n.__bn.trim();
+    if(EN[k]!==undefined)n.nodeValue=lang==='en'?n.__bn.replace(k,EN[k]):n.__bn;
+  });
+  document.querySelectorAll('[placeholder]').forEach(function(e){if(e.__ph===undefined)e.__ph=e.placeholder;e.placeholder=tx(e.__ph)});
+  document.documentElement.lang=lang;
+  $('lg').textContent=lang==='bn'?'EN':'বাংলা';
+}
+function effDark(){var t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('pt-theme',t)}catch(e){}$('th').textContent=t==='dark'?'☀️':'🌙'}
+$('th').onclick=function(){setTheme(effDark()?'light':'dark')};
+setTheme(localStorage.getItem('pt-theme')||(effDark()?'dark':'light'));
+$('lg').onclick=function(){lang=lang==='bn'?'en':'bn';localStorage.setItem('pt-lang',lang);render();setTab(tab);setStatus(lastSt)};
+var gone=[],cloud=null,tmr=null;
+try{var p=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(p))items=p;else{items=p.items||[];gone=p.del||[]}}catch(e){items=[];gone=[]}
+var cats={salary:['মাসিক বেতন','ওভারটাইম','বোনাস','অন্যান্য'],expense:['বাসা ভাড়া','খাবার','যাতায়াত','মোবাইল/ইন্টারনেট','কাগজপত্র/ভিসা','চিকিৎসা','অন্যান্য'],remit:['ব্যাংক','Wise','Western Union','বন্ধু/হুন্ডি','অন্যান্য'],due:['বেতন বাকি','ওভারটাইম বাকি','কেটে রেখেছে','অন্যান্য'],debt:['বন্ধু/আত্মীয়','ব্যাংক/লোন','দোকান/বাকি','অন্যান্য']};
+var btn={salary:'বেতন সেভ করুন',expense:'খরচ সেভ করুন',remit:'পাঠানো সেভ করুন',due:'আমি পাব সেভ করুন',debt:'দেনা সেভ করুন'};
+var lbl={salary:'বেতন',expense:'খরচ',remit:'দেশে পাঠানো',due:'আমি পাব',debt:'আমি দেব'};
+var color={salary:'var(--g)',expense:'var(--r)',remit:'var(--b)',due:'var(--y)',debt:'var(--r)'};
+var CID=localStorage.getItem('pt-cid')||'',tok=null,tokExp=0,dirty=false,fileId=null;
+var lastSt='';function setStatus(t){lastSt=t;$('st').textContent=tx(t)}
+function pack(){return JSON.stringify({items:items,del:gone})}
+function ok(){return tok&&Date.now()<tokExp}
+function save(){try{localStorage.setItem(KEY,pack())}catch(e){}dirty=true;schedule()}
+function merge(o){
+  var g={};gone.concat(o.del||[]).forEach(function(i){g[i]=1});gone=Object.keys(g).map(Number);
+  var m={};items.concat(o.items||[]).forEach(function(i){if(g[i.id])return;var x=m[i.id];if(!x||(i.paid&&!x.paid)||((i.back||0)>(x.back||0)))m[i.id]=i});
+  items=Object.keys(m).map(function(k){return m[k]});
+}
+function schedule(){
+  if(!CID){setStatus('শুধু এই ফোনে সেভ আছে');return}
+  if(!ok()){setStatus('Drive সিঙ্ক বাকি — উপরের বাটন চাপুন');return}
+  clearTimeout(tmr);tmr=setTimeout(sync,800);
+}
+function api(u,o){o=o||{};o.headers=Object.assign({Authorization:'Bearer '+tok},o.headers||{});return fetch(u,o).then(function(r){if(!r.ok)throw new Error(r.status);return r})}
+function sync(){
+  setStatus('সিঙ্ক হচ্ছে…');
+  var q=encodeURIComponent("name='hishab.json'");
+  return api('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q='+q).then(function(r){return r.json()}).then(function(j){
+    fileId=j.files&&j.files[0]?j.files[0].id:null;
+    if(!fileId)return;
+    return api('https://www.googleapis.com/drive/v3/files/'+fileId+'?alt=media').then(function(r){return r.json()}).then(merge);
+  }).then(function(){
+    try{localStorage.setItem(KEY,pack())}catch(e){}
+    render();
+    var meta={name:'hishab.json'};if(!fileId)meta.parents=['appDataFolder'];
+    var b='ptb',body='--'+b+'\r\nContent-Type: application/json\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+b+'\r\nContent-Type: application/json\r\n\r\n'+pack()+'\r\n--'+b+'--';
+    return api('https://www.googleapis.com/upload/drive/v3/files'+(fileId?'/'+fileId:'')+'?uploadType=multipart',{method:fileId?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:body});
+  }).then(function(){dirty=false;setStatus('✓ Google Drive-এ সেভ হয়েছে')}).catch(function(){setStatus('সিঙ্ক হয়নি। ইন্টারনেট দেখে আবার বাটন চাপুন')});
+}
+function signin(){
+  if(!CID){alert('আগে Google Client ID বসান');return}
+  if(!window.google||!google.accounts){alert('ইন্টারনেট দরকার');return}
+  google.accounts.oauth2.initTokenClient({client_id:CID,scope:'https://www.googleapis.com/auth/drive.appdata',callback:function(r){
+    if(r.access_token){tok=r.access_token;tokExp=Date.now()+(r.expires_in-60)*1000;sync()}else setStatus('সাইন ইন হয়নি')
+  }}).requestAccessToken({prompt:''});
+}
+$('gs').onclick=function(){ok()?sync():signin()};
+$('cid').value=CID;
+$('cid').onchange=function(){CID=this.value.trim();localStorage.setItem('pt-cid',CID);setStatus('Client ID সেভ হয়েছে। এবার সিঙ্ক বাটন চাপুন')};
+$('bk').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({items:items,del:gone},null,1)],{type:'application/json'}));a.download='portugal-hishab-'+today+'.json';document.body.appendChild(a);a.click();a.remove()};
+$('rs').onchange=function(e){
+  var f=e.target.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){try{merge(JSON.parse(r.result));save();render();alert('হিসাব ফিরিয়ে আনা হয়েছে')}catch(x){alert('ফাইলটি ঠিক নেই')}};
+  r.readAsText(f);e.target.value='';
+};
+setStatus(CID?'Drive-এ সেভ করতে সিঙ্ক বাটন চাপুন':'শুধু এই ফোনে সেভ আছে');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+function eur(n){return '€'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function bdt(n){return '৳'+Math.round(n).toLocaleString('en-IN')}
+var today=new Date().toISOString().slice(0,10);
+$('mon').value=today.slice(0,7); $('date').value=today;
+
+function setTab(t){
+  tab=t;
+  document.querySelectorAll('#tabs button').forEach(function(b){b.className=b.dataset.t===t?'on':''});
+  $('cat').innerHTML=cats[t].map(function(c){return '<option value="'+c+'">'+c+'</option>'}).join('');
+  $('rr').hidden=t!=='remit';$('who').hidden=t!=='debt'; $('sv').textContent=btn[t];
+}
+$('tabs').onclick=function(e){if(e.target.dataset.t)setTab(e.target.dataset.t)};
+
+$('f').onsubmit=function(e){
+  e.preventDefault();
+  var it={id:Date.now(),type:tab,amt:+$('amt').value,date:$('date').value,cat:$('cat').value,note:$('nt').value.trim()};
+  if(tab==='remit'){it.rate=+$('rate').value||0;it.fee=+$('fee').value||0}
+  if(tab==='due')it.paid=false;
+  if(tab==='debt'){it.who=$('who').value.trim();it.back=0}
+  items.push(it); save();
+  $('amt').value='';$('nt').value='';$('fee').value='';$('who').value='';
+  $('mon').value=it.date.slice(0,7); render();
+};
+$('mon').onchange=render;
+$('list').onclick=function(e){
+  var id=+e.target.dataset.id; if(!id)return;
+  if(e.target.dataset.a==='del'){if(!confirm('মুছে ফেলবেন?'))return;gone.push(id);items=items.filter(function(i){return i.id!==id})}
+  if(e.target.dataset.a==='pay'){var it=items.filter(function(i){return i.id===id})[0],left=it.amt-(it.back||0),v=prompt(tx('কত শোধ করলেন?')+' (€'+left+')',left);if(v===null)return;v=+v;if(!(v>0))return;it.back=Math.min(it.amt,(it.back||0)+v)}
+  if(e.target.dataset.a==='paid'){items.forEach(function(i){if(i.id===id)i.paid=true})}
+  save();render();
+};
+
+function render(){
+  var m=$('mon').value, mi=items.filter(function(i){return i.date.slice(0,7)===m});
+  var sum=function(t){return mi.filter(function(i){return i.type===t}).reduce(function(a,i){return a+i.amt},0)};
+  var rem=mi.filter(function(i){return i.type==='remit'});
+  var remEur=rem.reduce(function(a,i){return a+i.amt+i.fee},0);
+  var remBdt=rem.reduce(function(a,i){return a+i.amt*i.rate},0);
+  var sal=sum('salary'), exp=sum('expense');
+  var due=items.filter(function(i){return i.type==='due'&&!i.paid}).reduce(function(a,i){return a+i.amt},0);
+  var bal=sal-exp-remEur;
+  $('bal').textContent=eur(bal); 
+  $('s_sal').textContent=eur(sal); $('s_exp').textContent=eur(exp);
+  $('s_rem').textContent=eur(remEur); $('s_bdt').textContent=remBdt?tx('টাকা পেয়েছে ')+bdt(remBdt):'';
+  $('s_due').textContent=eur(due);
+  $('s_debt').textContent=eur(items.filter(function(i){return i.type==='debt'}).reduce(function(a,i){return a+i.amt-(i.back||0)},0));
+  var showList=mi.slice();
+  items.forEach(function(i){if((i.type==='due'&&!i.paid||i.type==='debt'&&(i.back||0)<i.amt)&&i.date.slice(0,7)!==m)showList.push(i)});
+  showList.sort(function(a,b){return b.date<a.date?-1:1});
+  $('list').innerHTML=showList.length?showList.map(function(i){
+    var sub=i.date+(i.note?' · '+i.note:'');
+    var extra='';
+    if(i.type==='remit'&&i.rate)extra='<small>'+tx('রেট ')+i.rate+' → '+bdt(i.amt*i.rate)+(i.fee?' ('+tx('ফি ')+'€'+i.fee+')':'')+'</small>';
+    if(i.type==='debt')extra='<small>'+tx('শোধ ')+'€'+(i.back||0)+' · '+tx('বাকি ')+'€'+(i.amt-(i.back||0))+'</small>';
+    var act=i.type==='debt'&&(i.back||0)<i.amt?'<button class="x" data-a="pay" data-id="'+i.id+'">শোধ দিলাম</button> &nbsp; ':i.type==='due'&&!i.paid?'<button class="x" data-a="paid" data-id="'+i.id+'">পেয়েছি ✓</button> &nbsp; ':'';
+    var st=i.type==='due'&&i.paid?' (পেয়েছি)':i.type==='debt'&&(i.back||0)>=i.amt?' (শোধ)':'';
+    return '<div class="li"><div><span class="tag" style="color:'+color[i.type]+'">'+tx(lbl[i.type])+tx(st)+'</span>'+(i.type==='debt'&&i.who?i.who+' · ':'')+tx(i.cat)+'<small>'+sub+'</small>'+extra+'</div><div class="amt" style="color:'+color[i.type]+'">'+eur(i.amt)+'<br>'+act+'<button class="x" data-a="del" data-id="'+i.id+'">মুছুন</button></div></div>';
+  }).join(''):'<div class="empty">এই মাসে এখনও কিছু লেখা হয়নি। উপরের ফর্ম থেকে যোগ করুন।</div>';
+}
+function h(s){var a=0xdeadbeef,b=0x41c6ce57;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)}
+function hp(p){return h('kafi:'+p)}
+var PK='pt-pin',pm=null,pst=0,pbuf='',pnew='';
+function pinSet(){return !!localStorage.getItem(PK)}
+function pmenu(){$('p_new').hidden=pinSet();$('p_chg').hidden=!pinSet();$('p_off').hidden=!pinSet()}
+function pshow(mode){pm=mode;pst=0;pbuf='';pnew='';$('lock').hidden=false;$('pc').hidden=mode==='unlock';$('le').textContent='';pprompt()}
+function pprompt(){
+  var m={unlock:['PIN দিন'],create:['নতুন PIN দিন','আবার PIN দিন'],change:['বর্তমান PIN দিন','নতুন PIN দিন','আবার নতুন PIN দিন'],remove:['বর্তমান PIN দিন']}[pm];
+  $('pt').textContent=tx(m[pst]);pdots();
+}
+function pdots(){var d=$('dots').children;for(var i=0;i<4;i++)d[i].className=i<pbuf.length?'f':''}
+function pkey(k){
+  if(k==='b')pbuf=pbuf.slice(0,-1);else if(pbuf.length<4)pbuf+=k;
+  $('le').textContent='';pdots();
+  if(pbuf.length===4)setTimeout(pdone,120);
+}
+function perr(t){pbuf='';$('le').textContent=tx(t);pdots()}
+function pclose(msg){$('lock').hidden=true;pmenu();alert(msg)}
+function pdone(){
+  var v=pbuf,cur=localStorage.getItem(PK);pbuf='';
+  if(pm==='unlock'){if(hp(v)===cur)$('lock').hidden=true;else perr('ভুল PIN');pdots();return}
+  if(pm==='remove'){if(hp(v)!==cur)return perr('ভুল PIN');localStorage.removeItem(PK);return pclose('PIN বন্ধ হয়েছে')}
+  if(pm==='change'&&pst===0){if(hp(v)!==cur)return perr('ভুল PIN');pst=1;pprompt();return}
+  var ns=pm==='create'?0:1;
+  if(pst===ns){pnew=v;pst++;pprompt();return}
+  if(v!==pnew){pst=ns;pnew='';pprompt();return perr('দুটো PIN মেলেনি, আবার দিন')}
+  localStorage.setItem(PK,hp(v));pclose(pm==='create'?'PIN তৈরি হয়েছে':'PIN বদলানো হয়েছে');
+}
+['1','2','3','4','5','6','7','8','9','','0','b'].forEach(function(k){var b=document.createElement('button');b.type='button';if(k==='')b.className='e';else{b.textContent=k==='b'?'⌫':k;b.onclick=function(){pkey(k)}}$('pad').appendChild(b)});
+$('p_new').onclick=function(){pshow('create')};
+$('p_chg').onclick=function(){pshow('change')};
+$('p_off').onclick=function(){pshow('remove')};
+$('pc').onclick=function(){$('lock').hidden=true};
+document.addEventListener('keydown',function(e){if($('lock').hidden)return;if(/^[0-9]$/.test(e.key))pkey(e.key);else if(e.key==='Backspace')pkey('b')});
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000&&pinSet())pshow('unlock')});
+pmenu();if(pinSet())pshow('unlock');
+var _r=render,_s=setTab;render=function(){_r();applyLang()};setTab=function(t){_s(t);applyLang()};
+setTab('salary'); render();
+</script>
+</body>
+</html>
