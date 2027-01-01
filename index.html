@@ -458,7 +458,7 @@ Object.assign(EN,{'প্রিন্ট':'Print','ব্যাকআপ':'Backu
   show(good());cid.addEventListener('change',function(){show(good())});ch.onclick=function(){show(false)};
   var ss=document.createElement('button');ss.type='button';ss.id='ss';ss.textContent=tx(lastSt);$('hd').parentNode.insertBefore(ss,$('hd').nextSibling);ss.onclick=function(){ok()?sync():signin()};
   var t=(sessionStorage.getItem('pt-tok')||'').split('|');if(t[1]>Date.now()){tok=t[0];tokExp=+t[1];sync()}
-  window.addEventListener('online',function(){if(dirty&&ok())sync()});
+  window.addEventListener('online',function(){if(ok())sync();else if(localStorage.getItem('pt-g'))setStatus('অনলাইন হয়েছে। সিঙ্ক করতে এখানে চাপ দিন')});
   applyLang();
 })();
 
@@ -754,7 +754,7 @@ Object.assign(EN,{'কত দিনের মধ্যে পরিশোধ ক
   new MutationObserver(guard).observe($('lock'),{attributes:true,attributeFilter:['hidden']});guard();
 })();
 
-Object.assign(EN,{'যোগাযোগ / অভিযোগ':'Contact / Complaint','আমাদের সাথে থাকার জন্য ধন্যবাদ':'Thank you for being with us'});
+Object.assign(EN,{'যোগাযোগ / অভিযোগ':'Contact / Complaint','অনলাইন হয়েছে। সিঙ্ক করতে এখানে চাপ দিন':'Back online. Tap here to sync','আমাদের সাথে থাকার জন্য ধন্যবাদ':'Thank you for being with us'});
 (function(){
   var TO=atob('ZW5ncmFoa2FmaUBnbWFpbC5jb20='),dr=$('dr');
   var b=document.createElement('button');b.type='button';b.className='mi';b.innerHTML='<i>📩</i><span>যোগাযোগ / অভিযোগ</span>';
