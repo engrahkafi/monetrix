@@ -154,6 +154,7 @@ body{font-family:'Inter','Hind Siliguri',system-ui,sans-serif}
 #stb{margin:0 0 10px;padding-left:12px;border-left:3px solid #d00000}
 #stb[hidden]{display:none}
 button.x.rcb{display:inline-flex;align-items:center;gap:6px;margin:4px 2px;padding:6px 14px;border-radius:8px;background:#23085a;color:#fff;font-size:13px;font-weight:700;text-decoration:none}
+.li:has(>.acts){flex-wrap:wrap}.li:has(>.acts)>div:first-child{flex:1 1 0;min-width:0}.acts{flex:0 0 100%;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;margin-top:8px}.acts .x{margin:0}
 </style>
 </head>
 <body>
@@ -480,7 +481,7 @@ function render(){
     if(i.type==='debt')extra='<small>'+tx('শোধ ')+'€'+(i.back||0)+' · '+tx('বাকি ')+'€'+(i.amt-(i.back||0))+'</small>';
     var act=i.type==='debt'&&(i.back||0)<i.amt?'<button class="x" data-a="pay" data-id="'+i.id+'">শোধ দিলাম</button> &nbsp; ':i.type==='due'&&!i.paid?'<button class="x" data-a="paid" data-id="'+i.id+'">পেয়েছি ✓</button> &nbsp; ':'';
     var st=i.type==='due'&&i.paid?' (পরিশোধ)':i.type==='debt'&&(i.back||0)>=i.amt?' (পরিশোধ)':'';
-    return '<div class="li"><div><span class="tag" style="color:'+color[i.type]+'">'+tx(lbl[i.type])+tx(st)+'</span>'+(i.who?'<b class="'+(done?'done':'')+'">'+esc(i.who)+'</b> · ':'')+tx(i.cat)+'<small>'+sub+'</small>'+pmTags(i)+extra+'<small>🕒 '+stamp(i)+'</small></div><div class="amt" style="color:'+color[i.type]+'">'+sign(i.type)+eur(i.amt)+'<br>'+'<button type="button" class="x rcb" data-rc="'+i.id+'"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M10 3h4v8h4l-6 6-6-6h4zM5 19h14v2.5H5z"/></svg>'+(lang==='bn'?'রসিদ':lang==='pt'?'Recibo':'Receipt')+'</button> &nbsp; '+act+'<button class="x" data-a="edit" data-id="'+i.id+'">'+tx('এডিট')+'</button> &nbsp; <button class="x" data-a="del" data-id="'+i.id+'">মুছুন</button></div></div>';
+    return '<div class="li"><div><span class="tag" style="color:'+color[i.type]+'">'+tx(lbl[i.type])+tx(st)+'</span>'+(i.who?'<b class="'+(done?'done':'')+'">'+esc(i.who)+'</b> · ':'')+tx(i.cat)+'<small>'+sub+'</small>'+pmTags(i)+extra+'<small>🕒 '+stamp(i)+'</small></div><div class="amt" style="color:'+color[i.type]+'">'+sign(i.type)+eur(i.amt)+'</div><div class="acts">'+'<button type="button" class="x rcb" data-rc="'+i.id+'"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M10 3h4v8h4l-6 6-6-6h4zM5 19h14v2.5H5z"/></svg>'+(lang==='bn'?'রসিদ':lang==='pt'?'Recibo':'Receipt')+'</button> &nbsp; '+act+'<button class="x" data-a="edit" data-id="'+i.id+'">'+tx('এডিট')+'</button> &nbsp; <button class="x" data-a="del" data-id="'+i.id+'">মুছুন</button></div></div>';
   }).join(''):'<div class="empty">এই মাসে এখনও কিছু লেখা হয়নি। উপরের ফর্ম থেকে যোগ করুন।</div>';
 }
 function h(s){var a=0xdeadbeef,b=0x41c6ce57;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)}
@@ -599,7 +600,7 @@ Object.assign(EN,{"হিস্টরি": "History", "নাইট মোড": 
     $('hs').innerHTML=Object.keys(sum).map(function(k){return '<div class="li"><span>'+tx(lbl[k])+'</span><b style="color:'+color[k]+'">'+sign(k)+eur(sum[k])+'</b></div>'}).join('')||'<div class="empty">'+tx('এই সময়ে কোনো হিসাব নেই')+'</div>';
     Object.keys(PAY).forEach(function(k){var t=r.reduce(function(a,i){return a+(i.type==='expense'&&i.pm===k?i.amt:0)},0);if(t)$('hs').innerHTML+='<div class="li"><span><span>'+tx('খরচ')+'</span> · <span>'+tx(PAY[k])+'</span></span><b style="color:var(--out)">'+eur(t)+'</b></div>'});
     $('hl').hidden=!r.length;
-    $('hl').innerHTML=r.map(function(i){return '<div class="li"><div>'+tx(lbl[i.type])+' · '+tx(i.cat)+(i.who?' · '+esc(i.who):'')+'<small>'+i.date+(i.note?' · '+esc(i.note):'')+' '+state(i)+'</small>'+pmTags(i)+'<small>🕒 '+stamp(i)+'</small></div><div class="amt" style="color:'+color[i.type]+'">'+sign(i.type)+eur(i.amt)+'<br>'+'<button type="button" class="x rcb" data-rc="'+i.id+'"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M10 3h4v8h4l-6 6-6-6h4zM5 19h14v2.5H5z"/></svg>'+(lang==='bn'?'রসিদ':lang==='pt'?'Recibo':'Receipt')+'</button></div></div>'}).join('');
+    $('hl').innerHTML=r.map(function(i){return '<div class="li"><div>'+tx(lbl[i.type])+' · '+tx(i.cat)+(i.who?' · '+esc(i.who):'')+'<small>'+i.date+(i.note?' · '+esc(i.note):'')+' '+state(i)+'</small>'+pmTags(i)+'<small>🕒 '+stamp(i)+'</small></div><div class="amt" style="color:'+color[i.type]+'">'+sign(i.type)+eur(i.amt)+'</div><div class="acts">'+'<button type="button" class="x rcb" data-rc="'+i.id+'"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M10 3h4v8h4l-6 6-6-6h4zM5 19h14v2.5H5z"/></svg>'+(lang==='bn'?'রসিদ':lang==='pt'?'Recibo':'Receipt')+'</button></div></div>'}).join('');
     applyLang();
   }
   $('ht').onchange=$('h1d').onchange=$('h2d').onchange=show;
