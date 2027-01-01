@@ -634,7 +634,7 @@ Object.assign(EN,{'ফিঙ্গারপ্রিন্ট / ফেস লক
   }
   t.onclick=function(){
     if(localStorage.getItem(K)){localStorage.removeItem(K);draw();return}
-    navigator.credentials.create({publicKey:{challenge:rnd(),rp:{name:'MONETRIX'},user:{id:rnd(),name:'kafi',displayName:'MONETRIX'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}}).then(function(c){
+    navigator.credentials.create({publicKey:{challenge:rnd(),rp:{name:'MONETRIX'},user:{id:rnd(),name:'MONETRIX',displayName:'MONETRIX'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}}).then(function(c){
       localStorage.setItem(K,btoa(String.fromCharCode.apply(null,new Uint8Array(c.rawId))));draw();alert('ফিঙ্গারপ্রিন্ট / ফেস লক চালু হয়েছে');
     }).catch(function(){alert('চালু হয়নি। ফোনে ফিঙ্গারপ্রিন্ট বা ফেস লক সেট আছে কি দেখুন')});
   };
