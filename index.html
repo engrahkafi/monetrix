@@ -161,7 +161,15 @@ body{font-family:'Inter','Hind Siliguri',system-ui,sans-serif}
   <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:6px"><button id="lg" class="tg" type="button">EN</button><button id="th" class="tg" type="button">🌙</button></div>
   <div class="top"><h1>Monetrix<small class="tl">Smart Money Manager</small></h1><div style="width:175px"><input type="month" id="mon"></div></div>
 
-  <div class="big"><small>এই মাসে হাতে আছে (আয় − খরচ − দেশে পাঠানো)</small><b id="bal">€0</b></div>
+  <div class="big"><small>মেইন ব্যালেন্স: এই মাসে হাতে আছে</small><b id="bal">€0</b></div>
+
+  <div id="ccbox" style="margin:8px 0;padding:10px 14px;border-radius:14px;color:#fff;background:#2e1065">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-weight:700;font-size:13px">💳 ক্রেডিট ব্যালেন্স</span><button type="button" id="ccset" style="background:#ffffff22;color:#fff;border:1px solid #ffffff66;border-radius:99px;padding:2px 10px;font:inherit;font-size:12px">লিমিট বসান</button></div>
+    <div style="display:flex;align-items:baseline;gap:8px;margin-top:4px"><b id="ccav" style="font-size:24px">—</b><span style="font-size:11px;opacity:.8">কার্ডে খরচ করা যাবে</span></div>
+    <div style="height:4px;border-radius:9px;background:#ffffff30;margin:6px 0;overflow:hidden"><div id="ccbar" style="height:4px;width:0;background:#fff;border-radius:9px"></div></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;font-size:12px"><div><span style="opacity:.8">বাকি বিল</span> <b id="ccow">€0</b></div><div><span style="opacity:.8">মোট লিমিট</span> <b id="cclm">—</b></div></div>
+    <button type="button" id="ccpayb" style="width:100%;margin-top:8px;min-height:36px;border:0;border-radius:10px;background:#fff;color:#2e1065;font:inherit;font-weight:700;cursor:pointer">বিল পরিশোধ করুন</button>
+  </div>
 
   <div class="grid">
     <div class="c"><small>মোট আয়</small><b id="s_sal" style="color:var(--g)">€0</b></div>
@@ -172,18 +180,19 @@ body{font-family:'Inter','Hind Siliguri',system-ui,sans-serif}
   </div>
 
   <div class="tabs" id="tabs">
-    <button data-t="salary" class="on">আয়</button>
-    <button data-t="expense">খরচ</button>
+    <button data-t="expense" class="on">খরচ</button>
     <button data-t="remit">দেশে পাঠানো</button>
     <button data-t="due">পাওনা</button>
-    <button data-t="debt">দেনা</button>
-  </div>
+    <button data-t="debt">দেনা</button><button data-t="salary" >আয়</button></div>
 
   <form id="f">
     <div class="row"><input type="number" step="0.01" min="0.01" id="amt" placeholder="ইউরো (€)" required><input type="date" id="date" required></div>
     <select id="cat"></select>
     <input id="who" list="names" autocomplete="off" placeholder="নাম লিখুন বা বেছে নিন" hidden><datalist id="names"></datalist>
     <div class="row" id="rr" hidden><input type="number" step="0.01" min="0" id="rate" placeholder="রেট (১€ = ? টাকা)"><input type="number" step="0.01" min="0" id="fee" placeholder="ফি (€)"></div>
+    <select id="btp" aria-label="বিলের ধরন"><option value="">সাধারণ খরচ (রিমাইন্ডার নেই)</option><option value="pre">প্রিপেইড (রিমাইন্ডার নেই)</option><option value="post">পোস্টপেইড (৩০ দিন)</option><option value="d7">সাপ্তাহিক (৭ দিন)</option><option value="d15">পাক্ষিক (১৫ দিন)</option><option value="month">মাসিক (৩০ দিন)</option><option value="d60">দ্বিমাসিক (৬০ দিন)</option><option value="d90">ত্রৈমাসিক (৯০ দিন)</option><option value="d180">ষাণ্মাসিক (১৮০ দিন)</option><option value="year">বাৎসরিক (৩৬৫ দিন)</option><option value="custom">নিজে দিন লিখুন</option></select>
+    <input type="number" id="bdy" min="1" max="3650" step="1" inputmode="numeric" placeholder="কত দিনের মেয়াদ" hidden>
+    <select id="pmt" aria-label="পেমেন্ট মাধ্যম"></select>
     <input id="nt" placeholder="নোট (ঐচ্ছিক)">
     <button class="save" id="sv">আয় সেভ করুন</button>
   </form>
@@ -192,20 +201,20 @@ body{font-family:'Inter','Hind Siliguri',system-ui,sans-serif}
   <h1 style="font-size:18px;margin-top:20px" id="lt">এই মাসের তালিকা</h1>
   <div class="c" id="list"></div>
 
-  <div class="c" style="margin-top:16px"><b style="font-size:16px">Google Drive ব্যাকআপ</b>
+  <div class="c" style="margin-top:16px"><b style="font-size:16px">ক্লাউড ব্যাকআপ</b>
   <small id="st" style="margin:4px 0 10px"></small>
-  <button class="save" id="gs" type="button" style="width:100%">Google Drive সিঙ্ক</button>
-  <small style="margin-top:12px">Google Client ID (একবার বসান)</small>
+  <button class="save" id="gs" type="button" style="width:100%">ক্লাউড সিঙ্ক</button>
+  <small style="margin-top:12px">Client ID (একবার বসান)</small>
   <input id="cid" placeholder="xxxx.apps.googleusercontent.com">
   <div class="row" style="margin-top:12px"><button class="save" id="bk" type="button">ফাইল ব্যাকআপ</button><label class="save" style="text-align:center;background:var(--b);color:#fff">ফাইল থেকে ফেরান<input type="file" id="rs" accept=".json" hidden></label></div>
   <small style="margin-top:12px">অ্যাপ লক করতে ৪ সংখ্যার PIN</small>
   <div style="display:grid;gap:8px;margin-top:8px"><button class="save" id="p_new" type="button" style="background:var(--ink);color:var(--bg)">PIN তৈরি করুন</button><button class="save" id="p_chg" type="button" style="background:var(--ink);color:var(--bg)" hidden>PIN বদলান</button><button class="save" id="p_off" type="button" style="background:var(--r)" hidden>PIN বন্ধ করুন</button></div></div>
-  <div class="note">হিসাব Drive-এর গোপন অ্যাপ-ফোল্ডারে থাকে, আপনার Drive-এর সাধারণ ফাইলের সাথে মেশে না।</div>
+  <div class="note">হিসাব ক্লাউডের গোপন অ্যাপ-ফোল্ডারে থাকে, আপনার ক্লাউডের সাধারণ ফাইলের সাথে মেশে না।</div>
 </div>
 
 <script>
 var KEY='pt-hishab-v1', items=[], tab='salary', $=function(i){return document.getElementById(i)};
-var EN={'নতুন PIN দিন':'Enter new PIN','আবার PIN দিন':'Re-enter PIN','আবার নতুন PIN দিন':'Re-enter new PIN','দুটো PIN মেলেনি, আবার দিন':'PINs did not match, try again','PIN বন্ধ হয়েছে':'PIN lock turned off','PIN তৈরি হয়েছে':'PIN created','PIN বদলানো হয়েছে':'PIN changed','বাতিল':'Cancel','PIN তৈরি করুন':'Create PIN','PIN বদলান':'Change PIN','PIN বন্ধ করুন':'Remove PIN','অ্যাপ লক করতে ৪ সংখ্যার PIN':'4-digit PIN to lock the app','PIN দিন':'Enter PIN','খুলুন':'Unlock','ভুল PIN':'Wrong PIN','PIN লক সেট/বদলান':'Set/change PIN lock','বর্তমান PIN দিন':'Enter current PIN','নতুন PIN দিন (৪-৬ সংখ্যা)। ফাঁকা রাখলে লক বন্ধ হবে।':'Enter new PIN (4-6 digits). Leave empty to turn lock off.','PIN লক বন্ধ হয়েছে':'PIN lock turned off','PIN ৪-৬টি সংখ্যা হতে হবে':'PIN must be 4-6 digits','PIN সেট হয়েছে':'PIN set',"এই মাসে হাতে আছে (আয় − খরচ − দেশে পাঠানো)": "In hand this month (income − expenses − sent home)", "মোট আয়": "Total income", "খরচ": "Expenses", "দেশে পাঠিয়েছি": "Sent home", "এখনও পাইনি (সব মাস)": "Still to receive (all months)", "আমি দেব: পাওনাদারদের মোট বাকি (সব মাস)": "I owe: total due to creditors (all months)", "আয়": "Income", "বেতন": "Salary", "দেশে পাঠানো": "Send home", "আমি পাব": "I will get", "আমি দেব": "I owe", "ইউরো (€)": "Euro (€)", "রেট (১€ = ? টাকা)": "Rate (1€ = ? Taka)", "ফি (€)": "Fee (€)", "নোট (ঐচ্ছিক)": "Note (optional)", "পাওনাদারের নাম (কার কাছে দেনা)": "Creditor name (who you owe)", "আয় সেভ করুন": "Save income", "খরচ সেভ করুন": "Save expense", "পাঠানো সেভ করুন": "Save transfer", "আমি পাব সেভ করুন": "Save receivable", "দেনা সেভ করুন": "Save debt", "এই মাসের তালিকা": "This month’s list", "মাসিক বেতন": "Monthly salary", "ওভারটাইম": "Overtime", "বোনাস": "Bonus", "অন্যান্য": "Other", "বাসা ভাড়া": "Rent", "খাবার": "Food", "যাতায়াত": "Transport", "মোবাইল/ইন্টারনেট": "Mobile/Internet", "কাগজপত্র/ভিসা": "Documents/Visa", "চিকিৎসা": "Medical", "ব্যাংক": "Bank", "বন্ধু/হুন্ডি": "Friend/Hundi", "বেতন বাকি": "Salary unpaid", "ওভারটাইম বাকি": "Overtime unpaid", "কেটে রেখেছে": "Withheld", "বন্ধু/আত্মীয়": "Friend/Relative", "ব্যাংক/লোন": "Bank/Loan", "দোকান/বাকি": "Shop credit", " (পেয়েছি)": " (received)", " (শোধ)": " (repaid)", "পেয়েছি ✓": "Received ✓", "মুছুন": "Delete", "শোধ দিলাম": "I repaid", "এই মাসে এখনও কিছু লেখা হয়নি। উপরের ফর্ম থেকে যোগ করুন।": "Nothing added this month yet. Use the form above.", "Google Drive ব্যাকআপ": "Google Drive backup", "Google Drive সিঙ্ক": "Sync Google Drive", "Google Client ID (একবার বসান)": "Google Client ID (enter once)", "ফাইল ব্যাকআপ": "File backup", "ফাইল থেকে ফেরান": "Restore from file", "হিসাব Drive-এর গোপন অ্যাপ-ফোল্ডারে থাকে, আপনার Drive-এর সাধারণ ফাইলের সাথে মেশে না।": "Data is kept in a hidden app folder in your Drive, separate from your normal files.", "ব্যাকআপ": "Backup", "ব্যাকআপ ফাইল নিন": "Download backup file", "ব্যাকআপ ফাইল সেভ করার সময় Google Drive বেছে নিন।": "Choose Google Drive when saving the backup file.", "Claude-এ লগইন থাকলে হিসাব আপনার অ্যাকাউন্টে প্রাইভেট ক্লাউডে সেভ হয়। না থাকলে শুধু এই ফোনে থাকে, তাই নিয়মিত ব্যাকআপ নিন।": "If you are logged in to Claude, data is saved privately to your account. Otherwise it stays on this phone only, so back up regularly.", "শুধু এই ফোনে সেভ আছে": "Saved on this phone only", "Drive সিঙ্ক বাকি — উপরের বাটন চাপুন": "Drive sync pending — tap the button above", "সিঙ্ক হচ্ছে…": "Syncing…", "✓ Google Drive-এ সেভ হয়েছে": "✓ Saved to Google Drive", "সিঙ্ক হয়নি। ইন্টারনেট দেখে আবার বাটন চাপুন": "Sync failed. Check internet and tap again", "সাইন ইন হয়নি": "Sign-in failed", "Client ID সেভ হয়েছে। এবার সিঙ্ক বাটন চাপুন": "Client ID saved. Now tap Sync.", "Drive-এ সেভ করতে সিঙ্ক বাটন চাপুন": "Tap Sync to save to Drive", "✓ ক্লাউডে সেভ হয়েছে": "✓ Saved to cloud", "শুধু এই ফোনে সেভ আছে (ক্লাউড বন্ধ)": "Saved on this phone only (cloud off)", "ব্যাকআপ কপি হয়েছে। কোথাও পেস্ট করে রাখুন।": "Backup copied. Paste it somewhere safe.", "মুছে ফেলবেন?": "Delete this?", "আগে Google Client ID বসান": "Enter Google Client ID first", "ইন্টারনেট দরকার": "Internet required", "হিসাব ফিরিয়ে আনা হয়েছে": "Data restored", "ফাইলটি ঠিক নেই": "Invalid file", "কত শোধ করলেন?": "How much did you repay?", "টাকা পেয়েছে ": "Received ", "রেট ": "Rate ", "ফি ": "Fee ", "শোধ ": "Repaid ", "বাকি ": "Left "},lang=localStorage.getItem('pt-lang')||'en';
+var EN={'নতুন PIN দিন':'Enter new PIN','আবার PIN দিন':'Re-enter PIN','আবার নতুন PIN দিন':'Re-enter new PIN','দুটো PIN মেলেনি, আবার দিন':'PINs did not match, try again','PIN বন্ধ হয়েছে':'PIN lock turned off','PIN তৈরি হয়েছে':'PIN created','PIN বদলানো হয়েছে':'PIN changed','বাতিল':'Cancel','PIN তৈরি করুন':'Create PIN','PIN বদলান':'Change PIN','PIN বন্ধ করুন':'Remove PIN','অ্যাপ লক করতে ৪ সংখ্যার PIN':'4-digit PIN to lock the app','PIN দিন':'Enter PIN','খুলুন':'Unlock','ভুল PIN':'Wrong PIN','PIN লক সেট/বদলান':'Set/change PIN lock','বর্তমান PIN দিন':'Enter current PIN','নতুন PIN দিন (৪-৬ সংখ্যা)। ফাঁকা রাখলে লক বন্ধ হবে।':'Enter new PIN (4-6 digits). Leave empty to turn lock off.','PIN লক বন্ধ হয়েছে':'PIN lock turned off','PIN ৪-৬টি সংখ্যা হতে হবে':'PIN must be 4-6 digits','PIN সেট হয়েছে':'PIN set',"এই মাসে হাতে আছে (আয় − খরচ − দেশে পাঠানো)": "In hand this month (income − expenses − sent home)", "মোট আয়": "Total income", "খরচ": "Expenses", "দেশে পাঠিয়েছি": "Sent home", "এখনও পাইনি (সব মাস)": "Still to receive (all months)", "আমি দেব: পাওনাদারদের মোট বাকি (সব মাস)": "I owe: total due to creditors (all months)", "আয়": "Income", "বেতন": "Salary", "দেশে পাঠানো": "Send home", "আমি পাব": "I will get", "আমি দেব": "I owe", "ইউরো (€)": "Euro (€)", "রেট (১€ = ? টাকা)": "Rate (1€ = ? Taka)", "ফি (€)": "Fee (€)", "নোট (ঐচ্ছিক)": "Note (optional)", "পাওনাদারের নাম (কার কাছে দেনা)": "Creditor name (who you owe)", "আয় সেভ করুন": "Save income", "খরচ সেভ করুন": "Save expense", "পাঠানো সেভ করুন": "Save transfer", "আমি পাব সেভ করুন": "Save receivable", "দেনা সেভ করুন": "Save debt", "এই মাসের তালিকা": "This month’s list", "মাসিক বেতন": "Monthly salary", "ওভারটাইম": "Overtime", "বোনাস": "Bonus", "অন্যান্য": "Other", "বাসা ভাড়া": "Rent", "খাবার": "Food", "যাতায়াত": "Transport", "মোবাইল/ইন্টারনেট": "Mobile/Internet", "কাগজপত্র/ভিসা": "Documents/Visa", "চিকিৎসা": "Medical", "ব্যাংক": "Bank", "বন্ধু/হুন্ডি": "Friend/Hundi", "বেতন বাকি": "Salary unpaid", "ওভারটাইম বাকি": "Overtime unpaid", "কেটে রেখেছে": "Withheld", "বন্ধু/আত্মীয়": "Friend/Relative", "ব্যাংক/লোন": "Bank/Loan", "দোকান/বাকি": "Shop credit", " (পেয়েছি)": " (received)", " (শোধ)": " (repaid)", "পেয়েছি ✓": "Received ✓", "মুছুন": "Delete", "শোধ দিলাম": "I repaid", "এই মাসে এখনও কিছু লেখা হয়নি। উপরের ফর্ম থেকে যোগ করুন।": "Nothing added this month yet. Use the form above.", "ক্লাউড ব্যাকআপ": "Cloud backup", "ক্লাউড সিঙ্ক": "Cloud sync", "Client ID (একবার বসান)": "Client ID (enter once)", "ফাইল ব্যাকআপ": "File backup", "ফাইল থেকে ফেরান": "Restore from file", "হিসাব ক্লাউডের গোপন অ্যাপ-ফোল্ডারে থাকে, আপনার ক্লাউডের সাধারণ ফাইলের সাথে মেশে না।": "Data is kept in a hidden app folder in your Drive, separate from your normal files.", "ব্যাকআপ": "Backup", "ব্যাকআপ ফাইল নিন": "Download backup file", "ব্যাকআপ ফাইল সেভ করার সময় ক্লাউড বেছে নিন।": "Choose cloud storage when saving the backup file.", "Claude-এ লগইন থাকলে হিসাব আপনার অ্যাকাউন্টে প্রাইভেট ক্লাউডে সেভ হয়। না থাকলে শুধু এই ফোনে থাকে, তাই নিয়মিত ব্যাকআপ নিন।": "If you are logged in to Claude, data is saved privately to your account. Otherwise it stays on this phone only, so back up regularly.", "শুধু এই ফোনে সেভ আছে": "Saved on this phone only", "সিঙ্ক বাকি — উপরের বাটন চাপুন": "Drive sync pending — tap the button above", "সিঙ্ক হচ্ছে…": "Syncing…", "✓ ক্লাউডে সেভ হয়েছে": "✓ Saved to cloud", "সিঙ্ক হয়নি। ইন্টারনেট দেখে আবার বাটন চাপুন": "Sync failed. Check internet and tap again", "সাইন ইন হয়নি": "Sign-in failed", "Client ID সেভ হয়েছে। এবার সিঙ্ক বাটন চাপুন": "Client ID saved. Now tap Sync.", "ক্লাউডে সেভ করতে সিঙ্ক বাটন চাপুন": "Tap Sync to save to Drive", "✓ ক্লাউডে সেভ হয়েছে": "✓ Saved to cloud", "শুধু এই ফোনে সেভ আছে (ক্লাউড বন্ধ)": "Saved on this phone only (cloud off)", "ব্যাকআপ কপি হয়েছে। কোথাও পেস্ট করে রাখুন।": "Backup copied. Paste it somewhere safe.", "মুছে ফেলবেন?": "Delete this?", "আগে Client ID বসান": "Enter Client ID first", "ইন্টারনেট দরকার": "Internet required", "হিসাব ফিরিয়ে আনা হয়েছে": "Data restored", "ফাইলটি ঠিক নেই": "Invalid file", "কত শোধ করলেন?": "How much did you repay?", "টাকা পেয়েছে ": "Received ", "রেট ": "Rate ", "ফি ": "Fee ", "শোধ ": "Repaid ", "বাকি ": "Left "},lang=localStorage.getItem('pt-lang')||'en';
 function tx(s){return lang!=='bn'&&EN[s]!==undefined?EN[s]:s}
 Object.assign(EN,{"বাজার/মুদি": "Groceries", "রেস্টুরেন্ট/চা-নাস্তা": "Restaurant/Snacks", "বিদ্যুৎ বিল": "Electricity", "পানির বিল": "Water", "গ্যাস বিল": "Gas", "জামাকাপড়": "Clothes", "জুতা": "Shoes", "গিফট": "Gifts", "সেলুন/প্রসাধনী": "Salon/Care", "লন্ড্রি": "Laundry", "ঘরের জিনিসপত্র": "Household", "আসবাবপত্র": "Furniture", "ইলেকট্রনিক্স": "Electronics", "ওষুধ": "Medicine", "পড়াশোনা/কোর্স": "Study/Course", "বাচ্চার খরচ": "Children", "পরিবার": "Family", "ভ্রমণ": "Travel", "বিনোদন": "Entertainment", "খেলাধুলা/জিম": "Sports/Gym", "সাবস্ক্রিপশন": "Subscriptions", "ট্যাক্স/ফি": "Tax/Fees", "ইনস্যুরেন্স": "Insurance", "মেরামত": "Repairs", "গাড়ি/তেল": "Car/Fuel", "দান/যাকাত": "Charity", "ধর্মীয় উৎসব": "Festivals", "সিগারেট": "Cigarettes", "জরিমানা": "Fines", "জরুরি খরচ": "Emergency", "পাওনা": "Owed to me", "দেনা": "I owe", "পাওনা সেভ করুন": "Save receivable", "পাওনা: মোট বাকি (সব মাস)": "Owed to me: total (all months)", "দেনা: মোট বাকি (সব মাস)": "I owe: total (all months)", "নাম লিখুন বা বেছে নিন": "Type or pick a name", " (পরিশোধ)": " (paid)", "পরিশোধ": "Paid", "নামে চাপ দিয়ে পরিশোধ করুন": "Tap a name to settle", "Client ID বদলান": "Change Client ID", "সব টাকা পেয়েছেন?": "Received the full amount?"});
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
@@ -242,15 +251,33 @@ function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.s
 $('th').onclick=function(){setTheme(effDark()?'light':'dark')};
 setTheme('light');
 $('lg').onclick=function(){lang={en:'bn',bn:'pt',pt:'en'}[lang]||'en';localStorage.setItem('pt-lang',lang);render();setTab(tab);setStatus(lastSt)};
+var PAY={cash:'ক্যাশ',debit:'ডেবিট কার্ড',credit:'ক্রেডিট কার্ড'};
+Object.assign(EN,{'ক্যাশ':'Cash','ডেবিট কার্ড':'Debit card','ক্রেডিট কার্ড':'Credit card','পেমেন্ট মাধ্যম':'Payment method'});
+function lastPm(){var v=localStorage.getItem('pt-paym');return PAY[v]?v:'cash'}
+function pmOpts(no){var l=lastPm();return Object.keys(PAY).filter(function(k){return !(no&&k==='credit')}).map(function(k){return '<option value="'+k+'"'+(k===l?' selected':'')+'>'+PAY[k]+'</option>'}).join('')}
+function paidBy(i,a,m){if(!PAY[m]||!(a>0))return;i.pb=i.pb||{};i.pb[m]=(i.pb[m]||0)+a;if(m==='credit')(i.cl=i.cl||[]).push({d:today,a:a});localStorage.setItem('pt-paym',m)}
+function pmTags(i){var h=PAY[i.pm]?'<small><span>'+tx(PAY[i.pm])+'</span></small>':'';for(var k in i.pb||{})h+='<small><span>'+tx('শোধ ')+'</span><span>'+tx(PAY[k])+'</span> '+eur(i.pb[k])+'</small>';return h}
+var BT={pre:0,post:30,month:30,d7:7,d15:15,d60:60,d90:90,d180:180,year:365,custom:0};
+Object.assign(EN,{'৭ দিন':'7 days','১৫ দিন':'15 days','৬০ দিন':'60 days','৯০ দিন':'90 days','১৮০ দিন':'180 days','নিজে দিন লিখুন':'Custom days','কত দিনের মেয়াদ':'How many days','সাধারণ খরচ (রিমাইন্ডার নেই)':'Regular expense (no reminder)','প্রিপেইড (রিমাইন্ডার নেই)':'Prepaid (no reminder)','পোস্টপেইড (৩০ দিন)':'Postpaid (30 days)','মাসিক বিল / সাবস্ক্রিপশন (৩০ দিন)':'Monthly bill / subscription (30 days)','বাৎসরিক বিল (৩৬৫ দিন)':'Yearly bill (365 days)'});
+Object.assign(EN,{'সাধারণ খরচ (রিমাইন্ডার নেই)':'Regular expense (no reminder)','প্রিপেইড (রিমাইন্ডার নেই)':'Prepaid (no reminder)','পোস্টপেইড (৩০ দিন)':'Postpaid (30 days)','সাপ্তাহিক (৭ দিন)':'Weekly (7 days)','পাক্ষিক (১৫ দিন)':'Fortnightly (15 days)','মাসিক (৩০ দিন)':'Monthly (30 days)','দ্বিমাসিক (৬০ দিন)':'Every 2 months (60 days)','ত্রৈমাসিক (৯০ দিন)':'Quarterly (90 days)','ষাণ্মাসিক (১৮০ দিন)':'Half-yearly (180 days)','বাৎসরিক (৩৬৫ দিন)':'Yearly (365 days)','নিজে দিন লিখুন':'Custom days'});
+Object.assign(EN,{'নতুন করে কত টাকা দিলেন? (€)':'How much did you pay to renew? (€)'});
+Object.assign(EN,{'💳 ক্রেডিট ব্যালেন্স':'💳 Credit balance','কার্ডে খরচ করা যাবে':'Available to spend on card','বাকি বিল':'Bill due','মোট লিমিট':'Total limit','লিমিট বসান':'Set limit'});
+function bdyShow(){var e=$('bdy'),on=!$('btp').hidden&&$('btp').value==='custom';e.hidden=!on;e.required=on}
+$('btp').onchange=bdyShow;
 function clean(a){
-  var D=/^\d{4}-\d\d-\d\d$/,T=['salary','expense','remit','due','debt','rem'];
+  var D=/^\d{4}-\d\d-\d\d$/,T=['salary','expense','remit','due','debt','rem','ccpay'];
   function n(v){v=+v;return isFinite(v)&&v>0?v:0}
   function t(v,m){return String(v==null?'':v).slice(0,m)}
   return (Array.isArray(a)?a:[]).filter(function(i){return i&&isFinite(+i.id)&&T.indexOf(i.type)>=0&&D.test(i.date)&&!isNaN(Date.parse(i.date))}).map(function(i){
     var o={id:+i.id,type:i.type,date:i.date,amt:n(i.amt),cat:t(i.cat,60).replace(/[<>&"']/g,''),note:t(i.note,200),who:t(i.who,80)};
-    ['rate','fee','back','days','rd','when'].forEach(function(k){if(i[k]!==undefined)o[k]=n(i[k])});
+    ['rate','fee','back','days','rd','when','up'].forEach(function(k){if(i[k]!==undefined)o[k]=n(i[k])});
     ['paid','rep'].forEach(function(k){if(i[k]!==undefined)o[k]=!!i[k]});
     if(D.test(i.rs))o.rs=i.rs;
+    if(PAY.hasOwnProperty(i.pm))o.pm=i.pm;
+    if(BT.hasOwnProperty(i.bt))o.bt=i.bt;
+    if(+i.src>0)o.src=+i.src;
+    if(Array.isArray(i.cl))o.cl=i.cl.filter(function(x){return x&&D.test(x.d)&&n(x.a)}).map(function(x){return {d:x.d,a:n(x.a)}});
+    if(i.pb)Object.keys(PAY).forEach(function(k){if(n(i.pb[k])){o.pb=o.pb||{};o.pb[k]=n(i.pb[k])}});
     if(i.tz){try{new Intl.DateTimeFormat('en',{timeZone:i.tz});o.tz=String(i.tz)}catch(e){}}
     return o;
   });
@@ -260,8 +287,8 @@ var gone=[],cloud=null,tmr=null;
 try{var p=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(p))items=clean(p);else{items=clean(p.items);gone=ids(p.del)}}catch(e){items=[];gone=[]}
 var cats={salary:['মাসিক বেতন','ওভারটাইম','বোনাস','নাতাল ভাতা (Natal)','ফেরিয়াস ভাতা (Férias)','খাবার ভাতা','পার্ট-টাইম কাজ','অনলাইন ইনকাম','আউটসোর্সিং/ফ্রিল্যান্সিং','ইউটিউব/সোশ্যাল মিডিয়া','ব্যবসা','ডেলিভারি/রাইড','টিপস','কমিশন','বাড়ি/রুম ভাড়া আয়','গিফট/উপহার','ট্যাক্স ফেরত (IRS)','সরকারি ভাতা','বিনিয়োগ/লাভ','অন্যান্য'],expense:['বাসা ভাড়া','খাবার','যাতায়াত','মোবাইল/ইন্টারনেট','কাগজপত্র/ভিসা','চিকিৎসা','বাজার/মুদি','রেস্টুরেন্ট/চা-নাস্তা','বিদ্যুৎ বিল','পানির বিল','গ্যাস বিল','জামাকাপড়','জুতা','গিফট','সেলুন/প্রসাধনী','লন্ড্রি','ঘরের জিনিসপত্র','আসবাবপত্র','ইলেকট্রনিক্স','ওষুধ','পড়াশোনা/কোর্স','বাচ্চার খরচ','পরিবার','ভ্রমণ','বিনোদন','খেলাধুলা/জিম','সাবস্ক্রিপশন','ট্যাক্স/ফি','ইনস্যুরেন্স','মেরামত','গাড়ি/তেল','দান/যাকাত','ধর্মীয় উৎসব','সিগারেট','জরিমানা','জরুরি খরচ','অন্যান্য'],remit:['ব্যাংক','Wise','Western Union','বন্ধু/হুন্ডি','অন্যান্য'],due:['বেতন বাকি','ওভারটাইম বাকি','কেটে রেখেছে','ধার দিয়েছি','ছুটির ভাতা বাকি','নাতাল ভাতা বাকি','চাকরি ছাড়ার পাওনা','কমিশন/টিপস বাকি','অনলাইন/ফ্রিল্যান্সিং বাকি','ব্যবসার বাকি','ভাড়া পাওনা','জামানত ফেরত (Caução)','ট্যাক্স ফেরত বাকি (IRS)','সমিতি/কমিটি','অন্যান্য'],debt:['বন্ধু/আত্মীয়','ব্যাংক/লোন','দোকান/বাকি','ব্যক্তিগত ধার','ক্রেডিট কার্ড','মোবাইল বিল','ইন্টারনেট বিল','কিস্তি (EMI)','বাসা ভাড়া বাকি','বিল বাকি','অগ্রিম বেতন','ট্যাক্স/সোশ্যাল সিকিউরিটি','ভিসা/দালাল/কাগজপত্রের দেনা','বিমান টিকিট','চিকিৎসার দেনা','সমিতি/কমিটি','অন্যান্য']};
 var btn={salary:'আয় সেভ করুন',expense:'খরচ সেভ করুন',remit:'পাঠানো সেভ করুন',due:'পাওনা সেভ করুন',debt:'দেনা সেভ করুন'};
-var lbl={salary:'আয়',expense:'খরচ',remit:'দেশে পাঠানো',due:'পাওনা',debt:'দেনা'};
-var color={salary:'var(--in)',expense:'var(--out)',remit:'var(--out)',due:'var(--in)',debt:'var(--out)'};
+var lbl={salary:'আয়',expense:'খরচ',remit:'দেশে পাঠানো',due:'পাওনা',debt:'দেনা',ccpay:'কার্ড বিল পরিশোধ'};
+var color={salary:'var(--in)',expense:'var(--out)',remit:'var(--out)',due:'var(--in)',debt:'var(--out)',ccpay:'var(--out)'};
 function sign(t){return t==='salary'||t==='due'?'+ ':'− '}
 var CID='764999937844-firmad0eh383jcpuu1e3r29p8ejfn82s.apps.googleusercontent.com',tok=null,tokExp=0,dirty=false,fileId=null;
 var lastSt='';function setStatus(t){lastSt=t;$('st').textContent=tx(t);if($('ss'))$('ss').textContent=tx(t)}
@@ -272,12 +299,12 @@ function save(){try{localStorage.setItem(KEY,pack())}catch(e){}dirty=true;schedu
 function merge(o){
   if(!o||!Array.isArray(o.items))throw new Error('bad file');o={items:clean(o.items),del:ids(o.del)};
   var g={};gone.concat(o.del||[]).forEach(function(i){g[i]=1});gone=Object.keys(g).map(Number);
-  var m={};items.concat(o.items||[]).forEach(function(i){if(g[i.id])return;var x=m[i.id];if(!x||(i.paid&&!x.paid)||((i.back||0)>(x.back||0)))m[i.id]=i});
+  var m={};items.concat(o.items||[]).forEach(function(i){if(g[i.id])return;var x=m[i.id];if(!x||(i.up||0)>(x.up||0)){m[i.id]=i;return}if((i.up||0)<(x.up||0))return;if((i.paid&&!x.paid)||((i.back||0)>(x.back||0)))m[i.id]=i});
   items=Object.keys(m).map(function(k){return m[k]});
 }
 function schedule(){
   if(!CID){setStatus('শুধু এই ফোনে সেভ আছে');return}
-  if(!ok()){if(localStorage.getItem('pt-g')&&navigator.onLine)signin();else setStatus('Drive সিঙ্ক বাকি — উপরের বাটন চাপুন');return}
+  if(!ok()){if(localStorage.getItem('pt-g')&&navigator.onLine)signin();else setStatus('সিঙ্ক বাকি — উপরের বাটন চাপুন');return}
   clearTimeout(tmr);tmr=setTimeout(sync,100);
 }
 function api(u,o){o=o||{};o.headers=Object.assign({Authorization:'Bearer '+tok},o.headers||{});return fetch(u,o).then(function(r){if(!r.ok)throw new Error(r.status);return r})}
@@ -295,14 +322,14 @@ function sync(){
     var meta={name:'hishab.json'};if(!fileId)meta.parents=['appDataFolder'];
     var b='ptb',body='--'+b+'\r\nContent-Type: application/json\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+b+'\r\nContent-Type: application/json\r\n\r\n'+pack()+'\r\n--'+b+'--';
     return api('https://www.googleapis.com/upload/drive/v3/files'+(fileId?'/'+fileId:'')+'?uploadType=multipart',{method:fileId?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:body});
-  }).then(function(){dirty=false;setStatus('✓ Google Drive-এ সেভ হয়েছে')}).catch(function(){setStatus('সিঙ্ক হয়নি। ইন্টারনেট দেখে আবার বাটন চাপুন')}).then(function(){busy=false;if(again){again=false;schedule()}});
+  }).then(function(){dirty=false;setStatus('✓ ক্লাউডে সেভ হয়েছে')}).catch(function(){setStatus('সিঙ্ক হয়নি। ইন্টারনেট দেখে আবার বাটন চাপুন')}).then(function(){busy=false;if(again){again=false;schedule()}});
 }
 function signin(){
-  if(!CID){alert('আগে Google Client ID বসান');return}
+  if(!CID){alert('আগে Client ID বসান');return}
   if(!window.google||!google.accounts){alert('ইন্টারনেট দরকার');return}
   google.accounts.oauth2.initTokenClient({client_id:CID,scope:'https://www.googleapis.com/auth/drive.appdata',login_hint:localStorage.getItem('pt-mail')||'',callback:function(r){
     if(r.access_token){tok=r.access_token;tokExp=Date.now()+(r.expires_in-60)*1000;localStorage.setItem('pt-tok',tok+'|'+tokExp);localStorage.setItem('pt-g','1');sync();api('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)').then(function(x){return x.json()}).then(function(j){localStorage.setItem('pt-mail',j.user.emailAddress)}).catch(function(){})}else setStatus('সাইন ইন হয়নি')
-  },error_callback:function(){setStatus('Drive সিঙ্ক বাকি — উপরের বাটন চাপুন')}}).requestAccessToken({prompt:''});
+  },error_callback:function(){setStatus('সিঙ্ক বাকি — উপরের বাটন চাপুন')}}).requestAccessToken({prompt:localStorage.getItem('pt-mail')?'':'select_account'});
 }
 $('gs').onclick=function(){ok()?sync():signin()};
 $('cid').value=CID;
@@ -310,10 +337,10 @@ $('cid').onchange=function(){CID=this.value.trim();localStorage.setItem('pt-cid'
 $('bk').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({items:items,del:gone},null,1)],{type:'application/json'}));a.download='Monetrix-'+today+'.json';document.body.appendChild(a);a.click();a.remove()};
 $('rs').onchange=function(e){
   var f=e.target.files[0];if(!f)return;var r=new FileReader();
-  r.onload=function(){try{merge(JSON.parse(r.result));save();render();alert('হিসাব ফিরিয়ে আনা হয়েছে')}catch(x){alert('ফাইলটি ঠিক নেই')}};
+  r.onload=function(){try{merge(revive(JSON.parse(r.result)));save();render();alert('হিসাব ফিরিয়ে আনা হয়েছে')}catch(x){alert('ফাইলটি ঠিক নেই')}};
   r.readAsText(f);e.target.value='';
 };
-setStatus(CID?'Drive-এ সেভ করতে সিঙ্ক বাটন চাপুন':'শুধু এই ফোনে সেভ আছে');
+setStatus(CID?'ক্লাউডে সেভ করতে সিঙ্ক বাটন চাপুন':'শুধু এই ফোনে সেভ আছে');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 function eur(n){return '€'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function bdt(n){return '৳'+Math.round(n).toLocaleString('en-IN')}
@@ -324,37 +351,91 @@ function setTab(t){
   tab=t;
   document.querySelectorAll('#tabs button').forEach(function(b){b.className=b.dataset.t===t?'on':''});
   $('cat').innerHTML=cats[t].map(function(c){return '<option value="'+c+'">'+c+'</option>'}).join('');
-  $('rr').hidden=t!=='remit';$('who').hidden=t!=='debt'&&t!=='due'; $('sv').textContent=btn[t];chips();
+  $('rr').hidden=t!=='remit';$('btp').hidden=t!=='expense';bdyShow();$('who').hidden=t!=='debt'&&t!=='due'; $('sv').textContent=btn[t];$('pmt').innerHTML=pmOpts(t==='salary'||t==='debt');chips();
 }
 $('tabs').onclick=function(e){if(e.target.dataset.t)setTab(e.target.dataset.t)};
 
 $('f').onsubmit=function(e){
   e.preventDefault();
-  var it={id:Date.now(),type:tab,amt:+$('amt').value,date:$('date').value,cat:$('cat').value,note:$('nt').value.trim()};
+  var it={id:Date.now(),type:tab,amt:+$('amt').value,date:$('date').value,cat:$('cat').value,note:$('nt').value.trim(),pm:$('pmt').value};
+  localStorage.setItem('pt-paym',it.pm);
   if(tab==='remit'){it.rate=+$('rate').value||0;it.fee=+$('fee').value||0}
   if(tab==='due'){it.paid=false;it.who=$('who').value.trim()}
   if(tab==='debt'){it.who=$('who').value.trim();it.back=0}
-  items.push(it); save();
+  items.push(it);
+  if(tab==='expense'){
+    var bt=$('btp').value,nk=function(v){return String(v||'').normalize('NFC').trim().toLowerCase()};
+    var same=items.filter(function(x){return x.type==='rem'&&x.src&&x.cat===it.cat});
+    var old=same.filter(function(x){return nk(x.note)===nk(it.note)});
+    if(!old.length&&same.length===1&&(!it.note||!same[0].note))old=same;
+    var days=bt==='custom'?Math.floor(+$('bdy').value):bt?BT[bt]:old.length?old[0].days:0;
+    if(bt!=='pre'&&days>0){
+      var was=old.length&&items.filter(function(x){return x.id===old[0].src})[0];
+      it.bt=bt||(was&&was.bt)||'custom';
+      if(!old.some(function(x){return x.date>it.date})){
+        var note=it.note||(old.length?old[0].note:'');
+        old.forEach(function(x){gone.push(x.id)});items=items.filter(function(x){return old.indexOf(x)<0});
+        items.push({id:it.id+1,src:it.id,type:'rem',cat:it.cat,note:note,date:it.date,days:days,amt:it.amt,rep:false});
+      }
+    }else if(bt)it.bt=bt;
+    $('btp').value='';$('bdy').value='';bdyShow();
+  }
+  save();
   $('amt').value='';$('nt').value='';$('fee').value='';$('who').value='';
   $('mon').value=it.date.slice(0,7); render();
 };
 $('mon').onchange=render;
 $('list').onclick=function(e){
   var id=+e.target.dataset.id; if(!id)return;
-  if(e.target.dataset.a==='del'){ask(tx('মুছে ফেলবেন?'),null,function(){gone.push(id);items=items.filter(function(i){return i.id!==id});save();render()});return}
-  if(e.target.dataset.a==='pay'){var it=items.filter(function(i){return i.id===id})[0],rest=it.amt-(it.back||0);ask(tx('কত শোধ করলেন?')+' (€'+rest+')',rest,function(v){it.back=Math.min(it.amt,(it.back||0)+v);save();render()});return}
-  if(e.target.dataset.a==='paid'){items.forEach(function(i){if(i.id===id)i.paid=true})}
+  if(e.target.dataset.a==='del'){ask(tx('মুছে ফেলবেন?'),null,function(){items.forEach(function(i){if(i.id===id||i.src===id)gone.push(i.id)});items=items.filter(function(i){return i.id!==id&&i.src!==id});save();render()});return}
+  if(e.target.dataset.a==='edit'){editItem(id);return}
+  if(e.target.dataset.a==='pay'){var it=items.filter(function(i){return i.id===id})[0],rest=it.amt-(it.back||0);ask(tx('কত শোধ করলেন?')+' (€'+rest+')',rest,function(v,m){paidBy(it,Math.min(v,rest),m);it.back=Math.min(it.amt,(it.back||0)+v);save();render()},true);return}
+  if(e.target.dataset.a==='paid'){var d=items.filter(function(i){return i.id===id})[0];ask(tx('সব টাকা পেয়েছেন?')+' (€'+left(d).toFixed(2)+')',null,function(v,m){paidBy(d,left(d),m);d.paid=true;save();render()},'in');return}
   save();render();
 };
 
-function ask(msg,val,cb){
+function ask(msg,val,cb,pay){
   var o=document.createElement('div');o.id='dlg';o.style.cssText='position:fixed;inset:0;z-index:90;background:#0009;display:flex;align-items:center;justify-content:center;padding:20px';
-  o.innerHTML='<div class="c" style="width:100%;max-width:340px;display:grid;gap:10px"><b></b><input type="number" step="0.01" min="0"><button type="button" class="save" id="dy">'+(lang!=='bn'?'OK':'হ্যাঁ, ঠিক আছে')+'</button><button type="button" class="tg" id="dn">'+(lang!=='bn'?'Cancel':'বাতিল')+'</button></div>';
+  o.innerHTML='<div class="c" style="width:100%;max-width:340px;display:grid;gap:10px"><b></b><input type="number" step="0.01" min="0"><select aria-label="পেমেন্ট মাধ্যম"></select><button type="button" class="save" id="dy">'+(lang!=='bn'?'OK':'হ্যাঁ, ঠিক আছে')+'</button><button type="button" class="tg" id="dn">'+(lang!=='bn'?'Cancel':'বাতিল')+'</button></div>';
+  var sel=o.querySelector('select');if(pay)sel.innerHTML=pmOpts(pay==='in');else sel.hidden=true;
   o.querySelector('b').textContent=msg;var n=o.querySelector('input');if(val===null)n.hidden=true;else n.value=val;
   o.querySelector('#dn').onclick=function(){o.remove()};
-  o.querySelector('#dy').onclick=function(){var v=+n.value;if(val!==null&&!(v>0))return n.focus();o.remove();cb(v)};
-  document.body.appendChild(o);if(val!==null)n.focus();
+  o.querySelector('#dy').onclick=function(){var v=+n.value;if(val!==null&&!(v>0))return n.focus();o.remove();cb(v,pay?sel.value:'')};
+  document.body.appendChild(o);applyLang();if(val!==null)n.focus();
 }
+function ccDue(d){var y=+d.slice(0,4),m=+d.slice(5,7)-1;if(+d.slice(8)>30)m++;var last=new Date(Date.UTC(y,m+1,0));if(last.getUTCDate()>30)last.setUTCDate(30);return last.toISOString().slice(0,10)}
+function ccBills(){
+  var g={},paid=0;function add(d,a,c){var k=ccDue(d);(g[k]=g[k]||[]).push({d:d,a:a,c:c})}
+  items.forEach(function(i){
+    if(i.type==='ccpay')paid+=i.amt;
+    else if(i.pm==='credit'&&(i.type==='expense'||i.type==='remit'||i.type==='due'))add(i.date,i.amt+(i.fee||0),i.cat);
+    (i.cl||[]).forEach(function(x){add(x.d,x.a,i.cat)});
+  });
+  return Object.keys(g).sort().map(function(k){
+    var list=g[k].sort(function(a,b){return a.d<b.d?-1:1}).map(function(x){var p=Math.min(paid,x.a);paid-=p;return {d:x.d,c:x.c,a:Math.round((x.a-p)*100)/100}}).filter(function(x){return x.a>0});
+    return {due:k,list:list,amt:Math.round(list.reduce(function(a,x){return a+x.a},0)*100)/100};
+  }).filter(function(x){return x.amt>0});
+}
+function ccDraw(){
+  var l=ccBills(),owe=l.reduce(function(a,x){return a+x.amt},0),lim=+localStorage.getItem('pt-cclim')||0;
+  $('ccav').textContent=lim?eur(lim-owe):'—';
+  $('ccpayb').disabled=!(owe>0);$('ccpayb').style.opacity=owe>0?'1':'.45';
+  $('ccow').textContent=eur(owe);$('cclm').textContent=lim?eur(lim):'—';
+  $('ccbar').style.width=(lim?Math.min(100,owe/lim*100):0)+'%';
+  var box=$('ccr');if(!box)return;
+  box.innerHTML=l.map(function(x,k){
+    var start=x.list[0].d,from=start>today?start:today,n=Math.round((Date.parse(x.due)-Date.parse(from))/86400000),bn=lang==='bn';
+    var num=function(v){return bn?String(v).replace(/\d/g,function(c){return '০১২৩৪৫৬৭৮৯'[c]}):String(v)};
+    var msg=n>0?(bn?'আর মাত্র '+num(n)+' দিন আছে':n+' days left'):n===0?(bn?'আজই শেষ দিন':'Due today'):(bn?num(-n)+' দিন পার হয়ে গেছে':-n+' days overdue');
+    var w=n<=0?100:Math.min(100,Math.max(4,n/30*100)),d=x.due.replace(/-/g,''),next=new Date(Date.parse(x.due)+86400000).toISOString().slice(0,10).replace(/-/g,'');
+    return '<div class="ri"><div><b>'+num(k+1)+'. '+tx('ক্রেডিট কার্ড বিল')+'</b> · '+eur(x.amt)+'<small>'+start+' → '+x.due+'</small></div><strong style="color:#d00000">'+msg+'</strong><div style="height:10px;border-radius:9px;background:var(--line);margin:4px 0"><div style="height:10px;border-radius:9px;width:'+w+'%;background:#d00000"></div></div><div><button type="button" class="x" data-cc="'+x.amt+'">'+(bn?'টাকা পরিশোধ':'Pay')+'</button> <a target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Credit card €'+x.amt.toFixed(2))+'&dates='+d+'/'+next+'">'+tx('ক্যালেন্ডারে রাখুন')+'</a></div></div>';
+  }).join('');
+}
+Object.assign(EN,{'মেয়াদ বাকি ':'Days left: ','কার্ড বিল পরিশোধ':'Card bill payment','কার্ডের বাকি বিল ':'Card bill due ','লিমিট ':'Limit ','সময় পার হয়েছে: ':'Overdue: ','দিন':'days','ক্রেডিট কার্ড বিল':'Credit card bill','ক্যালেন্ডারে যোগ করুন':'Add to calendar','পরিশোধ করুন':'Pay'});
+function ccPay(a){ask(tx('কত শোধ করলেন?')+' (€'+a.toFixed(2)+')',a.toFixed(2),function(v,m){
+  items.push({id:Date.now(),type:'ccpay',date:today,amt:Math.min(v,a),cat:'ক্রেডিট কার্ড বিল',note:'',pm:m});localStorage.setItem('pt-paym',m);$('mon').value=today.slice(0,7);save();render()},'in')}
+$('ccpayb').onclick=function(){var a=Math.round(ccBills().reduce(function(t,x){return t+x.amt},0)*100)/100;if(a>0)ccPay(a)};
+$('ccset').onclick=function(){ask(tx('ক্রেডিট কার্ডের মোট লিমিট (€)'),localStorage.getItem('pt-cclim')||'',function(v){localStorage.setItem('pt-cclim',v);render()})};
 function render(){
   var m=$('mon').value, mi=items.filter(function(i){return i.type!=='rem'&&i.date.slice(0,7)===m});
   var sum=function(t){return mi.filter(function(i){return i.type===t}).reduce(function(a,i){return a+i.amt},0)};
@@ -363,7 +444,9 @@ function render(){
   var remBdt=rem.reduce(function(a,i){return a+i.amt*i.rate},0);
   var sal=sum('salary'), exp=sum('expense');
   var due=items.filter(function(i){return i.type==='due'&&!i.paid}).reduce(function(a,i){return a+left(i)},0);
-  var bal=sal-exp-remEur;
+  var cash=function(a,i){return a+(i.pm==='credit'?0:i.amt+(i.type==='remit'?i.fee:0))};
+  var bal=sal-mi.filter(function(i){return i.type==='expense'||i.type==='remit'||i.type==='ccpay'}).reduce(cash,0);
+  ccDraw();
   $('bal').textContent=eur(bal); 
   $('s_sal').textContent=eur(sal); $('s_exp').textContent=eur(exp);
   $('s_rem').textContent=eur(remEur); $('s_bdt').textContent=remBdt?tx('টাকা পেয়েছে ')+bdt(remBdt):'';
@@ -381,7 +464,7 @@ function render(){
     if(i.type==='debt')extra='<small>'+tx('শোধ ')+'€'+(i.back||0)+' · '+tx('বাকি ')+'€'+(i.amt-(i.back||0))+'</small>';
     var act=i.type==='debt'&&(i.back||0)<i.amt?'<button class="x" data-a="pay" data-id="'+i.id+'">শোধ দিলাম</button> &nbsp; ':i.type==='due'&&!i.paid?'<button class="x" data-a="paid" data-id="'+i.id+'">পেয়েছি ✓</button> &nbsp; ':'';
     var st=i.type==='due'&&i.paid?' (পরিশোধ)':i.type==='debt'&&(i.back||0)>=i.amt?' (পরিশোধ)':'';
-    return '<div class="li"><div><span class="tag" style="color:'+color[i.type]+'">'+tx(lbl[i.type])+tx(st)+'</span>'+(i.who?'<b class="'+(done?'done':'')+'">'+esc(i.who)+'</b> · ':'')+tx(i.cat)+'<small>'+sub+'</small>'+extra+'<small>🕒 '+stamp(i)+'</small></div><div class="amt" style="color:'+color[i.type]+'">'+sign(i.type)+eur(i.amt)+'<br>'+act+'<button class="x" data-a="del" data-id="'+i.id+'">মুছুন</button></div></div>';
+    return '<div class="li"><div><span class="tag" style="color:'+color[i.type]+'">'+tx(lbl[i.type])+tx(st)+'</span>'+(i.who?'<b class="'+(done?'done':'')+'">'+esc(i.who)+'</b> · ':'')+tx(i.cat)+'<small>'+sub+'</small>'+pmTags(i)+extra+'<small>🕒 '+stamp(i)+'</small></div><div class="amt" style="color:'+color[i.type]+'">'+sign(i.type)+eur(i.amt)+'<br>'+act+'<button class="x" data-a="edit" data-id="'+i.id+'">'+tx('এডিট')+'</button> &nbsp; <button class="x" data-a="del" data-id="'+i.id+'">মুছুন</button></div></div>';
   }).join(''):'<div class="empty">এই মাসে এখনও কিছু লেখা হয়নি। উপরের ফর্ম থেকে যোগ করুন।</div>';
 }
 function h(s){var a=0xdeadbeef,b=0x41c6ce57;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)}
@@ -458,9 +541,12 @@ Object.assign(EN,{'প্রিন্ট':'Print','ব্যাকআপ':'Backu
   $('pp').onclick=function(e){
     var b=e.target.closest('.chip');if(!b||b.classList.contains('paid'))return;
     var n=b.dataset.n,l=items.filter(function(i){return i.type===tab&&i.who===n&&left(i)>0}).sort(function(a,c){return a.date<c.date?-1:1});
-    if(tab==='due'){if(!confirm('সব টাকা পেয়েছেন?'))return;l.forEach(function(i){i.paid=true})}
-    else{var t=l.reduce(function(a,i){return a+left(i)},0),v=prompt(tx('কত শোধ করলেন?')+' ('+n+', €'+t.toFixed(2)+')',t.toFixed(2));v=+v;if(!(v>0))return;l.forEach(function(i){var x=Math.min(v,left(i));i.back=(i.back||0)+x;v-=x})}
-    save();render();
+    var due=tab==='due',t=l.reduce(function(a,i){return a+left(i)},0);
+    ask((due?tx('সব টাকা পেয়েছেন?'):tx('কত শোধ করলেন?'))+' ('+n+', €'+t.toFixed(2)+')',due?null:t.toFixed(2),function(v,m){
+      if(due)l.forEach(function(i){paidBy(i,left(i),m);i.paid=true});
+      else l.forEach(function(i){var x=Math.min(v,left(i));paidBy(i,x,m);i.back=(i.back||0)+x;v-=x});
+      save();render();
+    },due?'in':true);
   };
   var cid=$('cid'),lab=cid.previousElementSibling,ch=document.createElement('button');ch.type='button';ch.className='x';ch.textContent='Client ID বদলান';cid.parentNode.insertBefore(ch,cid.nextSibling);
   function good(){return /\.apps\.googleusercontent\.com$/.test(CID)}
@@ -495,8 +581,9 @@ Object.assign(EN,{"হিস্টরি": "History", "নাইট মোড": 
     var r=rows(),sum={};r.forEach(function(i){sum[i.type]=(sum[i.type]||0)+i.amt});
     $('hr').textContent=($('h1d').value||'…')+' → '+($('h2d').value||'…');
     $('hs').innerHTML=Object.keys(sum).map(function(k){return '<div class="li"><span>'+tx(lbl[k])+'</span><b style="color:'+color[k]+'">'+sign(k)+eur(sum[k])+'</b></div>'}).join('')||'<div class="empty">'+tx('এই সময়ে কোনো হিসাব নেই')+'</div>';
+    Object.keys(PAY).forEach(function(k){var t=r.reduce(function(a,i){return a+(i.type==='expense'&&i.pm===k?i.amt:0)},0);if(t)$('hs').innerHTML+='<div class="li"><span><span>'+tx('খরচ')+'</span> · <span>'+tx(PAY[k])+'</span></span><b style="color:var(--out)">'+eur(t)+'</b></div>'});
     $('hl').hidden=!r.length;
-    $('hl').innerHTML=r.map(function(i){return '<div class="li"><div>'+tx(lbl[i.type])+' · '+tx(i.cat)+(i.who?' · '+esc(i.who):'')+'<small>'+i.date+(i.note?' · '+esc(i.note):'')+' '+state(i)+'</small><small>🕒 '+stamp(i)+'</small></div><div class="amt" style="color:'+color[i.type]+'">'+sign(i.type)+eur(i.amt)+'</div></div>'}).join('');
+    $('hl').innerHTML=r.map(function(i){return '<div class="li"><div>'+tx(lbl[i.type])+' · '+tx(i.cat)+(i.who?' · '+esc(i.who):'')+'<small>'+i.date+(i.note?' · '+esc(i.note):'')+' '+state(i)+'</small>'+pmTags(i)+'<small>🕒 '+stamp(i)+'</small></div><div class="amt" style="color:'+color[i.type]+'">'+sign(i.type)+eur(i.amt)+'</div></div>'}).join('');
     applyLang();
   }
   $('ht').onchange=$('h1d').onchange=$('h2d').onchange=show;
@@ -504,7 +591,7 @@ Object.assign(EN,{"হিস্টরি": "History", "নাইট মোড": 
   $('hx').onclick=function(){hv.hidden=true};
   $('hc').onclick=function(){
     function q(v){v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
-    var out=[['Date','Type','Category','Name','Note','EUR','Remaining EUR','Rate','Fee','Saved at']].concat(rows().map(function(i){return[i.date,tx(lbl[i.type]),tx(i.cat),i.who,i.note,i.amt,i.type==='due'||i.type==='debt'?left(i):'',i.rate,i.fee,stamp(i)]}));
+    var out=[['Date','Type','Category','Name','Note',localStorage.getItem('pt-cur')||'EUR','Remaining','Rate','Fee','Saved at','Payment','Repaid by']].concat(rows().map(function(i){return[i.date,tx(lbl[i.type]),tx(i.cat),i.who,i.note,i.amt,i.type==='due'||i.type==='debt'?left(i):'',i.rate,i.fee,stamp(i),PAY[i.pm]?tx(PAY[i.pm]):'',Object.keys(i.pb||{}).map(function(k){return tx(PAY[k])+' '+i.pb[k]}).join('; ')]}));
     var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out.map(function(r){return r.map(q).join(',')}).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='history-'+($('h1d').value||'all')+'-'+($('h2d').value||'all')+'.csv';document.body.appendChild(a);a.click();a.remove();
   };
   $('hp').onclick=function(){document.body.classList.add('ph');window.print()};
@@ -547,7 +634,7 @@ Object.assign(EN,{'অ্যাকাউন্ট':'Account','নিরাপত
 
 Object.assign(EN,{'অ্যাপ সম্পর্কে':'About','নির্মাতা':'Creator','Monetrix তৈরি করেছেন Abdulla Hil Kafi। আয়, খরচ, দেশে পাঠানো টাকা আর পাওনা-দেনার হিসাব সহজে ও গুছিয়ে রাখার জন্য এই অ্যাপ।':'Monetrix was created by Abdulla Hil Kafi, to keep income, expenses, money sent home, and dues and debts simple and organised.'});
 (function(){
-  var timer,base=setStatus,quiet=['✓ Google Drive-এ সেভ হয়েছে','Drive-এ সেভ করতে সিঙ্ক বাটন চাপুন'];
+  var timer,base=setStatus,quiet=['✓ ক্লাউডে সেভ হয়েছে','ক্লাউডে সেভ করতে সিঙ্ক বাটন চাপুন'];
   function view(t){
     var linked=localStorage.getItem('pt-g'),pend=localStorage.getItem('pt-dirty');
     clearTimeout(timer);
@@ -657,8 +744,12 @@ Object.keys(BILLS).forEach(function(k){if(cats.debt.indexOf(k)<0)cats.debt.splic
   var box=document.createElement('div');box.id='rm';box.className='c';
   box.innerHTML='<b>🔔 রিমাইন্ডার</b><div id="rl"></div><button type="button" class="save" id="ra1">+ রিমাইন্ডার যোগ করুন</button><div id="rf" hidden><select id="rk"></select><label><small>মেয়াদ (কত দিন)</small><input type="number" id="rdy" min="1"></label><button type="button" class="save" id="rs1">রিমাইন্ডার সেভ করুন</button></div>';
   $('clk').parentNode.insertBefore(box,$('clk'));
+  var cc=document.createElement('div');cc.id='ccr';box.insertBefore(cc,box.querySelector('#rl'));
+  cc.onclick=function(e){var a=+e.target.dataset.cc;if(a)ccPay(a)};
+  ccDraw();
   function end(i){var d=new Date(i.date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+i.days);return d}
-  function left2(i){return Math.round((end(i)-new Date(localDay(new Date())+'T00:00:00Z'))/864e5)}
+  function left2raw(i){return Math.round((end(i)-new Date(localDay(new Date())+'T00:00:00Z'))/864e5)}
+  function left2(i){var n=left2raw(i);return i.src?Math.min(n,i.days):n}
   function num(n){return n.toLocaleString(lang!=='bn'?(lang==='pt'?'pt-PT':'en-GB'):'bn-BD')}
   function owed(c){return items.filter(function(i){return i.type==='debt'&&key(i)===c&&left(i)>0.004}).sort(function(x,y){return x.date<y.date?-1:1})}
   window.setDue=function(c,days,start){var l=owed(c);if(!l.length)return;l.forEach(function(i){i.rd=days;i.rs=start||l[0].date})};
@@ -674,9 +765,9 @@ Object.keys(BILLS).forEach(function(k){if(cats.debt.indexOf(k)<0)cats.debt.splic
     return out.sort(function(x,y){return (x.days?end(x):9e15)-(y.days?end(y):9e15)});
   }
   function draw(){
-    var l=rows();
+    var l=rows(),off=ccBills().length;
     $('rl').innerHTML=l.length?l.map(function(i,k){
-      var bill=i.type==='debt',head='<div><b>'+num(k+1)+'. '+tx(i.cat)+'</b>'+(i.note?' · '+esc(i.note):'')+(i.amt?' · '+(bill?(lang!=='bn'?'Left ':'বাকি ')+eur(i.amt):eur(i.amt)):'');
+      var bill=i.type==='debt',head='<div><b>'+num(k+1+off)+'. '+tx(i.cat)+'</b>'+(i.note?' · '+esc(i.note):'')+(i.amt?' · '+(bill?(lang!=='bn'?'Left ':'বাকি ')+eur(i.amt):eur(i.amt)):'');
       var acts=(bill?'<button type="button" class="x" data-pay="'+esc(i.key)+'">'+(lang!=='bn'?'Pay':'টাকা পরিশোধ')+'</button> <button type="button" class="x" data-set="'+esc(i.key)+'">'+(lang!=='bn'?'✏️ Edit days':'✏️ মেয়াদ এডিট')+'</button> <button type="button" class="x" data-off="'+esc(i.key)+'">মুছুন</button>':'<button type="button" class="x" data-p="'+i.id+'">পরিশোধ করেছি ✓</button> <button type="button" class="x" data-ed="'+i.id+'">'+(lang!=='bn'?'✏️ Edit days':'✏️ মেয়াদ এডিট')+'</button> <button type="button" class="x" data-d="'+i.id+'">মুছুন</button>');
       if(!i.days)return '<div class="ri">'+head+'<small>'+(lang!=='bn'?'Days not set':'মেয়াদ এখনও সেট করা হয়নি')+'</small></div><div>'+acts+'</div></div>';
       var n=left2(i),e=end(i).toISOString().slice(0,10),d=e.replace(/-/g,'');
@@ -686,7 +777,7 @@ Object.keys(BILLS).forEach(function(k){if(cats.debt.indexOf(k)<0)cats.debt.splic
       var next=new Date(end(i));next.setUTCDate(next.getUTCDate()+1);
       var cal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(tx(i.cat)+(i.note?' - '+i.note:''))+'&dates='+d+'/'+next.toISOString().slice(0,10).replace(/-/g,'');
       return '<div class="ri">'+head+'<small>'+i.date+' → '+e+'</small></div><strong style="color:'+col+'">'+msg+'</strong><div style="height:10px;border-radius:9px;background:var(--line);margin:4px 0"><div style="height:10px;border-radius:9px;width:'+w+'%;background:'+col+'"></div></div><div>'+acts+' <a href="'+cal+'" target="_blank" rel="noopener">ক্যালেন্ডারে রাখুন</a></div></div>';
-    }).join(''):'<div class="empty">কোনো রিমাইন্ডার নেই</div>';
+    }).join(''):off?'':'<div class="empty">কোনো রিমাইন্ডার নেই</div>';
     applyLang();
   }
   $('ra1').onclick=function(){
@@ -707,16 +798,28 @@ Object.keys(BILLS).forEach(function(k){if(cats.debt.indexOf(k)<0)cats.debt.splic
     if(c){
       var l=owed(c);
       if(t.set){var cur=rows().filter(function(x){return x.key===c})[0];ask((lang!=='bn'?'How many days?':'কত দিনের মেয়াদ?'),cur?cur.days:'',function(d){d=Math.floor(d);if(d>0){setDue(c,d,cur&&cur.date);save();render()}})}
-      else{var total=l.reduce(function(a,x){return a+left(x)},0);ask(tx('কত শোধ করলেন?')+' (€'+total.toFixed(2)+')','',function(v){l.forEach(function(x){var p=Math.min(v,left(x));x.back=(x.back||0)+p;v-=p});save();render()})}
+      else{var total=l.reduce(function(a,x){return a+left(x)},0);ask(tx('কত শোধ করলেন?')+' (€'+total.toFixed(2)+')','',function(v,m){l.forEach(function(x){var p=Math.min(v,left(x));paidBy(x,p,m);x.back=(x.back||0)+p;v-=p});save();render()},true)}
       return;
     }
     if(t.ed){var m=items.filter(function(x){return x.id===+t.ed})[0];ask((lang!=='bn'?'How many days?':'কত দিনের মেয়াদ?'),m.days,function(d){d=Math.floor(d);if(d>0){m.days=d;save();render()}});return}
     var id=+(t.p||t.d);if(!id)return;
     var i=items.filter(function(x){return x.id===id})[0];
-    if(!confirm(t.p?'পরিশোধ হয়েছে?':'মুছে ফেলবেন?'))return;
-    gone.push(id);items=items.filter(function(x){return x.id!==id});
-    if(t.p&&i.rep)items.push({id:Date.now(),type:'rem',cat:i.cat,note:i.note,date:end(i).toISOString().slice(0,10),days:i.days,amt:i.amt,rep:true});
-    save();render();
+    function drop(){gone.push(id);items=items.filter(function(x){return x.id!==id})}
+    if(t.p&&i.src){
+      ask(tx('নতুন করে কত টাকা দিলেন? (€)'),i.amt||'',function(v,m){
+        var nid=Date.now(),from=items.filter(function(x){return x.id===i.src})[0];
+        drop();localStorage.setItem('pt-paym',m);
+        items.push({id:nid,type:'expense',date:today,amt:v,cat:i.cat,note:i.note,pm:m,bt:from&&from.bt});
+        items.push({id:nid+1,src:nid,type:'rem',cat:i.cat,note:i.note,date:today,days:i.days,amt:v,rep:false});
+        $('mon').value=today.slice(0,7);save();render();
+      },true);
+      return;
+    }
+    ask(tx(t.p?'পরিশোধ হয়েছে?':'মুছে ফেলবেন?'),null,function(){
+      drop();
+      if(t.p&&i.rep)items.push({id:Date.now(),type:'rem',cat:i.cat,note:i.note,date:end(i).toISOString().slice(0,10),days:i.days,amt:i.amt,rep:true});
+      save();render();
+    });
   };
   var r=render;render=function(){r();draw()};draw();setInterval(draw,3600000);
 })();
@@ -740,9 +843,9 @@ Object.assign(EN,{'কত দিনের মধ্যে পরিশোধ ক
   box.onclick=function(e){
     var t=e.target.dataset,k=t.part||t.full;if(!k)return;
     var l=owed(k),sum=total(l);
-    var due=tab==='due';function pay(v){l.forEach(function(i){var p=Math.min(v,left(i));i.back=(i.back||0)+p;v-=p;if(due&&i.amt-i.back<0.005)i.paid=true});save();render()}
-    if(t.full)ask(tx(due?'সব টাকা পেয়েছেন?':'পরিশোধ হয়েছে?')+' (€'+sum.toFixed(2)+')',null,function(){pay(sum)});
-    else ask((due?(lang!=='bn'?'How much did you receive?':'কত টাকা পেলেন?'):tx('কত শোধ করলেন?'))+' (€'+sum.toFixed(2)+')','',pay);
+    var due=tab==='due';function pay(v,m){l.forEach(function(i){var p=Math.min(v,left(i));paidBy(i,p,m);i.back=(i.back||0)+p;v-=p;if(due&&i.amt-i.back<0.005)i.paid=true});save();render()}
+    if(t.full)ask(tx(due?'সব টাকা পেয়েছেন?':'পরিশোধ হয়েছে?')+' (€'+sum.toFixed(2)+')',null,function(v,m){pay(sum,m)},due?'in':true);
+    else ask((due?(lang!=='bn'?'How much did you receive?':'কত টাকা পেলেন?'):tx('কত শোধ করলেন?'))+' (€'+sum.toFixed(2)+')','',pay,due?'in':true);
   };
   var r=render;render=function(){r();draw()};var st=setTab;setTab=function(t){st(t);draw()};draw();
 })();
@@ -788,7 +891,7 @@ Object.assign(EN,{'যোগাযোগ / অভিযোগ':'Contact / Compla
   function line(a,b,c){return '<div class="li"><span>'+a+'</span><b style="color:'+(c||'inherit')+'">'+b+'</b></div>'}
   function find(){
     var k=norm(q.value);out.hidden=!k;list.hidden=!!k;if(!k)return;
-    var r=items.filter(function(i){return i.type!=='rem'&&norm([i.who,i.note,i.cat,tx(i.cat),tx(lbl[i.type]),i.date,i.amt].join(' ')).indexOf(k)>=0}).sort(function(a,b){return a.date===b.date?b.id-a.id:a.date<b.date?1:-1});
+    var r=items.filter(function(i){return i.type!=='rem'&&norm([i.who,i.note,i.cat,tx(i.cat),tx(lbl[i.type]),i.date,i.amt,PAY[i.pm]||'',tx(PAY[i.pm]||'')].join(' ')).indexOf(k)>=0}).sort(function(a,b){return a.date===b.date?b.id-a.id:a.date<b.date?1:-1});
     if(!r.length){out.innerHTML='<div class="empty">'+T('কিছু পাওয়া যায়নি','Nothing found')+'</div>';return}
     function sum(t,f){return r.filter(function(i){return i.type===t}).reduce(function(a,i){return a+f(i)},0)}
     function amt(i){return i.amt}
@@ -939,12 +1042,13 @@ Object.assign(EN,{'যোগাযোগ / অভিযোগ':'Contact / Compla
     if(d.g){openG[d.g]=!openG[d.g];draw();return}
     if(d.new){var v=$('bq').value.trim().slice(0,60);if(v){m.add.push(v);m.want.push(v);keep();$('bq').value='';draw()}return}
     if(d.w){var k=m.want.indexOf(d.w);if(k<0)m.want.push(d.w);else{m.want.splice(k,1);delete m.qty[d.w]}keep();draw();return}
-    if(d.buy)ask(L(d.buy)+(lang!=='bn'?' — how much (€)?':' — কত ইউরো (€)?'),'',function(v){
-      items.push({id:Date.now(),type:'expense',amt:v,date:today,cat:catOf(d.buy,d.c),note:L(d.buy)+(m.qty[d.buy]?' · '+m.qty[d.buy]:'')});
+    if(d.buy)ask(L(d.buy)+(lang!=='bn'?' — how much (€)?':' — কত ইউরো (€)?'),'',function(v,pm){
+      localStorage.setItem('pt-paym',pm);
+      items.push({id:Date.now(),pm:pm,type:'expense',amt:v,date:today,cat:catOf(d.buy,d.c),note:L(d.buy)+(m.qty[d.buy]?' · '+m.qty[d.buy]:'')});
       delete m.qty[d.buy];
       m.want=m.want.filter(function(x){return x!==d.buy});keep();
       $('mon').value=today.slice(0,7);save();render();draw();
-    });
+    },true);
   };
   var btn=document.createElement('button');btn.type='button';btn.className='mi';btn.innerHTML='<i>📝</i><span>বাজার নোট</span>';
   btn.onclick=function(){$('sh').click();o.hidden=false;$('bq').value='';draw()};
@@ -955,7 +1059,7 @@ Object.assign(EN,{'যোগাযোগ / অভিযোগ':'Contact / Compla
 </script>
 <script>
 (function(){
-  var PT={"Enter new PIN": "Novo PIN", "Re-enter PIN": "Repita o PIN", "Re-enter new PIN": "Repita o novo PIN", "PINs did not match, try again": "Os PIN não coincidem", "PIN lock turned off": "Bloqueio por PIN desativado", "PIN created": "PIN criado", "PIN changed": "PIN alterado", "Cancel": "Cancelar", "Create PIN": "Criar PIN", "Change PIN": "Alterar PIN", "Remove PIN": "Remover PIN", "4-digit PIN to lock the app": "PIN de 4 dígitos para bloquear", "Enter PIN": "Introduza o PIN", "Unlock": "Desbloquear", "Wrong PIN": "PIN errado", "Set/change PIN lock": "Definir/alterar PIN", "Enter current PIN": "Introduza o PIN atual", "Enter new PIN (4-6 digits). Leave empty to turn lock off.": "Novo PIN (4-6 dígitos). Deixe vazio para desativar.", "PIN must be 4-6 digits": "O PIN deve ter 4-6 dígitos", "PIN set": "PIN definido", "In hand this month (income − expenses − sent home)": "Disponível este mês (receitas − despesas − envios)", "Total income": "Receita total", "Expenses": "Despesas", "Sent home": "Enviado para casa", "Still to receive (all months)": "Por receber (todos os meses)", "I owe: total due to creditors (all months)": "Devo: total em dívida (todos os meses)", "Income": "Receitas", "Salary": "Salário", "Send home": "Enviar", "I will get": "A receber", "I owe": "Devo", "Euro (€)": "Euro (€)", "Rate (1€ = ? Taka)": "Câmbio (1€ = ? Taka)", "Fee (€)": "Comissão (€)", "Note (optional)": "Nota (opcional)", "Creditor name (who you owe)": "Nome do credor", "Save income": "Guardar receita", "Save expense": "Guardar despesa", "Save transfer": "Guardar envio", "Save receivable": "Guardar a receber", "Save debt": "Guardar dívida", "This month’s list": "Lista deste mês", "Monthly salary": "Salário mensal", "Overtime": "Horas extra", "Bonus": "Bónus", "Other": "Outro", "Rent": "Renda", "Food": "Alimentação", "Transport": "Transporte", "Mobile/Internet": "Telemóvel/Internet", "Documents/Visa": "Documentos/Visto", "Medical": "Saúde", "Bank": "Banco", "Friend/Hundi": "Amigo/Hundi", "Salary unpaid": "Salário em atraso", "Overtime unpaid": "Horas extra por pagar", "Withheld": "Retido", "Friend/Relative": "Amigo/Familiar", "Bank/Loan": "Banco/Empréstimo", "Shop credit": "Fiado na loja", " (received)": " (recebido)", " (repaid)": " (pago)", "Received ✓": "Recebido ✓", "Delete": "Apagar", "I repaid": "Paguei", "Nothing added this month yet. Use the form above.": "Nada adicionado este mês. Use o formulário acima.", "Google Drive backup": "Cópia no Google Drive", "Sync Google Drive": "Sincronizar Google Drive", "Google Client ID (enter once)": "Google Client ID (uma vez)", "File backup": "Cópia em ficheiro", "Restore from file": "Restaurar de ficheiro", "Data is kept in a hidden app folder in your Drive, separate from your normal files.": "Os dados ficam numa pasta oculta da sua Drive.", "Backup": "Cópia de segurança", "Download backup file": "Descarregar cópia", "Choose Google Drive when saving the backup file.": "Escolha o Google Drive ao guardar o ficheiro.", "If you are logged in to Claude, data is saved privately to your account. Otherwise it stays on this phone only, so back up regularly.": "Se tiver sessão no Claude, os dados ficam na sua conta. Caso contrário ficam só neste telemóvel.", "Saved on this phone only": "Guardado só neste telemóvel", "Drive sync pending — tap the button above": "Sincronização pendente — toque no botão acima", "Syncing…": "A sincronizar…", "✓ Saved to Google Drive": "✓ Guardado no Google Drive", "Sync failed. Check internet and tap again": "Falha na sincronização. Verifique a internet", "Sign-in failed": "Falha no início de sessão", "Client ID saved. Now tap Sync.": "Client ID guardado. Toque em Sincronizar.", "Tap Sync to save to Drive": "Toque em Sincronizar para guardar", "✓ Saved to cloud": "✓ Guardado na nuvem", "Saved on this phone only (cloud off)": "Guardado só neste telemóvel (sem nuvem)", "Backup copied. Paste it somewhere safe.": "Cópia copiada. Guarde-a num local seguro.", "Delete this?": "Apagar isto?", "Enter Google Client ID first": "Introduza primeiro o Client ID", "Internet required": "É necessária internet", "Data restored": "Dados restaurados", "Invalid file": "Ficheiro inválido", "How much did you repay?": "Quanto pagou?", "Received ": "Recebido ", "Rate ": "Câmbio ", "Fee ": "Comissão ", "Repaid ": "Pago ", "Left ": "Falta ", "Groceries": "Mercearia", "Restaurant/Snacks": "Restaurante/Lanches", "Electricity": "Eletricidade", "Water": "Água", "Gas": "Gás", "Clothes": "Roupa", "Shoes": "Calçado", "Gifts": "Presentes", "Salon/Care": "Cabeleireiro/Higiene", "Laundry": "Lavandaria", "Household": "Casa", "Furniture": "Mobília", "Electronics": "Eletrónica", "Medicine": "Medicamentos", "Study/Course": "Estudos/Curso", "Children": "Filhos", "Family": "Família", "Travel": "Viagens", "Entertainment": "Lazer", "Sports/Gym": "Desporto/Ginásio", "Subscriptions": "Subscrições", "Tax/Fees": "Impostos/Taxas", "Insurance": "Seguros", "Repairs": "Reparações", "Car/Fuel": "Carro/Combustível", "Charity": "Donativos", "Festivals": "Festas", "Cigarettes": "Tabaco", "Fines": "Multas", "Emergency": "Emergência", "Owed to me": "Devem-me", "Owed to me: total (all months)": "Devem-me: total (todos os meses)", "I owe: total (all months)": "Devo: total (todos os meses)", "Type or pick a name": "Escreva ou escolha um nome", " (paid)": " (pago)", "Paid": "Pago", "Tap a name to settle": "Toque num nome para liquidar", "Change Client ID": "Alterar Client ID", "Received the full amount?": "Recebeu o valor total?", "Print": "Imprimir", "Google": "Google", "Language": "Idioma", "Theme": "Tema", "Send": "Enviar", "History": "Histórico", "Night mode": "Modo noturno", "Day mode": "Modo diurno", "Everything": "Tudo", "Today": "Hoje", "2 days": "2 dias", "This month": "Este mês", "This year": "Este ano", "All time": "Sempre", "From": "De", "To": "Até", "Download (Excel/CSV)": "Descarregar (Excel/CSV)", "Print / PDF": "Imprimir / PDF", "Close": "Fechar", "No entries in this period": "Sem registos neste período", "Forgot PIN?": "Esqueceu o PIN?", "PIN recovery": "Recuperar PIN", "Your email": "O seu email", "Your own question": "A sua pergunta", "Answer": "Resposta", "Save": "Guardar", "Enter a valid email, question and answer": "Introduza email, pergunta e resposta válidos", "Saved": "Guardado", "Verify": "Verificar", "Email or answer does not match": "Email ou resposta não coincidem", "Recovery question was not set up": "Pergunta de recuperação não definida", "Account": "Conta", "Security (PIN)": "Segurança (PIN)", "About": "Sobre", "Creator": "Criador", "Monetrix was created by Abdulla Hil Kafi, to keep income, expenses, money sent home, and dues and debts simple and organised.": "Monetrix foi criado por Abdulla Hil Kafi para organizar de forma simples receitas, despesas, envios e dívidas.", "1 week": "1 semana", "Time (leave empty for now)": "Hora (deixe vazio)", "Mobile banking": "Banca móvel", "Money transfer services": "Serviços de transferência", "Bank account": "Conta bancária", "Other ways": "Outras formas", "bKash": "bKash", "Nagad": "Nagad", "Rocket": "Rocket", "Upay": "Upay", "Tap": "Tap", "Islami Bank": "Islami Bank", "Dutch-Bangla Bank": "Dutch-Bangla Bank", "BRAC Bank": "BRAC Bank", "City Bank": "City Bank", "Pubali Bank": "Pubali Bank", "Sonali Bank": "Sonali Bank", "Agrani Bank": "Agrani Bank", "Janata Bank": "Janata Bank", "Rupali Bank": "Rupali Bank", "Turn on fingerprint / face unlock": "Ativar impressão digital / rosto", "Turn off fingerprint / face unlock": "Desativar impressão digital / rosto", "Unlock with fingerprint / face": "Desbloquear com impressão digital / rosto", "Fingerprint / face unlock is on": "Impressão digital / rosto ativo", "Could not turn on. Check that fingerprint or face lock is set up on your phone": "Não foi possível ativar. Verifique o bloqueio do telemóvel", "Not verified, enter PIN": "Não verificado, introduza o PIN", "Christmas allowance (Natal)": "Subsídio de Natal", "Holiday allowance (Férias)": "Subsídio de férias", "Meal allowance": "Subsídio de alimentação", "Part-time job": "Trabalho parcial", "Online income": "Rendimento online", "Outsourcing/Freelancing": "Freelancing", "YouTube/Social media": "YouTube/Redes sociais", "Business": "Negócio", "Delivery/Rides": "Entregas/Viagens", "Tips": "Gorjetas", "Commission": "Comissão", "Rent received": "Renda recebida", "Gift received": "Presente recebido", "Tax refund (IRS)": "Reembolso IRS", "Government benefit": "Apoio do Estado", "Investment/Profit": "Investimento/Lucro", "Money lent": "Dinheiro emprestado", "Holiday allowance unpaid": "Subsídio de férias em atraso", "Christmas allowance unpaid": "Subsídio de Natal em atraso", "Final settlement": "Acerto final", "Commission/Tips unpaid": "Comissão/Gorjetas por receber", "Online/Freelance unpaid": "Online/Freelance por receber", "Business receivable": "Negócio a receber", "Rent owed to me": "Renda que me devem", "Deposit refund (Caução)": "Caução a devolver", "Tax refund pending (IRS)": "Reembolso IRS pendente", "Savings group": "Grupo de poupança", "Personal loan from someone": "Empréstimo pessoal", "Credit card": "Cartão de crédito", "Instalments": "Prestações", "Rent due": "Renda a pagar", "Bill due": "Fatura a pagar", "Salary advance": "Adiantamento de salário", "Tax/Social security": "Impostos/Segurança Social", "Visa/Agent/Documents": "Visto/Agente/Documentos", "Flight ticket": "Bilhete de avião", "Medical debt": "Dívida médica", "Mobile bill": "Fatura do telemóvel", "Internet bill": "Fatura da internet", "Visa/Residence card expiry": "Validade do visto/residência", "🔔 Reminders": "🔔 Lembretes", "+ Add reminder": "+ Adicionar lembrete", "Start date": "Data de início", "Period (days)": "Prazo (dias)", "Name or note (optional)": "Nome ou nota (opcional)", "Repeat every period": "Repetir em cada período", "Save reminder": "Guardar lembrete", "Paid ✓": "Pago ✓", "Add to calendar": "Adicionar ao calendário", "No reminders": "Sem lembretes", "Has it been paid?": "Já foi pago?", "TV/Cable": "TV/Cabo", "Condominium fee": "Condomínio", "School/Child fee": "Propinas/Creche", "Transport pass": "Passe", "Gym fee": "Mensalidade do ginásio", "Tolls (Via Verde)": "Portagens (Via Verde)", "Social Security": "Segurança Social", "Health insurance": "Seguro de saúde", "Car insurance": "Seguro automóvel", "Home insurance": "Seguro da casa", "Car road tax (IUC)": "IUC", "Car inspection (IPO)": "Inspeção (IPO)", "Property tax (IMI)": "IMI", "Income tax (IRS)": "IRS", "Passport renewal": "Renovar passaporte", "Driving licence renewal": "Renovar carta de condução", "Domain/Hosting": "Domínio/Alojamento", "Pay within how many days": "Pagar em quantos dias", "Enter days to get a reminder": "Introduza os dias para o lembrete", "All paid ✓": "Tudo pago ✓", "Contact / Complaint": "Contacto / Reclamação", "Back online. Tap here to sync": "Online de novo. Toque para sincronizar", "Thank you for being with us": "Obrigado por estar connosco", "🔍 Search name or anything (all years)": "🔍 Procurar nome ou qualquer coisa (todos os anos)", "Shopping note": "Nota de compras", "📝 Shopping note": "📝 Nota de compras", "✕ Close": "✕ Fechar", "★ Add": "★ Adicionar", "Type your own item": "Escreva o seu artigo", "Search items (English, Bangla or Portuguese)": "Procurar artigos", "Tap ☆ to add to your to-buy list. After buying, tap the name and enter the amount to add it to expenses.": "Toque em ☆ para juntar à lista. Depois de comprar, toque no nome e escreva o valor.", "See less": "Ver menos", "OK": "OK", "Pay": "Pagar", "✏️ Edit days": "✏️ Editar prazo", "Days not set": "Prazo não definido", "Due today": "Vence hoje", "Still to receive": "Por receber", "Unpaid debts": "Dívidas por pagar", "Nothing to receive": "Nada a receber", "Nothing to pay": "Nada a pagar", "Part received": "Recebi parte", "Part pay": "Pagar parte", "All received ✓": "Recebi tudo ✓", "Send on WhatsApp": "Enviar por WhatsApp", "Download PDF": "Descarregar PDF", "Quantity, e.g. 2 kg": "Quantidade, ex. 2 kg", "Nothing found": "Nada encontrado", "Owed to me (total)": "Devem-me (total)", "Received back": "Já recebi", "I owed (total)": "Devia (total)", "I have paid": "Já paguei", "Still to pay": "Por pagar", "Added by me": "Adicionados por mim", "🛒 To buy": "🛒 Para comprar", "Rice, lentils & flour": "Arroz, leguminosas e farinha", "Vegetables": "Legumes", "Fruit": "Fruta", "Fish, meat, eggs & dairy": "Peixe, carne, ovos e laticínios", "Oil & spices": "Óleo e especiarias", "Snacks & drinks": "Lanches e bebidas", "Cleaning & household": "Limpeza e casa", "Personal care": "Higiene pessoal", "Cigarettes & alcohol": "Tabaco e álcool", "Clothes & shoes": "Roupa e calçado", "Chocolate & sweets": "Chocolate e doces", "Medicine & first aid": "Medicamentos", "Often forgotten: kitchen": "Esquecidos: cozinha", "Often forgotten: home": "Esquecidos: casa", "Often forgotten: personal": "Esquecidos: higiene", "Laundry & washing up": "Roupa e loiça", "Stationery": "Papelaria", "Baby items": "Bebé", "Mobile & electronics": "Telemóvel e eletrónica", "Gas, top-up & more": "Gás, carregamentos e outros", "Health & essentials": "Saúde", "Kitchen tools": "Utensílios de cozinha", "Home essentials": "Essenciais da casa"};
+  var PT={"Cash":"Dinheiro","Debit card":"Cartão de débito","Credit card":"Cartão de crédito","Payment method":"Método de pagamento","Enter new PIN": "Novo PIN", "Re-enter PIN": "Repita o PIN", "Re-enter new PIN": "Repita o novo PIN", "PINs did not match, try again": "Os PIN não coincidem", "PIN lock turned off": "Bloqueio por PIN desativado", "PIN created": "PIN criado", "PIN changed": "PIN alterado", "Cancel": "Cancelar", "Create PIN": "Criar PIN", "Change PIN": "Alterar PIN", "Remove PIN": "Remover PIN", "4-digit PIN to lock the app": "PIN de 4 dígitos para bloquear", "Enter PIN": "Introduza o PIN", "Unlock": "Desbloquear", "Wrong PIN": "PIN errado", "Set/change PIN lock": "Definir/alterar PIN", "Enter current PIN": "Introduza o PIN atual", "Enter new PIN (4-6 digits). Leave empty to turn lock off.": "Novo PIN (4-6 dígitos). Deixe vazio para desativar.", "PIN must be 4-6 digits": "O PIN deve ter 4-6 dígitos", "PIN set": "PIN definido", "In hand this month (income − expenses − sent home)": "Disponível este mês (receitas − despesas − envios)", "Total income": "Receita total", "Expenses": "Despesas", "Sent home": "Enviado para casa", "Still to receive (all months)": "Por receber (todos os meses)", "I owe: total due to creditors (all months)": "Devo: total em dívida (todos os meses)", "Income": "Receitas", "Salary": "Salário", "Send home": "Enviar", "I will get": "A receber", "I owe": "Devo", "Euro (€)": "Euro (€)", "Rate (1€ = ? Taka)": "Câmbio (1€ = ? Taka)", "Fee (€)": "Comissão (€)", "Note (optional)": "Nota (opcional)", "Creditor name (who you owe)": "Nome do credor", "Save income": "Guardar receita", "Save expense": "Guardar despesa", "Save transfer": "Guardar envio", "Save receivable": "Guardar a receber", "Save debt": "Guardar dívida", "This month’s list": "Lista deste mês", "Monthly salary": "Salário mensal", "Overtime": "Horas extra", "Bonus": "Bónus", "Other": "Outro", "Rent": "Renda", "Food": "Alimentação", "Transport": "Transporte", "Mobile/Internet": "Telemóvel/Internet", "Documents/Visa": "Documentos/Visto", "Medical": "Saúde", "Bank": "Banco", "Friend/Hundi": "Amigo/Hundi", "Salary unpaid": "Salário em atraso", "Overtime unpaid": "Horas extra por pagar", "Withheld": "Retido", "Friend/Relative": "Amigo/Familiar", "Bank/Loan": "Banco/Empréstimo", "Shop credit": "Fiado na loja", " (received)": " (recebido)", " (repaid)": " (pago)", "Received ✓": "Recebido ✓", "Delete": "Apagar", "I repaid": "Paguei", "Nothing added this month yet. Use the form above.": "Nada adicionado este mês. Use o formulário acima.", "Cloud backup": "Cópia na nuvem", "Cloud sync": "Sincronizar nuvem", "Client ID (enter once)": "Client ID (uma vez)", "File backup": "Cópia em ficheiro", "Restore from file": "Restaurar de ficheiro", "Data is kept in a hidden app folder in your Drive, separate from your normal files.": "Os dados ficam numa pasta oculta da sua Drive.", "Backup": "Cópia de segurança", "Download backup file": "Descarregar cópia", "Choose cloud storage when saving the backup file.": "Escolha a nuvem ao guardar o ficheiro.", "If you are logged in to Claude, data is saved privately to your account. Otherwise it stays on this phone only, so back up regularly.": "Se tiver sessão no Claude, os dados ficam na sua conta. Caso contrário ficam só neste telemóvel.", "Saved on this phone only": "Guardado só neste telemóvel", "Drive sync pending — tap the button above": "Sincronização pendente — toque no botão acima", "Syncing…": "A sincronizar…", "✓ Saved to cloud": "✓ Guardado na nuvem", "Sync failed. Check internet and tap again": "Falha na sincronização. Verifique a internet", "Sign-in failed": "Falha no início de sessão", "Client ID saved. Now tap Sync.": "Client ID guardado. Toque em Sincronizar.", "Tap Sync to save to Drive": "Toque em Sincronizar para guardar", "✓ Saved to cloud": "✓ Guardado na nuvem", "Saved on this phone only (cloud off)": "Guardado só neste telemóvel (sem nuvem)", "Backup copied. Paste it somewhere safe.": "Cópia copiada. Guarde-a num local seguro.", "Delete this?": "Apagar isto?", "Enter Client ID first": "Introduza primeiro o Client ID", "Internet required": "É necessária internet", "Data restored": "Dados restaurados", "Invalid file": "Ficheiro inválido", "How much did you repay?": "Quanto pagou?", "Received ": "Recebido ", "Rate ": "Câmbio ", "Fee ": "Comissão ", "Repaid ": "Pago ", "Left ": "Falta ", "Groceries": "Mercearia", "Restaurant/Snacks": "Restaurante/Lanches", "Electricity": "Eletricidade", "Water": "Água", "Gas": "Gás", "Clothes": "Roupa", "Shoes": "Calçado", "Gifts": "Presentes", "Salon/Care": "Cabeleireiro/Higiene", "Laundry": "Lavandaria", "Household": "Casa", "Furniture": "Mobília", "Electronics": "Eletrónica", "Medicine": "Medicamentos", "Study/Course": "Estudos/Curso", "Children": "Filhos", "Family": "Família", "Travel": "Viagens", "Entertainment": "Lazer", "Sports/Gym": "Desporto/Ginásio", "Subscriptions": "Subscrições", "Tax/Fees": "Impostos/Taxas", "Insurance": "Seguros", "Repairs": "Reparações", "Car/Fuel": "Carro/Combustível", "Charity": "Donativos", "Festivals": "Festas", "Cigarettes": "Tabaco", "Fines": "Multas", "Emergency": "Emergência", "Owed to me": "Devem-me", "Owed to me: total (all months)": "Devem-me: total (todos os meses)", "I owe: total (all months)": "Devo: total (todos os meses)", "Type or pick a name": "Escreva ou escolha um nome", " (paid)": " (pago)", "Paid": "Pago", "Tap a name to settle": "Toque num nome para liquidar", "Change Client ID": "Alterar Client ID", "Received the full amount?": "Recebeu o valor total?", "Print": "Imprimir", "Google": "Google", "Language": "Idioma", "Theme": "Tema", "Send": "Enviar", "History": "Histórico", "Night mode": "Modo noturno", "Day mode": "Modo diurno", "Everything": "Tudo", "Today": "Hoje", "2 days": "2 dias", "This month": "Este mês", "This year": "Este ano", "All time": "Sempre", "From": "De", "To": "Até", "Download (Excel/CSV)": "Descarregar (Excel/CSV)", "Print / PDF": "Imprimir / PDF", "Close": "Fechar", "No entries in this period": "Sem registos neste período", "Forgot PIN?": "Esqueceu o PIN?", "PIN recovery": "Recuperar PIN", "Your email": "O seu email", "Your own question": "A sua pergunta", "Answer": "Resposta", "Save": "Guardar", "Enter a valid email, question and answer": "Introduza email, pergunta e resposta válidos", "Saved": "Guardado", "Verify": "Verificar", "Email or answer does not match": "Email ou resposta não coincidem", "Recovery question was not set up": "Pergunta de recuperação não definida", "Account": "Conta", "Security (PIN)": "Segurança (PIN)", "About": "Sobre", "Creator": "Criador", "Monetrix was created by Abdulla Hil Kafi, to keep income, expenses, money sent home, and dues and debts simple and organised.": "Monetrix foi criado por Abdulla Hil Kafi para organizar de forma simples receitas, despesas, envios e dívidas.", "1 week": "1 semana", "Time (leave empty for now)": "Hora (deixe vazio)", "Mobile banking": "Banca móvel", "Money transfer services": "Serviços de transferência", "Bank account": "Conta bancária", "Other ways": "Outras formas", "bKash": "bKash", "Nagad": "Nagad", "Rocket": "Rocket", "Upay": "Upay", "Tap": "Tap", "Islami Bank": "Islami Bank", "Dutch-Bangla Bank": "Dutch-Bangla Bank", "BRAC Bank": "BRAC Bank", "City Bank": "City Bank", "Pubali Bank": "Pubali Bank", "Sonali Bank": "Sonali Bank", "Agrani Bank": "Agrani Bank", "Janata Bank": "Janata Bank", "Rupali Bank": "Rupali Bank", "Turn on fingerprint / face unlock": "Ativar impressão digital / rosto", "Turn off fingerprint / face unlock": "Desativar impressão digital / rosto", "Unlock with fingerprint / face": "Desbloquear com impressão digital / rosto", "Fingerprint / face unlock is on": "Impressão digital / rosto ativo", "Could not turn on. Check that fingerprint or face lock is set up on your phone": "Não foi possível ativar. Verifique o bloqueio do telemóvel", "Not verified, enter PIN": "Não verificado, introduza o PIN", "Christmas allowance (Natal)": "Subsídio de Natal", "Holiday allowance (Férias)": "Subsídio de férias", "Meal allowance": "Subsídio de alimentação", "Part-time job": "Trabalho parcial", "Online income": "Rendimento online", "Outsourcing/Freelancing": "Freelancing", "YouTube/Social media": "YouTube/Redes sociais", "Business": "Negócio", "Delivery/Rides": "Entregas/Viagens", "Tips": "Gorjetas", "Commission": "Comissão", "Rent received": "Renda recebida", "Gift received": "Presente recebido", "Tax refund (IRS)": "Reembolso IRS", "Government benefit": "Apoio do Estado", "Investment/Profit": "Investimento/Lucro", "Money lent": "Dinheiro emprestado", "Holiday allowance unpaid": "Subsídio de férias em atraso", "Christmas allowance unpaid": "Subsídio de Natal em atraso", "Final settlement": "Acerto final", "Commission/Tips unpaid": "Comissão/Gorjetas por receber", "Online/Freelance unpaid": "Online/Freelance por receber", "Business receivable": "Negócio a receber", "Rent owed to me": "Renda que me devem", "Deposit refund (Caução)": "Caução a devolver", "Tax refund pending (IRS)": "Reembolso IRS pendente", "Savings group": "Grupo de poupança", "Personal loan from someone": "Empréstimo pessoal", "Credit card": "Cartão de crédito", "Instalments": "Prestações", "Rent due": "Renda a pagar", "Bill due": "Fatura a pagar", "Salary advance": "Adiantamento de salário", "Tax/Social security": "Impostos/Segurança Social", "Visa/Agent/Documents": "Visto/Agente/Documentos", "Flight ticket": "Bilhete de avião", "Medical debt": "Dívida médica", "Mobile bill": "Fatura do telemóvel", "Internet bill": "Fatura da internet", "Visa/Residence card expiry": "Validade do visto/residência", "🔔 Reminders": "🔔 Lembretes", "+ Add reminder": "+ Adicionar lembrete", "Start date": "Data de início", "Period (days)": "Prazo (dias)", "Name or note (optional)": "Nome ou nota (opcional)", "Repeat every period": "Repetir em cada período", "Save reminder": "Guardar lembrete", "Paid ✓": "Pago ✓", "Add to calendar": "Adicionar ao calendário", "No reminders": "Sem lembretes", "Has it been paid?": "Já foi pago?", "TV/Cable": "TV/Cabo", "Condominium fee": "Condomínio", "School/Child fee": "Propinas/Creche", "Transport pass": "Passe", "Gym fee": "Mensalidade do ginásio", "Tolls (Via Verde)": "Portagens (Via Verde)", "Social Security": "Segurança Social", "Health insurance": "Seguro de saúde", "Car insurance": "Seguro automóvel", "Home insurance": "Seguro da casa", "Car road tax (IUC)": "IUC", "Car inspection (IPO)": "Inspeção (IPO)", "Property tax (IMI)": "IMI", "Income tax (IRS)": "IRS", "Passport renewal": "Renovar passaporte", "Driving licence renewal": "Renovar carta de condução", "Domain/Hosting": "Domínio/Alojamento", "Pay within how many days": "Pagar em quantos dias", "Enter days to get a reminder": "Introduza os dias para o lembrete", "All paid ✓": "Tudo pago ✓", "Contact / Complaint": "Contacto / Reclamação", "Back online. Tap here to sync": "Online de novo. Toque para sincronizar", "Thank you for being with us": "Obrigado por estar connosco", "🔍 Search name or anything (all years)": "🔍 Procurar nome ou qualquer coisa (todos os anos)", "Shopping note": "Nota de compras", "📝 Shopping note": "📝 Nota de compras", "✕ Close": "✕ Fechar", "★ Add": "★ Adicionar", "Type your own item": "Escreva o seu artigo", "Search items (English, Bangla or Portuguese)": "Procurar artigos", "Tap ☆ to add to your to-buy list. After buying, tap the name and enter the amount to add it to expenses.": "Toque em ☆ para juntar à lista. Depois de comprar, toque no nome e escreva o valor.", "See less": "Ver menos", "OK": "OK", "Pay": "Pagar", "✏️ Edit days": "✏️ Editar prazo", "Days not set": "Prazo não definido", "Due today": "Vence hoje", "Still to receive": "Por receber", "Unpaid debts": "Dívidas por pagar", "Nothing to receive": "Nada a receber", "Nothing to pay": "Nada a pagar", "Part received": "Recebi parte", "Part pay": "Pagar parte", "All received ✓": "Recebi tudo ✓", "Send on WhatsApp": "Enviar por WhatsApp", "Download PDF": "Descarregar PDF", "Quantity, e.g. 2 kg": "Quantidade, ex. 2 kg", "Nothing found": "Nada encontrado", "Owed to me (total)": "Devem-me (total)", "Received back": "Já recebi", "I owed (total)": "Devia (total)", "I have paid": "Já paguei", "Still to pay": "Por pagar", "Added by me": "Adicionados por mim", "🛒 To buy": "🛒 Para comprar", "Rice, lentils & flour": "Arroz, leguminosas e farinha", "Vegetables": "Legumes", "Fruit": "Fruta", "Fish, meat, eggs & dairy": "Peixe, carne, ovos e laticínios", "Oil & spices": "Óleo e especiarias", "Snacks & drinks": "Lanches e bebidas", "Cleaning & household": "Limpeza e casa", "Personal care": "Higiene pessoal", "Cigarettes & alcohol": "Tabaco e álcool", "Clothes & shoes": "Roupa e calçado", "Chocolate & sweets": "Chocolate e doces", "Medicine & first aid": "Medicamentos", "Often forgotten: kitchen": "Esquecidos: cozinha", "Often forgotten: home": "Esquecidos: casa", "Often forgotten: personal": "Esquecidos: higiene", "Laundry & washing up": "Roupa e loiça", "Stationery": "Papelaria", "Baby items": "Bebé", "Mobile & electronics": "Telemóvel e eletrónica", "Gas, top-up & more": "Gás, carregamentos e outros", "Health & essentials": "Saúde", "Kitchen tools": "Utensílios de cozinha", "Home essentials": "Essenciais da casa"};
   var R=[[/^See more \((\d+)\)$/,'Ver mais ($1)'],[/(\d+) days left/,'Faltam $1 dias'],[/(\d+) days overdue/,'$1 dias de atraso'],[/\bRepaid (?=€)/g,'Pago '],[/\bLeft (?=€)/g,'Falta '],[/\bReceived (?=€)/g,'Recebido '],[/ \(total\)$/,' (total)']];
   function one(t){
     var k=t.trim();if(!k)return t;
@@ -1033,5 +1137,122 @@ img{-webkit-user-drag:none}
 .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 input,select,.row>*,#hq button{min-width:0;max-width:100%}
 </style>
+<script>
+(function(){
+  var C={EUR:['€','ইউরো','Euro','🇪🇺'],BDT:['৳','বাংলাদেশি টাকা','Bangladeshi taka','🇧🇩'],USD:['$','মার্কিন ডলার','US dollar','🇺🇸'],GBP:['£','ব্রিটিশ পাউন্ড','British pound','🇬🇧'],INR:['₹','ভারতীয় রুপি','Indian rupee','🇮🇳'],PKR:['Rs ','পাকিস্তানি রুপি','Pakistani rupee','🇵🇰'],NPR:['रू','নেপালি রুপি','Nepalese rupee','🇳🇵'],LKR:['Rs ','শ্রীলঙ্কান রুপি','Sri Lankan rupee','🇱🇰'],CNY:['¥','চাইনিজ ইউয়ান','Chinese yuan','🇨🇳'],JPY:['¥','জাপানি ইয়েন','Japanese yen','🇯🇵'],KRW:['₩','কোরিয়ান ওন','Korean won','🇰🇷'],SAR:['SAR ','সৌদি রিয়াল','Saudi riyal','🇸🇦'],AED:['AED ','আমিরাতি দিরহাম','UAE dirham','🇦🇪'],QAR:['QAR ','কাতারি রিয়াল','Qatari riyal','🇶🇦'],KWD:['KWD ','কুয়েতি দিনার','Kuwaiti dinar','🇰🇼'],OMR:['OMR ','ওমানি রিয়াল','Omani rial','🇴🇲'],BHD:['BHD ','বাহরাইনি দিনার','Bahraini dinar','🇧🇭'],MYR:['RM ','মালয়েশিয়ান রিঙ্গিত','Malaysian ringgit','🇲🇾'],SGD:['S$','সিঙ্গাপুর ডলার','Singapore dollar','🇸🇬'],THB:['฿','থাই বাত','Thai baht','🇹🇭'],CAD:['C$','কানাডিয়ান ডলার','Canadian dollar','🇨🇦'],AUD:['A$','অস্ট্রেলিয়ান ডলার','Australian dollar','🇦🇺'],NZD:['NZ$','নিউজিল্যান্ড ডলার','New Zealand dollar','🇳🇿'],CHF:['CHF ','সুইস ফ্রাঁ','Swiss franc','🇨🇭'],SEK:['SEK ','সুইডিশ ক্রোনা','Swedish krona','🇸🇪'],NOK:['NOK ','নরওয়েজিয়ান ক্রোন','Norwegian krone','🇳🇴'],DKK:['DKK ','ড্যানিশ ক্রোন','Danish krone','🇩🇰'],PLN:['zł ','পোলিশ জ্লোটি','Polish zloty','🇵🇱'],TRY:['₺','তুর্কি লিরা','Turkish lira','🇹🇷'],RUB:['₽','রুশ রুবল','Russian ruble','🇷🇺'],BRL:['R$','ব্রাজিলিয়ান রিয়াল','Brazilian real','🇧🇷'],ZAR:['R','দক্ষিণ আফ্রিকান র‍্যান্ড','South African rand','🇿🇦']};
+  var cur=localStorage.getItem('pt-cur');if(!C[cur])cur='EUR';
+  var btn=document.createElement('button');btn.type='button';btn.className='mi';btn.id='curbtn';btn.setAttribute('aria-expanded','false');btn.innerHTML='<i>💱</i><span></span>';
+  var list=document.createElement('div');list.id='curls';list.hidden=true;
+  function paint(){
+    var bn=lang==='bn';
+    btn.lastChild.textContent=(bn?'কারেন্সি':lang==='pt'?'Moeda':'Currency')+': '+C[cur][3]+' '+C[cur][0].trim();
+    list.innerHTML=Object.keys(C).map(function(k){return '<button type="button" data-c="'+k+'" aria-pressed="'+(k===cur)+'"'+(k===cur?' class="on"':'')+'><i>'+C[k][3]+'</i><span>'+C[k][bn?1:2]+'</span><b>'+C[k][0].trim()+'</b></button>'}).join('');
+  }
+  paint();$('stb').appendChild(btn);$('stb').appendChild(list);
+  btn.onclick=function(){list.hidden=!list.hidden;btn.classList.toggle('on',!list.hidden);btn.setAttribute('aria-expanded',!list.hidden)};
+  list.onclick=function(e){var b=e.target.closest('button');if(!b)return;localStorage.setItem('pt-cur',b.dataset.c);location.reload()};
+  $('ls').addEventListener('click',function(){setTimeout(paint,0)});
+  if(cur==='EUR')return;
+  var S=C[cur][0];
+  function one(t){
+    return t.replace(/ইউরো \(€\)/g,C[cur][1]+' (€)').replace(/Euro \(€\)/g,C[cur][2]+' (€)').replace(/কত ইউরো/g,'কত '+C[cur][1]).replace(/€/g,function(){return S});
+  }
+  function run(){
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+    while(n=w.nextNode()){
+      if(/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.tagName)||n.parentNode.closest('#curls,#curbtn'))continue;
+      var v=one(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;
+    }
+    [].forEach.call(document.querySelectorAll('[placeholder]'),function(e){var v=one(e.placeholder);if(v!==e.placeholder)e.placeholder=v});
+  }
+  new MutationObserver(run).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder']});
+  run();
+})();
+</script>
+<style>
+#curls{display:grid;gap:6px;max-height:340px;overflow-y:auto;margin-bottom:10px;padding:8px;border:1px solid #ffffff26;border-radius:16px;background:#ffffff14}
+#curls[hidden]{display:none}
+#curls button{display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 12px;border:0;border-radius:12px;background:none;color:#fff;font:inherit;font-size:16px;font-weight:700;text-align:left;cursor:pointer}
+#curls i{font-style:normal;font-size:22px}#curls span{flex:1}
+#curls button.on{background:var(--cy);color:#23085a}
+</style>
+<script>
+(function(){
+  var dr=$('dr'),stb=$('stb');
+  function find(){var a=[].slice.call(arguments);return [].filter.call(dr.querySelectorAll('button.mi'),function(b){var i=b.querySelector('i');return i&&a.indexOf(i.textContent)>=0})[0]}
+  function put(to,b,withPanel){if(!b)return;var p=withPanel&&b.nextElementSibling;to.appendChild(b);if(p)to.appendChild(p)}
+  var acc=find('👤'),shop=find('📝'),his=find('📜'),set=$('stg'),about=find('ℹ️'),help=find('📩'),pin=find('🔐'),bak=find('💾'),md=find('🌙','☀️');
+  var gd=$('gs')&&$('gs').closest('.pn');put(dr,acc);if(gd)dr.appendChild(gd);put(dr,his);put(dr,shop);put(dr,set,true);put(dr,help,true);put(dr,about,true);
+  put(stb,$('lb'),true);put(stb,$('curbtn'),true);put(stb,md);put(stb,pin,true);put(stb,bak,true);
+})();
+</script>
+<script>
+var XT={'বিল পরিশোধ করুন':['Pay bill','Pagar fatura'],'মেইন ব্যালেন্স: এই মাসে হাতে আছে':['Main balance: in hand this month','Saldo principal: disponível este mês'],'এডিট':['Edit','Editar'],'হিসাব এডিট করুন':['Edit entry','Editar registo'],'টাকা (€)':['Amount (€)','Valor (€)'],'তারিখ':['Date','Data'],'ধরন':['Category','Categoria'],'নাম':['Name','Nome'],'নোট':['Note','Nota'],'রেট':['Rate','Taxa'],'ফি':['Fee','Comissão'],'সেভ করুন':['Save','Guardar'],'বাতিল':['Cancel','Cancelar'],'সঠিক টাকা ও তারিখ দিন':['Enter a valid amount and date','Introduza valor e data válidos'],
+'রিসেট':['Reset','Repor'],'এই মাস রিসেট':['Reset this month','Repor este mês'],'শেষ ২ মাস রিসেট':['Reset last 2 months','Repor últimos 2 meses'],'শেষ ১ বছর রিসেট':['Reset last 1 year','Repor último ano'],'সব সময়ের রিসেট':['Reset all time','Repor tudo'],'এই সময়ে কোনো হিসাব নেই':['No entries in this period','Sem registos neste período'],'টি হিসাব মুছে যাবে। আগে একটি ব্যাকআপ ফাইল নামবে। রিসেট করবেন?':[' entries will be deleted. A backup file downloads first. Reset?',' registos serão apagados. Primeiro é descarregada uma cópia. Repor?'],
+'সাইন আউট':['Sign out','Terminar sessão'],'সাইন আউট ও এই ফোন খালি করুন':['Sign out and clear this phone','Terminar sessão e limpar este telefone'],'আগে সিঙ্ক করুন, তারপর আবার চাপুন':['Sync first, then try again','Sincronize primeiro e tente de novo']};
+function X(k){var v=XT[k];return !v||lang==='bn'?k:v[lang==='pt'?1:0]}
+Object.keys(XT).forEach(function(k){EN[k]=XT[k][0];if(typeof PT!=='undefined')PT[XT[k][0]]=XT[k][1]});
+function editItem(id){
+  var it=items.filter(function(i){return i.id===id})[0];if(!it)return;
+  var F=[['amt','টাকা (€)','number'],['date','তারিখ','date'],['cat','ধরন','text']];
+  if(it.who)F.push(['who','নাম','text']);
+  if(it.type==='remit')F.push(['rate','রেট','number'],['fee','ফি','number']);
+  F.push(['note','নোট','text']);
+  var o=document.createElement('div');o.id='dlg';o.style.cssText='position:fixed;inset:0;z-index:90;background:#0009;display:flex;overflow:auto;padding:20px';
+  var box=document.createElement('div');box.className='c';box.style.cssText='width:100%;max-width:340px;margin:auto;display:grid;gap:8px';
+  var h=document.createElement('b');h.textContent=X('হিসাব এডিট করুন');box.appendChild(h);
+  var inp={};
+  F.forEach(function(f){var l=document.createElement('label'),n=document.createElement('input');l.textContent=X(f[1]);n.type=f[2];if(f[2]==='number'){n.step='any';n.min='0';n.inputMode='decimal'}n.value=it[f[0]]==null?'':it[f[0]];inp[f[0]]=n;l.appendChild(n);box.appendChild(l)});
+  function btn(t,c,fn){var b=document.createElement('button');b.type='button';b.className=c;b.textContent=X(t);b.onclick=fn;box.appendChild(b)}
+  btn('সেভ করুন','save',function(){
+    var a=+inp.amt.value;
+    if(!(a>0)||!inp.date.value||a<(it.back||0)){alert(X('সঠিক টাকা ও তারিখ দিন'));return}
+    F.forEach(function(f){var v=inp[f[0]].value;it[f[0]]=f[2]==='number'?Math.max(0,+v||0):f[0]==='cat'?v.replace(/[<>&"']/g,'').slice(0,60):v.slice(0,f[0]==='who'?80:200)});
+    it.up=Date.now();o.remove();save();render();
+  });
+  btn('বাতিল','tg',function(){o.remove()});
+  o.appendChild(box);document.body.appendChild(o);
+}
+function revive(o){
+  var map={},n=Date.now();
+  (o.items||[]).forEach(function(i){if(gone.indexOf(+i.id)>=0){map[i.id]=n;i.id=n++}});
+  (o.items||[]).forEach(function(i){if(map[i.src])i.src=map[i.src]});
+  return o;
+}
+function resetData(months){
+  var d=new Date(+today.slice(0,4),+today.slice(5,7)-months,1),cut=months?d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-01':'';
+  var hit={};items.forEach(function(i){if(i.date>=cut)hit[i.id]=1});
+  var del=items.filter(function(i){return hit[i.id]||hit[i.src]});
+  if(!del.length){alert(X('এই সময়ে কোনো হিসাব নেই'));return}
+  ask(del.length+X('টি হিসাব মুছে যাবে। আগে একটি ব্যাকআপ ফাইল নামবে। রিসেট করবেন?'),null,function(){
+    $('bk').click();
+    del.forEach(function(i){gone.push(i.id)});
+    items=items.filter(function(i){return del.indexOf(i)<0});
+    save();render();
+  });
+}
+function signOut(clear){
+  if(clear&&(busy||!localStorage.getItem('pt-g')||localStorage.getItem('pt-dirty'))){alert(X('আগে সিঙ্ক করুন, তারপর আবার চাপুন'));return}
+  ask(X(clear?'সাইন আউট ও এই ফোন খালি করুন':'সাইন আউট')+'?',null,function(){
+    clearTimeout(tmr);['pt-g','pt-tok','pt-mail'].forEach(function(k){localStorage.removeItem(k)});tok=null;tokExp=0;
+    if(clear){items=[];gone=[];localStorage.setItem(KEY,pack())}
+    location.reload();
+  });
+}
+setTab('expense');
+(function(){
+  var dr=$('dr'),box=$('stb'),labels=[];
+  function mk(p,cls,k,fn){var b=document.createElement('button');b.type='button';b.className=cls;b.onclick=fn;p.appendChild(b);labels.push([b,k]);return b}
+  var panel=document.createElement('div');panel.className='c';panel.hidden=true;panel.style.cssText='display:grid;gap:8px;margin-bottom:10px';
+  var rb=mk(box,'mi','রিসেট',function(){panel.hidden=!panel.hidden});
+  box.appendChild(panel);
+  [['এই মাস রিসেট',1],['শেষ ২ মাস রিসেট',2],['শেষ ১ বছর রিসেট',12],['সব সময়ের রিসেট',0]].forEach(function(r){mk(panel,'save',r[0],function(){resetData(r[1])})});
+  var acc=$('gs').parentNode;
+  [['সাইন আউট',false]].forEach(function(r){mk(acc,'tg',r[0],function(){signOut(r[1])}).style.cssText='width:100%;margin-top:8px'});
+  function paint(){labels.forEach(function(l){var t=(l[0]===rb?'♻️ ':'')+X(l[1]);if(l[0].textContent!==t)l[0].textContent=t})}
+  var base=applyLang;applyLang=function(){base();paint()};
+  paint();render();
+})();
+</script>
 </body>
 </html>
