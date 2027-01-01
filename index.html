@@ -1014,5 +1014,18 @@ Object.assign(EN,{'যোগাযোগ / অভিযোগ':'Contact / Compla
   window.addEventListener('online',function(){if(ok())sync()});
 })();
 </script>
+<style>
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img{-webkit-user-drag:none}
+</style>
+<script>
+['copy','cut','contextmenu','selectstart','dragstart'].forEach(function(t){
+  document.addEventListener(t,function(e){
+    var n=e.target.nodeType===1?e.target:e.target.parentElement;
+    if(!n||!n.closest('input,textarea,[contenteditable="true"]'))e.preventDefault();
+  });
+});
+</script>
 </body>
 </html>
