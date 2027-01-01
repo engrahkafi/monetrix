@@ -12,6 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f6f2;--card:#fff;--ink:#17221d;--mute:#69756f;--line:#e0e5df;--g:#23085a;--r:#c8372d;--y:#b7791f;--b:#2a5d9f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
@@ -118,6 +119,30 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--cy)}
 #mb{background:#d00000}#mb i{background:#fff}
 .mi.on,#ls button.on{color:#fff}#av{color:#fff}#tabs button.on,:root[data-theme="dark"] #tabs button.on{background:#d00000;color:#fff!important}
 .ri{border-bottom:2px solid #d00000}
+#q{margin-bottom:10px;border:2px solid #d00000}.yr{margin:12px 0 0;font-weight:700;border-bottom:2px solid #d00000}.fresh{animation:fresh 2s!important}@keyframes fresh{0%,60%{background:#ffe58a66}}
+@media print{#q{display:none}}
+#sm{display:flex;align-items:center;justify-content:center;gap:10px;margin:-18px auto 0;position:relative;padding:8px 10px 8px 20px;border:2px solid #fff;border-radius:99px;background:#1b57b0;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 8px 20px #0003}
+#sm b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#1b57b0}
+#sm:active,#sm[aria-expanded="true"]{background:#d00000}#sm:active b,#sm[aria-expanded="true"] b{color:#d00000}
+#list .li.more{display:none}@media print{#list .li.more{display:flex}#sm{display:none}}
+#hd{padding:8px 12px;gap:10px;border-bottom-width:3px;border-radius:0 0 18px 18px}
+#nm{font-size:clamp(15px,4.4vw,19px)}
+#mb{width:36px;height:36px;border-radius:10px;gap:4px}#mb i{width:18px;height:2px}
+#mb.on i:nth-child(1){transform:translateY(6px) rotate(45deg)}#mb.on i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+#tabs{padding:4px;border-radius:18px}#tabs button{font-size:10px;padding:4px 0;border-radius:14px}#tabs button i{font-size:17px}
+#tabs button.on{transform:translateY(-5px)}
+button.x[data-a="del"],button.x[data-off],button.x[data-d],button.x[data-a="pay"],button.x[data-a="paid"],button.x[data-pay],button.x[data-p],button.x[data-part],button.x[data-full],button.x[data-set],button.x[data-ed]{display:inline-block;margin:4px 2px 0;padding:3px 12px;border-radius:8px;color:#fff;font-size:13px;font-weight:700;line-height:1.6}
+button.x[data-a="del"],button.x[data-off],button.x[data-d]{background:#c4243c}
+button.x[data-a="pay"],button.x[data-a="paid"],button.x[data-pay],button.x[data-p],button.x[data-part],button.x[data-full]{background:#087a38}
+button.x[data-set],button.x[data-ed]{background:#1b57b0}
+.big small,.grid .c small{font-weight:700;color:var(--ink)}.big small{color:#fff;opacity:1}
+#bz{position:fixed;inset:0;z-index:40;overflow-y:auto;background:var(--bg);padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px))}#bz>div{max-width:520px;margin:0 auto;display:grid;gap:8px}
+.bi{display:flex;gap:6px;margin-top:6px}.bi button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;cursor:pointer}.bi .nm{flex:1;text-align:left}.bi .nm small{color:var(--mute);margin-left:6px}.bi .nm em{float:right;font-style:normal;font-weight:700;color:var(--in)}.bi .on{background:#087a38;color:#fff}
+@media print{#bz{display:none}}
+body{font-family:'Inter','Hind Siliguri',system-ui,sans-serif}
+#nm{font-family:'Poppins','Inter','Hind Siliguri',sans-serif;font-size:clamp(18px,5.9vw,27px);font-weight:800;letter-spacing:.2px;line-height:1.25}
+.li,.chip,#f.in,.grid .c,.big{animation:none!important}
+#sm{background:#23085a;border:0;border-bottom:4px solid #d00000}#sm b{color:#23085a}
 </style>
 </head>
 <body>
@@ -243,7 +268,7 @@ function merge(o){
 function schedule(){
   if(!CID){setStatus('শুধু এই ফোনে সেভ আছে');return}
   if(!ok()){if(localStorage.getItem('pt-g')&&navigator.onLine)signin();else setStatus('Drive সিঙ্ক বাকি — উপরের বাটন চাপুন');return}
-  clearTimeout(tmr);tmr=setTimeout(sync,800);
+  clearTimeout(tmr);tmr=setTimeout(sync,100);
 }
 function api(u,o){o=o||{};o.headers=Object.assign({Authorization:'Bearer '+tok},o.headers||{});return fetch(u,o).then(function(r){if(!r.ok)throw new Error(r.status);return r})}
 function sync(){
@@ -337,7 +362,7 @@ function render(){
   chips();
   var showList=mi.filter(function(i){return !((i.type==='debt'||i.type==='due')&&left(i)<0.005)});
   items.forEach(function(i){if((i.type==='due'&&!i.paid||i.type==='debt'&&(i.back||0)<i.amt)&&i.date.slice(0,7)!==m)showList.push(i)});
-  showList.sort(function(a,b){return b.date<a.date?-1:1});
+  showList.sort(function(a,b){return b.id-a.id});
   $('list').innerHTML=showList.length?showList.map(function(i){
     var sub=i.date+(i.note?' · '+esc(i.note):'');
     var done=i.type==='due'&&i.paid||i.type==='debt'&&(i.back||0)>=i.amt;
@@ -729,27 +754,142 @@ Object.assign(EN,{'কত দিনের মধ্যে পরিশোধ ক
   new MutationObserver(guard).observe($('lock'),{attributes:true,attributeFilter:['hidden']});guard();
 })();
 
-Object.assign(EN,{'যোগাযোগ / অভিযোগ':'Contact / Complaint','আপনার নাম':'Your name','আপনার সমস্যা বা অভিযোগ লিখুন':'Describe your problem or complaint','পাঠান':'Send','ইমেইল অ্যাপ দিয়ে পাঠান':'Send with your email app','আপনার নাম, ইমেইল ও বার্তা FormSubmit সেবার মাধ্যমে নির্মাতার ইমেইলে যাবে।':'Your name, email and message go to the creator’s email through the FormSubmit service.'});
+Object.assign(EN,{'যোগাযোগ / অভিযোগ':'Contact / Complaint','আমাদের সাথে থাকার জন্য ধন্যবাদ':'Thank you for being with us'});
 (function(){
   var TO=atob('ZW5ncmFoa2FmaUBnbWFpbC5jb20='),dr=$('dr');
   var b=document.createElement('button');b.type='button';b.className='mi';b.innerHTML='<i>📩</i><span>যোগাযোগ / অভিযোগ</span>';
-  var p=document.createElement('div');p.className='c';p.hidden=true;p.style.cssText='display:grid;gap:8px;margin-bottom:10px';
-  p.innerHTML='<input id="cn" maxlength="80" placeholder="আপনার নাম"><input id="ce" type="email" maxlength="120" placeholder="আপনার ইমেইল"><textarea id="cm" rows="5" maxlength="2000" placeholder="আপনার সমস্যা বা অভিযোগ লিখুন" style="font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></textarea><input id="chp" tabindex="-1" autocomplete="off" style="display:none"><button type="button" class="save" id="cs">পাঠান</button><b id="cr2" role="status"></b>';
-  p.hidden=true;p.style.display='none';
+  var p=document.createElement('div');p.className='c';p.hidden=true;p.style.cssText='text-align:center;margin-bottom:10px';
+  p.innerHTML='<a href="mailto:'+TO+'" style="display:block;padding:10px;border:2px solid #d00000;border-radius:10px;color:var(--ink);font-weight:700;overflow-wrap:anywhere">📧 '+TO+'</a><p style="margin:10px 0 0">আমাদের সাথে থাকার জন্য ধন্যবাদ</p>';
   dr.appendChild(b);dr.appendChild(p);
-  b.onclick=function(){var show=p.style.display==='none';p.hidden=!show;p.style.display=show?'grid':'none';b.classList.toggle('on',show)};
-  function say(bn,en){$('cr2').textContent=lang==='en'?en:bn}
-  $('cs').onclick=function(){
-    var n=$('cn').value.trim(),e=$('ce').value.trim(),m=$('cm').value.trim(),btn=this;
-    if($('chp').value)return;
-    if(!n||!/^\S+@\S+\.\S+$/.test(e)||!m)return say('নাম, সঠিক ইমেইল ও বার্তা লিখুন','Enter your name, a valid email and a message');
-    btn.disabled=true;say('পাঠানো হচ্ছে…','Sending…');
-    fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:n,email:e,message:m,_subject:'Kafi Money Manager: অভিযোগ/যোগাযোগ'})})
-    .then(function(r){return r.json()}).then(function(j){if(String(j.success)!=='true')throw 0;$('cm').value='';say('','');var o=document.createElement('div');o.id='ok';o.setAttribute('role','alertdialog');o.style.cssText='position:fixed;inset:0;z-index:95;background:#0009;display:flex;align-items:center;justify-content:center;padding:20px';o.innerHTML='<div class="c" style="width:100%;max-width:360px;max-height:90vh;overflow-y:auto;text-align:center;display:grid;gap:12px"><div style="font-size:48px">✅</div><b style="font-size:18px">Message Sent Successfully</b><p style="margin:0">Dear User,<br>Thank you for contacting us. Your message has been sent successfully. We will review it and get back to you as soon as possible.<br><b>Kind regards,<br>Kafi Money Manager</b></p><hr style="width:100%;border:0;border-top:2px solid #d00000"><b style="font-size:18px">বার্তা সফলভাবে পাঠানো হয়েছে</b><p style="margin:0">প্রিয় ব্যবহারকারী,<br>আমাদের সাথে যোগাযোগ করার জন্য ধন্যবাদ। আপনার মেসেজটি সাকসেসফুলি পাঠানো হয়েছে। আমরা বিষয়টি দেখে যত দ্রুত সম্ভব আপনাকে উত্তর দেব।<br><b>শুভেচ্ছান্তে,<br>Kafi Money Manager</b></p><button type="button" class="save" style="background:#d00000">'+'OK / ঠিক আছে'+'</button></div>';o.querySelector('button').onclick=function(){o.remove()};document.body.appendChild(o);$('cn').value=$('ce').value=''})
-    .catch(function(){say('পাঠানো যায়নি। ইন্টারনেট দেখে পরে আবার চেষ্টা করুন','Could not send. Check your internet and try again')})
-    .then(function(){btn.disabled=false});
-  };
+  b.onclick=function(){p.hidden=!p.hidden;b.classList.toggle('on',!p.hidden)};
   applyLang();
+})();
+</script>
+<script>
+(function(){
+  var q=document.createElement('input');q.type='search';q.id='q';q.setAttribute('list','names');q.autocomplete='off';q.placeholder='🔍 নাম বা যেকোনো কিছু লিখে খুঁজুন (সব বছর)';
+  var out=document.createElement('div');out.className='c';out.hidden=true;
+  var list=$('list');list.parentNode.insertBefore(q,list);list.parentNode.insertBefore(out,list);
+  EN[q.placeholder]='🔍 Search name or anything (all years)';
+  function T(bn,en){return lang==='en'?en:bn}
+  function norm(v){return String(v||'').normalize('NFC').trim().toLowerCase()}
+  function line(a,b,c){return '<div class="li"><span>'+a+'</span><b style="color:'+(c||'inherit')+'">'+b+'</b></div>'}
+  function find(){
+    var k=norm(q.value);out.hidden=!k;list.hidden=!!k;if(!k)return;
+    var r=items.filter(function(i){return i.type!=='rem'&&norm([i.who,i.note,i.cat,tx(i.cat),tx(lbl[i.type]),i.date,i.amt].join(' ')).indexOf(k)>=0}).sort(function(a,b){return a.date===b.date?b.id-a.id:a.date<b.date?1:-1});
+    if(!r.length){out.innerHTML='<div class="empty">'+T('কিছু পাওয়া যায়নি','Nothing found')+'</div>';return}
+    function sum(t,f){return r.filter(function(i){return i.type===t}).reduce(function(a,i){return a+f(i)},0)}
+    function amt(i){return i.amt}
+    function has(t){return r.some(function(i){return i.type===t})}
+    var h='';
+    if(has('due'))h+=line(T('আমি পাব (মোট)','Owed to me (total)'),eur(sum('due',amt)))+line(T('ফেরত পেয়েছি','Received back'),eur(sum('due',amt)-sum('due',left)),'var(--in)')+line(T('এখনও পাব','Still to receive'),eur(sum('due',left)),'var(--in)');
+    if(has('debt'))h+=line(T('সে আমার কাছে পাবে (মোট)','I owed (total)'),eur(sum('debt',amt)))+line(T('আমি দিয়েছি','I have paid'),eur(sum('debt',amt)-sum('debt',left)))+line(T('এখনও দিতে হবে','Still to pay'),eur(sum('debt',left)),'var(--out)');
+    ['salary','expense','remit'].forEach(function(t){if(has(t))h+=line(tx(lbl[t])+T(' (মোট)',' (total)'),eur(sum(t,amt)),color[t])});
+    var y='';
+    r.forEach(function(i){
+      var ny=i.date.slice(0,4);if(ny!==y){y=ny;h+='<div class="yr">'+y+'</div>'}
+      var due=i.type==='due'||i.type==='debt';
+      h+='<div class="li"><div>'+tx(lbl[i.type])+' · '+tx(i.cat)+(i.who?' · '+esc(i.who):'')+'<small>'+i.date+(i.note?' · '+esc(i.note):'')+(due?' · '+(left(i)<0.005?T('পরিশোধ','Paid'):T('বাকি ','Left ')+eur(left(i))):'')+'</small></div><div class="amt" style="color:'+color[i.type]+'">'+eur(i.amt)+'</div></div>';
+    });
+    out.innerHTML=h;
+  }
+  q.oninput=find;
+  var r=render;render=function(){r();find()};
+  $('f').addEventListener('submit',function(){
+    q.value='';find();
+    var n=list.querySelector('.li');if(n){n.classList.add('fresh');n.scrollIntoView({behavior:'smooth',block:'center'})}
+  });
+  window.addEventListener('storage',function(e){
+    if(e.key!==KEY||!e.newValue)return;
+    try{var p=JSON.parse(e.newValue);items=clean(p.items);gone=ids(p.del);render()}catch(x){}
+  });
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){render();if(ok())sync()}});
+  applyLang();
+})();
+</script>
+<script>
+(function(){
+  var open=false,list=$('list'),b=document.createElement('button');b.type='button';b.id='sm';
+  list.parentNode.insertBefore(b,list.nextSibling);
+  function draw(){
+    var l=list.querySelectorAll('.li'),n=l.length-3;
+    [].forEach.call(l,function(e,i){e.classList.toggle('more',!open&&i>2)});
+    b.hidden=n<1||list.hidden;b.setAttribute('aria-expanded',open);
+    var t=open?(lang==='en'?'See less':'কম দেখুন'):(lang==='en'?'See more ('+n+')':'আরও দেখুন ('+n.toLocaleString('bn-BD')+'টি)');
+    b.innerHTML='<span>'+t+'</span><b>'+(open?'▲':'▼')+'</b>';
+  }
+  b.onclick=function(){open=!open;draw();if(!open)$('lt').scrollIntoView({behavior:'smooth'})};
+  var r=render;render=function(){r();draw()};
+  $('q').addEventListener('input',draw);
+  $('mon').addEventListener('change',function(){open=false;draw()});
+  $('f').addEventListener('submit',draw);
+  draw();
+})();
+</script>
+<script>
+(function(){
+  var G=[
+  ['চাল-ডাল-আটা','বাজার/মুদি','চাল:arroz,বাসমতি চাল:arroz basmati,পোলাও চাল:arroz aromático,আটা:farinha integral,ময়দা:farinha,সুজি:sêmola,চিড়া:flocos de arroz,মুড়ি:arroz tufado,মসুর ডাল:lentilhas,মুগ ডাল:feijão mungo,ছোলা:grão-de-bico,বুটের ডাল:chana dal,রাজমা:feijão,নুডলস:noodles,পাস্তা:massa,ওটস:aveia,সেমাই:aletria,পাউরুটি:pão'],
+  ['শাকসবজি','বাজার/মুদি','আলু:batata,পেঁয়াজ:cebola,রসুন:alho,আদা:gengibre,টমেটো:tomate,কাঁচা মরিচ:malagueta,বেগুন:beringela,ফুলকপি:couve-flor,বাঁধাকপি:repolho,গাজর:cenoura,শসা:pepino,লাউ:cabaça,মিষ্টি কুমড়া:abóbora,করলা:melão amargo,ঢেঁড়স:quiabo,পটল:parwal,শিম:feijão plano,বরবটি:feijão verde,মটরশুঁটি:ervilhas,মুলা:rabanete,ক্যাপসিকাম:pimento,ব্রকলি:brócolos,পালং শাক:espinafres,লাল শাক:amaranto,পুঁই শাক:espinafre malabar,লেটুস:alface,ধনে পাতা:coentros,পুদিনা:hortelã,লেবু:limão,কচু:inhame,মিষ্টি আলু:batata-doce,মাশরুম:cogumelos'],
+  ['ফল','বাজার/মুদি','আপেল:maçã,কলা:banana,কমলা:laranja,মাল্টা:laranja,আঙুর:uvas,আম:manga,পেয়ারা:goiaba,পেঁপে:papaia,আনারস:ananás,তরমুজ:melancia,বাঙ্গি:melão,ডালিম:romã,নাশপাতি:pera,স্ট্রবেরি:morango,কিউই:kiwi,পীচ:pêssego,বরই:ameixa,চেরি:cereja,অ্যাভোকাডো:abacate,নারিকেল:coco,খেজুর:tâmaras'],
+  ['মাছ-মাংস-ডিম-দুধ','বাজার/মুদি','মুরগি:frango,গরুর মাংস:carne de vaca,খাসির মাংস:borrego/cabrito,হাঁস:pato,রুই মাছ:rohu,ইলিশ:hilsa,পাঙ্গাস:pangasius,তেলাপিয়া:tilápia,চিংড়ি:camarão,সার্ডিন:sardinha,বাকালাও:bacalhau,টুনা:atum,শুঁটকি:peixe seco,ডিম:ovos,দুধ:leite,দই:iogurte,মাখন:manteiga,ঘি:ghee,পনির:queijo'],
+  ['তেল-মসলা','বাজার/মুদি','সয়াবিন তেল:óleo de soja,সরিষার তেল:óleo de mostarda,সূর্যমুখী তেল:óleo de girassol,অলিভ অয়েল:azeite,লবণ:sal,চিনি:açúcar,গুড়:jagra,হলুদ:açafrão-da-índia,মরিচ গুঁড়া:pimentão picante,ধনে গুঁড়া:coentros em pó,জিরা:cominhos,গরম মসলা:garam masala,দারুচিনি:canela,এলাচ:cardamomo,লবঙ্গ:cravinho,তেজপাতা:louro,গোল মরিচ:pimenta preta,পাঁচফোড়ন:panch phoron,সরিষা:mostarda,ভিনেগার:vinagre,সয়া সস:molho de soja,টমেটো সস:ketchup'],
+  ['নাস্তা ও পানীয়','বাজার/মুদি','চা পাতা:chá,কফি:café,পানি:água,জুস:sumo,কোমল পানীয়:refrigerante,বিস্কুট:bolachas,চানাচুর:chanachur,চিপস:batatas fritas,জ্যাম:doce,মধু:mel,বাদাম:amendoim,কিসমিস:passas,চকলেট:chocolate,আইসক্রিম:gelado'],
+  ['পরিষ্কার ও ঘরের জিনিস','ঘরের জিনিসপত্র','কাপড় ধোয়ার পাউডার:detergente roupa,থালা ধোয়ার সাবান:detergente loiça,মেঝে পরিষ্কারক:limpa-chão,ব্লিচ:lixívia,ঝাড়ু:vassoura,স্পঞ্জ:esponja,ময়লার ব্যাগ:sacos do lixo,টিস্যু:lenços,টয়লেট পেপার:papel higiénico,কিচেন রোল:rolo de cozinha,অ্যালুমিনিয়াম ফয়েল:papel de alumínio,দিয়াশলাই:fósforos,বাল্ব:lâmpada,ব্যাটারি:pilhas,হাঁড়ি-পাতিল:panelas,প্লেট-গ্লাস:pratos e copos,বিছানার চাদর:lençóis,বালিশ:almofada,কম্বল:cobertor,তোয়ালে:toalha'],
+  ['ব্যক্তিগত যত্ন','সেলুন/প্রসাধনী','সাবান:sabonete,শ্যাম্পু:champô,টুথপেস্ট:pasta de dentes,টুথব্রাশ:escova de dentes,নারিকেল তেল:óleo de coco,লোশন/ক্রিম:creme,ডিওডোরেন্ট:desodorizante,রেজার:lâmina de barbear,শেভিং ফোম:espuma de barbear,চিরুনি:pente,নেইল কাটার:corta-unhas,স্যানিটারি প্যাড:pensos higiénicos,ডায়াপার:fraldas'],
+  ['সিগারেট ও মদ','অন্যান্য','সিগারেট:cigarros,তামাক:tabaco,লাইটার:isqueiro,ওয়াইন:vinho,হুইস্কি:whisky,বিয়ার:cerveja,ভদকা:vodka,রাম:rum,জিন:gin,অন্যান্য মদ:bebidas alcoólicas,এনার্জি ড্রিংক:bebida energética'],
+  ['জামাকাপড় ও জুতা','জামাকাপড়','বড় জামা:casaco,শার্ট:camisa,টি-শার্ট:t-shirt,প্যান্ট:calças,জিন্স:calças de ganga,জ্যাকেট:blusão,সোয়েটার:camisola,লুঙ্গি:lungi,পাঞ্জাবি:panjabi,শাড়ি:sari,সালোয়ার কামিজ:salwar kameez,অন্তর্বাস:roupa interior,মোজা:meias,টুপি:gorro,জুতা:sapatos,স্যান্ডেল:chinelos,ছাতা:guarda-chuva,ব্যাগ:mala'],
+  ['চকলেট ও মিষ্টি','বাজার/মুদি','ডার্ক চকলেট:chocolate negro,মিল্ক চকলেট:chocolate de leite,ক্যান্ডি:rebuçados,চুইংগাম:pastilhas,কেক:bolo,মিষ্টি:doces'],
+  ['ওষুধ ও প্রাথমিক চিকিৎসা','ওষুধ','প্যারাসিটামল:paracetamol,স্যালাইন (ORS):soro oral,ব্যান্ডেজ:pensos rápidos,অ্যান্টিসেপটিক:antisséptico,থার্মোমিটার:termómetro,ভিটামিন:vitaminas,মাস্ক:máscara']];
+  var E={"চাল": "Rice", "বাসমতি চাল": "Basmati rice", "পোলাও চাল": "Aromatic rice", "আটা": "Wholemeal flour", "ময়দা": "Flour", "সুজি": "Semolina", "চিড়া": "Flattened rice", "মুড়ি": "Puffed rice", "মসুর ডাল": "Red lentils", "মুগ ডাল": "Mung beans", "ছোলা": "Chickpeas", "বুটের ডাল": "Split chickpeas", "রাজমা": "Kidney beans", "নুডলস": "Noodles", "পাস্তা": "Pasta", "ওটস": "Oats", "সেমাই": "Vermicelli", "পাউরুটি": "Bread", "আলু": "Potato", "পেঁয়াজ": "Onion", "রসুন": "Garlic", "আদা": "Ginger", "টমেটো": "Tomato", "কাঁচা মরিচ": "Green chilli", "বেগুন": "Eggplant", "ফুলকপি": "Cauliflower", "বাঁধাকপি": "Cabbage", "গাজর": "Carrot", "শসা": "Cucumber", "লাউ": "Bottle gourd", "মিষ্টি কুমড়া": "Pumpkin", "করলা": "Bitter gourd", "ঢেঁড়স": "Okra", "পটল": "Pointed gourd", "শিম": "Flat beans", "বরবটি": "Green beans", "মটরশুঁটি": "Peas", "মুলা": "Radish", "ক্যাপসিকাম": "Bell pepper", "ব্রকলি": "Broccoli", "পালং শাক": "Spinach", "লাল শাক": "Red amaranth", "পুঁই শাক": "Malabar spinach", "লেটুস": "Lettuce", "ধনে পাতা": "Coriander leaves", "পুদিনা": "Mint", "লেবু": "Lemon", "কচু": "Taro", "মিষ্টি আলু": "Sweet potato", "মাশরুম": "Mushroom", "আপেল": "Apple", "কলা": "Banana", "কমলা": "Orange", "মাল্টা": "Sweet orange", "আঙুর": "Grapes", "আম": "Mango", "পেয়ারা": "Guava", "পেঁপে": "Papaya", "আনারস": "Pineapple", "তরমুজ": "Watermelon", "বাঙ্গি": "Melon", "ডালিম": "Pomegranate", "নাশপাতি": "Pear", "স্ট্রবেরি": "Strawberry", "কিউই": "Kiwi", "পীচ": "Peach", "বরই": "Plum", "চেরি": "Cherry", "অ্যাভোকাডো": "Avocado", "নারিকেল": "Coconut", "খেজুর": "Dates", "মুরগি": "Chicken", "গরুর মাংস": "Beef", "খাসির মাংস": "Goat/Lamb", "হাঁস": "Duck", "রুই মাছ": "Rohu fish", "ইলিশ": "Hilsa", "পাঙ্গাস": "Pangasius", "তেলাপিয়া": "Tilapia", "চিংড়ি": "Shrimp", "সার্ডিন": "Sardine", "বাকালাও": "Codfish", "টুনা": "Tuna", "শুঁটকি": "Dried fish", "ডিম": "Eggs", "দুধ": "Milk", "দই": "Yogurt", "মাখন": "Butter", "ঘি": "Ghee", "পনির": "Cheese", "সয়াবিন তেল": "Soybean oil", "সরিষার তেল": "Mustard oil", "সূর্যমুখী তেল": "Sunflower oil", "অলিভ অয়েল": "Olive oil", "লবণ": "Salt", "চিনি": "Sugar", "গুড়": "Jaggery", "হলুদ": "Turmeric", "মরিচ গুঁড়া": "Chilli powder", "ধনে গুঁড়া": "Coriander powder", "জিরা": "Cumin", "গরম মসলা": "Garam masala", "দারুচিনি": "Cinnamon", "এলাচ": "Cardamom", "লবঙ্গ": "Clove", "তেজপাতা": "Bay leaf", "গোল মরিচ": "Black pepper", "পাঁচফোড়ন": "Five spice", "সরিষা": "Mustard", "ভিনেগার": "Vinegar", "সয়া সস": "Soy sauce", "টমেটো সস": "Ketchup", "চা পাতা": "Tea leaves", "কফি": "Coffee", "পানি": "Water", "জুস": "Juice", "কোমল পানীয়": "Soft drink", "বিস্কুট": "Biscuits", "চানাচুর": "Chanachur mix", "চিপস": "Chips", "জ্যাম": "Jam", "মধু": "Honey", "বাদাম": "Peanuts", "কিসমিস": "Raisins", "চকলেট": "Chocolate", "আইসক্রিম": "Ice cream", "কাপড় ধোয়ার পাউডার": "Laundry detergent", "থালা ধোয়ার সাবান": "Dish soap", "মেঝে পরিষ্কারক": "Floor cleaner", "ব্লিচ": "Bleach", "ঝাড়ু": "Broom", "স্পঞ্জ": "Sponge", "ময়লার ব্যাগ": "Bin bags", "টিস্যু": "Tissues", "টয়লেট পেপার": "Toilet paper", "কিচেন রোল": "Kitchen roll", "অ্যালুমিনিয়াম ফয়েল": "Foil", "দিয়াশলাই": "Matches", "বাল্ব": "Light bulb", "ব্যাটারি": "Batteries", "হাঁড়ি-পাতিল": "Pots and pans", "প্লেট-গ্লাস": "Plates and glasses", "বিছানার চাদর": "Bed sheet", "বালিশ": "Pillow", "কম্বল": "Blanket", "তোয়ালে": "Towel", "সাবান": "Soap", "শ্যাম্পু": "Shampoo", "টুথপেস্ট": "Toothpaste", "টুথব্রাশ": "Toothbrush", "নারিকেল তেল": "Coconut oil", "লোশন/ক্রিম": "Lotion/Cream", "ডিওডোরেন্ট": "Deodorant", "রেজার": "Razor", "শেভিং ফোম": "Shaving foam", "চিরুনি": "Comb", "নেইল কাটার": "Nail cutter", "স্যানিটারি প্যাড": "Sanitary pads", "ডায়াপার": "Diapers", "সিগারেট": "Cigarettes", "তামাক": "Tobacco", "লাইটার": "Lighter", "ওয়াইন": "Wine", "হুইস্কি": "Whisky", "বিয়ার": "Beer", "ভদকা": "Vodka", "রাম": "Rum", "জিন": "Gin", "অন্যান্য মদ": "Other alcohol", "এনার্জি ড্রিংক": "Energy drink", "বড় জামা": "Coat", "শার্ট": "Shirt", "টি-শার্ট": "T-shirt", "প্যান্ট": "Trousers", "জিন্স": "Jeans", "জ্যাকেট": "Jacket", "সোয়েটার": "Sweater", "লুঙ্গি": "Lungi", "পাঞ্জাবি": "Panjabi", "শাড়ি": "Saree", "সালোয়ার কামিজ": "Salwar kameez", "অন্তর্বাস": "Underwear", "মোজা": "Socks", "টুপি": "Cap", "জুতা": "Shoes", "স্যান্ডেল": "Sandals", "ছাতা": "Umbrella", "ব্যাগ": "Bag", "ডার্ক চকলেট": "Dark chocolate", "মিল্ক চকলেট": "Milk chocolate", "ক্যান্ডি": "Candy", "চুইংগাম": "Chewing gum", "কেক": "Cake", "মিষ্টি": "Sweets", "প্যারাসিটামল": "Paracetamol", "স্যালাইন (ORS)": "Oral saline (ORS)", "ব্যান্ডেজ": "Bandages", "অ্যান্টিসেপটিক": "Antiseptic", "থার্মোমিটার": "Thermometer", "ভিটামিন": "Vitamins", "মাস্ক": "Mask", "চাল-ডাল-আটা": "Rice, lentils & flour", "শাকসবজি": "Vegetables", "ফল": "Fruit", "মাছ-মাংস-ডিম-দুধ": "Fish, meat, eggs & dairy", "তেল-মসলা": "Oil & spices", "নাস্তা ও পানীয়": "Snacks & drinks", "পরিষ্কার ও ঘরের জিনিস": "Cleaning & household", "ব্যক্তিগত যত্ন": "Personal care", "সিগারেট ও মদ": "Cigarettes & alcohol", "জামাকাপড় ও জুতা": "Clothes & shoes", "চকলেট ও মিষ্টি": "Chocolate & sweets", "ওষুধ ও প্রাথমিক চিকিৎসা": "Medicine & first aid", "আমার যোগ করা": "Added by me", "🛒 কিনতে হবে": "🛒 To buy"};
+  function L(x){return lang==='en'&&E[x]?E[x]:x}
+  Object.assign(EN,{'বাজার নোট':'Shopping note','📝 বাজার নোট':'📝 Shopping note','✕ বন্ধ করুন':'✕ Close','★ যোগ':'★ Add','নিজের মতো নাম লিখুন':'Type your own item','জিনিস খুঁজুন (বাংলা বা পর্তুগিজ)':'Search items (English, Bangla or Portuguese)','☆ চাপলে "কিনতে হবে" তালিকায় যাবে। কেনার পর নামে চাপ দিয়ে টাকা লিখুন, খরচে যোগ হবে।':'Tap ☆ to add to your to-buy list. After buying, tap the name and enter the amount to add it to expenses.'});
+  var K='pt-mylist',m;try{m=JSON.parse(localStorage.getItem(K))}catch(e){}
+  if(!m||!m.want||!m.add)m={want:[],add:[]};
+  function keep(){localStorage.setItem(K,JSON.stringify(m))}
+  var o=document.createElement('div');o.id='bz';o.hidden=true;
+  o.innerHTML='<div><button type="button" class="save" id="bx" style="background:#d00000">✕ বন্ধ করুন</button><h1 style="margin:0">📝 বাজার নোট</h1><small>☆ চাপলে "কিনতে হবে" তালিকায় যাবে। কেনার পর নামে চাপ দিয়ে টাকা লিখুন, খরচে যোগ হবে।</small><div class="c" style="display:flex;gap:6px"><input id="bn" maxlength="60" placeholder="নিজের মতো নাম লিখুন"><button type="button" class="save" id="ba" style="white-space:nowrap">★ যোগ</button></div><input type="search" id="bq" placeholder="জিনিস খুঁজুন (বাংলা বা পর্তুগিজ)"><div id="bl"></div></div>';
+  document.body.appendChild(o);
+  function n(v){return v.normalize('NFC').trim().toLowerCase()}
+  function draw(){
+    var q=n($('bq').value),mon=today.slice(0,7),got={},all={};
+    items.forEach(function(i){if(i.type==='expense'&&i.note&&i.date.slice(0,7)===mon)got[i.note]=(got[i.note]||0)+i.amt});
+    var groups=G.map(function(g){return [g[0],g[1],g[2].split(',').map(function(x){return x.split(':')})]});
+    if(m.add.length)groups.push(['আমার যোগ করা','বাজার/মুদি',m.add.map(function(x){return [x,'']})]);
+    groups.forEach(function(g){g[2].forEach(function(x){all[x[0]]=[x[0],x[1],g[1]]})});
+    function paid(b){return (got[b]||0)+(E[b]?got[E[b]]||0:0)}
+    function row(x){var w=m.want.indexOf(x[0])>=0;return '<div class="bi"><button type="button" class="nm" data-buy="'+esc(x[0])+'" data-c="'+esc(x[2])+'">'+esc(L(x[0]))+'<small>'+esc(x[1])+'</small>'+(paid(x[0])?'<em>✓ '+eur(paid(x[0]))+'</em>':'')+'</button><button type="button" class="'+(w?'on':'')+'" data-w="'+esc(x[0])+'">'+(w?'★':'☆')+'</button></div>'}
+    function box(t,l){return l.length?'<div class="c" style="margin-bottom:8px"><b>'+esc(L(t))+'</b>'+l.map(row).join('')+'</div>':''}
+    function hit(x){return !q||n(x[0]+' '+(E[x[0]]||'')+' '+x[1]).indexOf(q)>=0}
+    var h=box('🛒 কিনতে হবে',m.want.map(function(w){return all[w]}).filter(function(x){return x&&hit(x)}));
+    groups.forEach(function(g){h+=box(g[0],g[2].map(function(x){return all[x[0]]}).filter(hit))});
+    if(q&&!Object.keys(all).some(function(k){return n(k)===q||n(E[k]||'')===q}))h+='<button type="button" class="save" data-new="1" style="width:100%">+ "'+esc($('bq').value.trim())+'" '+(lang==='en'?'add to list':'তালিকায় যোগ করুন')+'</button>';
+    $('bl').innerHTML=h;applyLang();
+  }
+  $('bq').oninput=draw;
+  $('ba').onclick=function(){
+    var v=$('bn').value.trim().slice(0,60);if(!v)return $('bn').focus();
+    var known=m.add.indexOf(v)>=0||G.some(function(g){return g[2].split(',').some(function(x){return x.split(':')[0]===v})});
+    if(!known)m.add.push(v);if(m.want.indexOf(v)<0)m.want.push(v);keep();$('bn').value='';$('bq').value='';draw();
+  };
+  $('bn').onkeydown=function(e){if(e.key==='Enter')$('ba').click()};
+  $('bx').onclick=function(){o.hidden=true};
+  $('bl').onclick=function(e){
+    var t=e.target.closest('button');if(!t)return;
+    var d=t.dataset;
+    if(d.new){var v=$('bq').value.trim().slice(0,60);if(v){m.add.push(v);m.want.push(v);keep();$('bq').value='';draw()}return}
+    if(d.w){var k=m.want.indexOf(d.w);if(k<0)m.want.push(d.w);else m.want.splice(k,1);keep();draw();return}
+    if(d.buy)ask(L(d.buy)+(lang==='en'?' — how much (€)?':' — কত ইউরো (€)?'),'',function(v){
+      items.push({id:Date.now(),type:'expense',amt:v,date:today,cat:d.c,note:L(d.buy)});
+      m.want=m.want.filter(function(x){return x!==d.buy});keep();
+      $('mon').value=today.slice(0,7);save();render();draw();
+    });
+  };
+  var btn=document.createElement('button');btn.type='button';btn.className='mi';btn.innerHTML='<i>📝</i><span>বাজার নোট</span>';
+  btn.onclick=function(){$('sh').click();o.hidden=false;$('bq').value='';draw()};
+  var acc=[].filter.call($('dr').querySelectorAll('button.mi'),function(b){var i=b.querySelector('i');return i&&i.textContent==='👤'})[0];
+  if(acc)$('dr').insertBefore(btn,acc.nextElementSibling.nextSibling);else $('dr').appendChild(btn);
+  new MutationObserver(function(){o.inert=!$('lock').hidden}).observe($('lock'),{attributes:true});o.inert=!$('lock').hidden;
 })();
 </script>
 </body>
