@@ -143,6 +143,12 @@ body{font-family:'Inter','Hind Siliguri',system-ui,sans-serif}
 #nm{font-family:'Poppins','Inter','Hind Siliguri',sans-serif;font-size:clamp(18px,5.9vw,27px);font-weight:800;letter-spacing:.2px;line-height:1.25}
 .li,.chip,#f.in,.grid .c,.big{animation:none!important}
 #sm{background:#23085a;border:0;border-bottom:4px solid #d00000}#sm b{color:#23085a}
+.tag{display:inline-block;white-space:nowrap}
+.gh{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;padding:4px 0;cursor:pointer;text-align:left}.gh[aria-expanded="true"]{color:#d00000}
+.qt{margin-top:4px}.wa{width:100%;margin-top:8px;padding:10px;border:0;border-radius:10px;background:#087a38;color:#fff;font-weight:700;cursor:pointer}
+#pp{display:none}@media print{body.pl>*:not(#pp){display:none!important}body.pl>#pp{display:block;color:#000;font-size:18px}body.pl{background:#fff}}
+.bi button.rm{background:#c4243c;color:#fff;border-color:#c4243c;font-weight:700}
+#ls{display:grid;min-height:0;padding:8px;gap:6px}#ls[hidden]{display:none!important}#ls button{text-align:left;padding:0 14px;background:#ffffff14}#ls button.on{background:var(--cy)}
 </style>
 </head>
 <body>
@@ -195,8 +201,8 @@ body{font-family:'Inter','Hind Siliguri',system-ui,sans-serif}
 
 <script>
 var KEY='pt-hishab-v1', items=[], tab='salary', $=function(i){return document.getElementById(i)};
-var EN={'নতুন PIN দিন':'Enter new PIN','আবার PIN দিন':'Re-enter PIN','আবার নতুন PIN দিন':'Re-enter new PIN','দুটো PIN মেলেনি, আবার দিন':'PINs did not match, try again','PIN বন্ধ হয়েছে':'PIN lock turned off','PIN তৈরি হয়েছে':'PIN created','PIN বদলানো হয়েছে':'PIN changed','বাতিল':'Cancel','PIN তৈরি করুন':'Create PIN','PIN বদলান':'Change PIN','PIN বন্ধ করুন':'Remove PIN','অ্যাপ লক করতে ৪ সংখ্যার PIN':'4-digit PIN to lock the app','PIN দিন':'Enter PIN','খুলুন':'Unlock','ভুল PIN':'Wrong PIN','PIN লক সেট/বদলান':'Set/change PIN lock','বর্তমান PIN দিন':'Enter current PIN','নতুন PIN দিন (৪-৬ সংখ্যা)। ফাঁকা রাখলে লক বন্ধ হবে।':'Enter new PIN (4-6 digits). Leave empty to turn lock off.','PIN লক বন্ধ হয়েছে':'PIN lock turned off','PIN ৪-৬টি সংখ্যা হতে হবে':'PIN must be 4-6 digits','PIN সেট হয়েছে':'PIN set',"এই মাসে হাতে আছে (আয় − খরচ − দেশে পাঠানো)": "In hand this month (income − expenses − sent home)", "মোট আয়": "Total income", "খরচ": "Expenses", "দেশে পাঠিয়েছি": "Sent home", "এখনও পাইনি (সব মাস)": "Still to receive (all months)", "আমি দেব: পাওনাদারদের মোট বাকি (সব মাস)": "I owe: total due to creditors (all months)", "আয়": "Income", "বেতন": "Salary", "দেশে পাঠানো": "Send home", "আমি পাব": "I will get", "আমি দেব": "I owe", "ইউরো (€)": "Euro (€)", "রেট (১€ = ? টাকা)": "Rate (1€ = ? Taka)", "ফি (€)": "Fee (€)", "নোট (ঐচ্ছিক)": "Note (optional)", "পাওনাদারের নাম (কার কাছে দেনা)": "Creditor name (who you owe)", "আয় সেভ করুন": "Save income", "খরচ সেভ করুন": "Save expense", "পাঠানো সেভ করুন": "Save transfer", "আমি পাব সেভ করুন": "Save receivable", "দেনা সেভ করুন": "Save debt", "এই মাসের তালিকা": "This month’s list", "মাসিক বেতন": "Monthly salary", "ওভারটাইম": "Overtime", "বোনাস": "Bonus", "অন্যান্য": "Other", "বাসা ভাড়া": "Rent", "খাবার": "Food", "যাতায়াত": "Transport", "মোবাইল/ইন্টারনেট": "Mobile/Internet", "কাগজপত্র/ভিসা": "Documents/Visa", "চিকিৎসা": "Medical", "ব্যাংক": "Bank", "বন্ধু/হুন্ডি": "Friend/Hundi", "বেতন বাকি": "Salary unpaid", "ওভারটাইম বাকি": "Overtime unpaid", "কেটে রেখেছে": "Withheld", "বন্ধু/আত্মীয়": "Friend/Relative", "ব্যাংক/লোন": "Bank/Loan", "দোকান/বাকি": "Shop credit", " (পেয়েছি)": " (received)", " (শোধ)": " (repaid)", "পেয়েছি ✓": "Received ✓", "মুছুন": "Delete", "শোধ দিলাম": "I repaid", "এই মাসে এখনও কিছু লেখা হয়নি। উপরের ফর্ম থেকে যোগ করুন।": "Nothing added this month yet. Use the form above.", "Google Drive ব্যাকআপ": "Google Drive backup", "Google Drive সিঙ্ক": "Sync Google Drive", "Google Client ID (একবার বসান)": "Google Client ID (enter once)", "ফাইল ব্যাকআপ": "File backup", "ফাইল থেকে ফেরান": "Restore from file", "হিসাব Drive-এর গোপন অ্যাপ-ফোল্ডারে থাকে, আপনার Drive-এর সাধারণ ফাইলের সাথে মেশে না।": "Data is kept in a hidden app folder in your Drive, separate from your normal files.", "ব্যাকআপ": "Backup", "ব্যাকআপ ফাইল নিন": "Download backup file", "ব্যাকআপ ফাইল সেভ করার সময় Google Drive বেছে নিন।": "Choose Google Drive when saving the backup file.", "Claude-এ লগইন থাকলে হিসাব আপনার অ্যাকাউন্টে প্রাইভেট ক্লাউডে সেভ হয়। না থাকলে শুধু এই ফোনে থাকে, তাই নিয়মিত ব্যাকআপ নিন।": "If you are logged in to Claude, data is saved privately to your account. Otherwise it stays on this phone only, so back up regularly.", "শুধু এই ফোনে সেভ আছে": "Saved on this phone only", "Drive সিঙ্ক বাকি — উপরের বাটন চাপুন": "Drive sync pending — tap the button above", "সিঙ্ক হচ্ছে…": "Syncing…", "✓ Google Drive-এ সেভ হয়েছে": "✓ Saved to Google Drive", "সিঙ্ক হয়নি। ইন্টারনেট দেখে আবার বাটন চাপুন": "Sync failed. Check internet and tap again", "সাইন ইন হয়নি": "Sign-in failed", "Client ID সেভ হয়েছে। এবার সিঙ্ক বাটন চাপুন": "Client ID saved. Now tap Sync.", "Drive-এ সেভ করতে সিঙ্ক বাটন চাপুন": "Tap Sync to save to Drive", "✓ ক্লাউডে সেভ হয়েছে": "✓ Saved to cloud", "শুধু এই ফোনে সেভ আছে (ক্লাউড বন্ধ)": "Saved on this phone only (cloud off)", "ব্যাকআপ কপি হয়েছে। কোথাও পেস্ট করে রাখুন।": "Backup copied. Paste it somewhere safe.", "মুছে ফেলবেন?": "Delete this?", "আগে Google Client ID বসান": "Enter Google Client ID first", "ইন্টারনেট দরকার": "Internet required", "হিসাব ফিরিয়ে আনা হয়েছে": "Data restored", "ফাইলটি ঠিক নেই": "Invalid file", "কত শোধ করলেন?": "How much did you repay?", "টাকা পেয়েছে ": "Received ", "রেট ": "Rate ", "ফি ": "Fee ", "শোধ ": "Repaid ", "বাকি ": "Left "},lang=localStorage.getItem('pt-lang')||'bn';
-function tx(s){return lang==='en'&&EN[s]!==undefined?EN[s]:s}
+var EN={'নতুন PIN দিন':'Enter new PIN','আবার PIN দিন':'Re-enter PIN','আবার নতুন PIN দিন':'Re-enter new PIN','দুটো PIN মেলেনি, আবার দিন':'PINs did not match, try again','PIN বন্ধ হয়েছে':'PIN lock turned off','PIN তৈরি হয়েছে':'PIN created','PIN বদলানো হয়েছে':'PIN changed','বাতিল':'Cancel','PIN তৈরি করুন':'Create PIN','PIN বদলান':'Change PIN','PIN বন্ধ করুন':'Remove PIN','অ্যাপ লক করতে ৪ সংখ্যার PIN':'4-digit PIN to lock the app','PIN দিন':'Enter PIN','খুলুন':'Unlock','ভুল PIN':'Wrong PIN','PIN লক সেট/বদলান':'Set/change PIN lock','বর্তমান PIN দিন':'Enter current PIN','নতুন PIN দিন (৪-৬ সংখ্যা)। ফাঁকা রাখলে লক বন্ধ হবে।':'Enter new PIN (4-6 digits). Leave empty to turn lock off.','PIN লক বন্ধ হয়েছে':'PIN lock turned off','PIN ৪-৬টি সংখ্যা হতে হবে':'PIN must be 4-6 digits','PIN সেট হয়েছে':'PIN set',"এই মাসে হাতে আছে (আয় − খরচ − দেশে পাঠানো)": "In hand this month (income − expenses − sent home)", "মোট আয়": "Total income", "খরচ": "Expenses", "দেশে পাঠিয়েছি": "Sent home", "এখনও পাইনি (সব মাস)": "Still to receive (all months)", "আমি দেব: পাওনাদারদের মোট বাকি (সব মাস)": "I owe: total due to creditors (all months)", "আয়": "Income", "বেতন": "Salary", "দেশে পাঠানো": "Send home", "আমি পাব": "I will get", "আমি দেব": "I owe", "ইউরো (€)": "Euro (€)", "রেট (১€ = ? টাকা)": "Rate (1€ = ? Taka)", "ফি (€)": "Fee (€)", "নোট (ঐচ্ছিক)": "Note (optional)", "পাওনাদারের নাম (কার কাছে দেনা)": "Creditor name (who you owe)", "আয় সেভ করুন": "Save income", "খরচ সেভ করুন": "Save expense", "পাঠানো সেভ করুন": "Save transfer", "আমি পাব সেভ করুন": "Save receivable", "দেনা সেভ করুন": "Save debt", "এই মাসের তালিকা": "This month’s list", "মাসিক বেতন": "Monthly salary", "ওভারটাইম": "Overtime", "বোনাস": "Bonus", "অন্যান্য": "Other", "বাসা ভাড়া": "Rent", "খাবার": "Food", "যাতায়াত": "Transport", "মোবাইল/ইন্টারনেট": "Mobile/Internet", "কাগজপত্র/ভিসা": "Documents/Visa", "চিকিৎসা": "Medical", "ব্যাংক": "Bank", "বন্ধু/হুন্ডি": "Friend/Hundi", "বেতন বাকি": "Salary unpaid", "ওভারটাইম বাকি": "Overtime unpaid", "কেটে রেখেছে": "Withheld", "বন্ধু/আত্মীয়": "Friend/Relative", "ব্যাংক/লোন": "Bank/Loan", "দোকান/বাকি": "Shop credit", " (পেয়েছি)": " (received)", " (শোধ)": " (repaid)", "পেয়েছি ✓": "Received ✓", "মুছুন": "Delete", "শোধ দিলাম": "I repaid", "এই মাসে এখনও কিছু লেখা হয়নি। উপরের ফর্ম থেকে যোগ করুন।": "Nothing added this month yet. Use the form above.", "Google Drive ব্যাকআপ": "Google Drive backup", "Google Drive সিঙ্ক": "Sync Google Drive", "Google Client ID (একবার বসান)": "Google Client ID (enter once)", "ফাইল ব্যাকআপ": "File backup", "ফাইল থেকে ফেরান": "Restore from file", "হিসাব Drive-এর গোপন অ্যাপ-ফোল্ডারে থাকে, আপনার Drive-এর সাধারণ ফাইলের সাথে মেশে না।": "Data is kept in a hidden app folder in your Drive, separate from your normal files.", "ব্যাকআপ": "Backup", "ব্যাকআপ ফাইল নিন": "Download backup file", "ব্যাকআপ ফাইল সেভ করার সময় Google Drive বেছে নিন।": "Choose Google Drive when saving the backup file.", "Claude-এ লগইন থাকলে হিসাব আপনার অ্যাকাউন্টে প্রাইভেট ক্লাউডে সেভ হয়। না থাকলে শুধু এই ফোনে থাকে, তাই নিয়মিত ব্যাকআপ নিন।": "If you are logged in to Claude, data is saved privately to your account. Otherwise it stays on this phone only, so back up regularly.", "শুধু এই ফোনে সেভ আছে": "Saved on this phone only", "Drive সিঙ্ক বাকি — উপরের বাটন চাপুন": "Drive sync pending — tap the button above", "সিঙ্ক হচ্ছে…": "Syncing…", "✓ Google Drive-এ সেভ হয়েছে": "✓ Saved to Google Drive", "সিঙ্ক হয়নি। ইন্টারনেট দেখে আবার বাটন চাপুন": "Sync failed. Check internet and tap again", "সাইন ইন হয়নি": "Sign-in failed", "Client ID সেভ হয়েছে। এবার সিঙ্ক বাটন চাপুন": "Client ID saved. Now tap Sync.", "Drive-এ সেভ করতে সিঙ্ক বাটন চাপুন": "Tap Sync to save to Drive", "✓ ক্লাউডে সেভ হয়েছে": "✓ Saved to cloud", "শুধু এই ফোনে সেভ আছে (ক্লাউড বন্ধ)": "Saved on this phone only (cloud off)", "ব্যাকআপ কপি হয়েছে। কোথাও পেস্ট করে রাখুন।": "Backup copied. Paste it somewhere safe.", "মুছে ফেলবেন?": "Delete this?", "আগে Google Client ID বসান": "Enter Google Client ID first", "ইন্টারনেট দরকার": "Internet required", "হিসাব ফিরিয়ে আনা হয়েছে": "Data restored", "ফাইলটি ঠিক নেই": "Invalid file", "কত শোধ করলেন?": "How much did you repay?", "টাকা পেয়েছে ": "Received ", "রেট ": "Rate ", "ফি ": "Fee ", "শোধ ": "Repaid ", "বাকি ": "Left "},lang=localStorage.getItem('pt-lang')||'en';
+function tx(s){return lang!=='bn'&&EN[s]!==undefined?EN[s]:s}
 Object.assign(EN,{"বাজার/মুদি": "Groceries", "রেস্টুরেন্ট/চা-নাস্তা": "Restaurant/Snacks", "বিদ্যুৎ বিল": "Electricity", "পানির বিল": "Water", "গ্যাস বিল": "Gas", "জামাকাপড়": "Clothes", "জুতা": "Shoes", "গিফট": "Gifts", "সেলুন/প্রসাধনী": "Salon/Care", "লন্ড্রি": "Laundry", "ঘরের জিনিসপত্র": "Household", "আসবাবপত্র": "Furniture", "ইলেকট্রনিক্স": "Electronics", "ওষুধ": "Medicine", "পড়াশোনা/কোর্স": "Study/Course", "বাচ্চার খরচ": "Children", "পরিবার": "Family", "ভ্রমণ": "Travel", "বিনোদন": "Entertainment", "খেলাধুলা/জিম": "Sports/Gym", "সাবস্ক্রিপশন": "Subscriptions", "ট্যাক্স/ফি": "Tax/Fees", "ইনস্যুরেন্স": "Insurance", "মেরামত": "Repairs", "গাড়ি/তেল": "Car/Fuel", "দান/যাকাত": "Charity", "ধর্মীয় উৎসব": "Festivals", "সিগারেট": "Cigarettes", "জরিমানা": "Fines", "জরুরি খরচ": "Emergency", "পাওনা": "Owed to me", "দেনা": "I owe", "পাওনা সেভ করুন": "Save receivable", "পাওনা: মোট বাকি (সব মাস)": "Owed to me: total (all months)", "দেনা: মোট বাকি (সব মাস)": "I owe: total (all months)", "নাম লিখুন বা বেছে নিন": "Type or pick a name", " (পরিশোধ)": " (paid)", "পরিশোধ": "Paid", "নামে চাপ দিয়ে পরিশোধ করুন": "Tap a name to settle", "Client ID বদলান": "Change Client ID", "সব টাকা পেয়েছেন?": "Received the full amount?"});
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 function left(i){return i.type==='due'&&i.paid?0:i.amt-(i.back||0)}
@@ -211,7 +217,7 @@ function localDay(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)
 function zone(){return Intl.DateTimeFormat().resolvedOptions().timeZone}
 function stamp(i){
   var o={weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23',timeZone:i.tz||zone()};
-  return new Intl.DateTimeFormat(lang==='en'?'en-GB':'bn-BD',o).format(new Date(i.when||i.id))+' ('+o.timeZone+')';
+  return new Intl.DateTimeFormat(lang!=='bn'?(lang==='pt'?'pt-PT':'en-GB'):'bn-BD',o).format(new Date(i.when||i.id))+' ('+o.timeZone+')';
 }
 var _al=window.alert,_cf=window.confirm;window.alert=function(m){_al(tx(m))};window.confirm=function(m){return _cf(tx(m))};
 function applyLang(){
@@ -221,17 +227,17 @@ function applyLang(){
     if(n.parentNode.tagName==='SCRIPT')return;
     if(n.__bn===undefined)n.__bn=n.nodeValue;
     var k=n.__bn.trim();
-    if(EN[k]!==undefined)n.nodeValue=lang==='en'?n.__bn.replace(k,EN[k]):n.__bn;
+    if(EN[k]!==undefined)n.nodeValue=lang!=='bn'?n.__bn.replace(k,EN[k]):n.__bn;
   });
   document.querySelectorAll('[placeholder]').forEach(function(e){if(e.__ph===undefined)e.__ph=e.placeholder;e.placeholder=tx(e.__ph)});
   document.documentElement.lang=lang;
-  $('lg').textContent=lang==='bn'?'EN':'বাংলা';
+  $('lg').textContent={en:'বাংলা',bn:'PT',pt:'EN'}[lang]||'বাংলা';
 }
 function effDark(){var t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('pt-theme',t)}catch(e){}$('th').textContent=t==='dark'?'☀️':'🌙'}
 $('th').onclick=function(){setTheme(effDark()?'light':'dark')};
 setTheme('light');
-$('lg').onclick=function(){lang=lang==='bn'?'en':'bn';localStorage.setItem('pt-lang',lang);render();setTab(tab);setStatus(lastSt)};
+$('lg').onclick=function(){lang={en:'bn',bn:'pt',pt:'en'}[lang]||'en';localStorage.setItem('pt-lang',lang);render();setTab(tab);setStatus(lastSt)};
 function clean(a){
   var D=/^\d{4}-\d\d-\d\d$/,T=['salary','expense','remit','due','debt','rem'];
   function n(v){v=+v;return isFinite(v)&&v>0?v:0}
@@ -339,7 +345,7 @@ $('list').onclick=function(e){
 
 function ask(msg,val,cb){
   var o=document.createElement('div');o.id='dlg';o.style.cssText='position:fixed;inset:0;z-index:90;background:#0009;display:flex;align-items:center;justify-content:center;padding:20px';
-  o.innerHTML='<div class="c" style="width:100%;max-width:340px;display:grid;gap:10px"><b></b><input type="number" step="0.01" min="0"><button type="button" class="save" id="dy">'+(lang==='en'?'OK':'হ্যাঁ, ঠিক আছে')+'</button><button type="button" class="tg" id="dn">'+(lang==='en'?'Cancel':'বাতিল')+'</button></div>';
+  o.innerHTML='<div class="c" style="width:100%;max-width:340px;display:grid;gap:10px"><b></b><input type="number" step="0.01" min="0"><button type="button" class="save" id="dy">'+(lang!=='bn'?'OK':'হ্যাঁ, ঠিক আছে')+'</button><button type="button" class="tg" id="dn">'+(lang!=='bn'?'Cancel':'বাতিল')+'</button></div>';
   o.querySelector('b').textContent=msg;var n=o.querySelector('input');if(val===null)n.hidden=true;else n.value=val;
   o.querySelector('#dn').onclick=function(){o.remove()};
   o.querySelector('#dy').onclick=function(){var v=+n.value;if(val!==null&&!(v>0))return n.focus();o.remove();cb(v)};
@@ -526,10 +532,12 @@ Object.assign(EN,{'অ্যাকাউন্ট':'Account','নিরাপত
   var ap=acc.nextElementSibling,pp=pin.nextElementSibling,bp=bak.nextElementSibling;
   name(acc,'👤','অ্যাকাউন্ট');name(pin,'🔐','নিরাপত্তা (PIN)');pr.remove();
   var lg=$('lg');lg.hidden=true;
-  var box=document.createElement('div');box.id='ls';box.innerHTML='<i>🌐</i><button type="button" data-l="bn">বাংলা</button><button type="button" data-l="en">English</button>';
+  var lb=document.createElement('button');lb.type='button';lb.className='mi';lb.id='lb';lb.innerHTML='<i>🌐</i><span>ভাষা</span>';
+  var box=document.createElement('div');box.id='ls';box.hidden=true;box.innerHTML='<button type="button" data-l="en">English</button><button type="button" data-l="bn">বাংলা</button><button type="button" data-l="pt">Português</button>';
   function mark(){[].forEach.call(box.querySelectorAll('button'),function(b){var on=b.dataset.l===lang;b.className=on?'on':'';b.setAttribute('aria-pressed',on)})}
-  box.onclick=function(e){var l=e.target.dataset.l;if(l&&l!==lang){lg.click();mark()}};mark();
-  [acc,ap,his,pin,pp,bak,bp,box,md,lg].forEach(function(x){dr.appendChild(x)});
+  lb.onclick=function(){box.hidden=!box.hidden;lb.setAttribute('aria-expanded',!box.hidden);mark()};
+  box.onclick=function(e){var l=e.target.dataset.l;if(!l)return;lang=l;localStorage.setItem('pt-lang',l);render();setTab(tab);setStatus(lastSt);mark()};mark();
+  [acc,ap,his,pin,pp,bak,bp,lb,box,md,lg].forEach(function(x){dr.appendChild(x)});
   applyLang();
 })();
 
@@ -647,7 +655,7 @@ Object.keys(BILLS).forEach(function(k){if(cats.debt.indexOf(k)<0)cats.debt.splic
   $('clk').parentNode.insertBefore(box,$('clk'));
   function end(i){var d=new Date(i.date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+i.days);return d}
   function left2(i){return Math.round((end(i)-new Date(localDay(new Date())+'T00:00:00Z'))/864e5)}
-  function num(n){return n.toLocaleString(lang==='en'?'en-GB':'bn-BD')}
+  function num(n){return n.toLocaleString(lang!=='bn'?(lang==='pt'?'pt-PT':'en-GB'):'bn-BD')}
   function owed(c){return items.filter(function(i){return i.type==='debt'&&key(i)===c&&left(i)>0.004}).sort(function(x,y){return x.date<y.date?-1:1})}
   window.setDue=function(c,days,start){var l=owed(c);if(!l.length)return;l.forEach(function(i){i.rd=days;i.rs=start||l[0].date})};
   function rows(){
@@ -664,11 +672,11 @@ Object.keys(BILLS).forEach(function(k){if(cats.debt.indexOf(k)<0)cats.debt.splic
   function draw(){
     var l=rows();
     $('rl').innerHTML=l.length?l.map(function(i,k){
-      var bill=i.type==='debt',head='<div><b>'+num(k+1)+'. '+tx(i.cat)+'</b>'+(i.note?' · '+esc(i.note):'')+(i.amt?' · '+(bill?(lang==='en'?'Left ':'বাকি ')+eur(i.amt):eur(i.amt)):'');
-      var acts=(bill?'<button type="button" class="x" data-pay="'+esc(i.key)+'">'+(lang==='en'?'Pay':'টাকা পরিশোধ')+'</button> <button type="button" class="x" data-set="'+esc(i.key)+'">'+(lang==='en'?'✏️ Edit days':'✏️ মেয়াদ এডিট')+'</button> <button type="button" class="x" data-off="'+esc(i.key)+'">মুছুন</button>':'<button type="button" class="x" data-p="'+i.id+'">পরিশোধ করেছি ✓</button> <button type="button" class="x" data-ed="'+i.id+'">'+(lang==='en'?'✏️ Edit days':'✏️ মেয়াদ এডিট')+'</button> <button type="button" class="x" data-d="'+i.id+'">মুছুন</button>');
-      if(!i.days)return '<div class="ri">'+head+'<small>'+(lang==='en'?'Days not set':'মেয়াদ এখনও সেট করা হয়নি')+'</small></div><div>'+acts+'</div></div>';
+      var bill=i.type==='debt',head='<div><b>'+num(k+1)+'. '+tx(i.cat)+'</b>'+(i.note?' · '+esc(i.note):'')+(i.amt?' · '+(bill?(lang!=='bn'?'Left ':'বাকি ')+eur(i.amt):eur(i.amt)):'');
+      var acts=(bill?'<button type="button" class="x" data-pay="'+esc(i.key)+'">'+(lang!=='bn'?'Pay':'টাকা পরিশোধ')+'</button> <button type="button" class="x" data-set="'+esc(i.key)+'">'+(lang!=='bn'?'✏️ Edit days':'✏️ মেয়াদ এডিট')+'</button> <button type="button" class="x" data-off="'+esc(i.key)+'">মুছুন</button>':'<button type="button" class="x" data-p="'+i.id+'">পরিশোধ করেছি ✓</button> <button type="button" class="x" data-ed="'+i.id+'">'+(lang!=='bn'?'✏️ Edit days':'✏️ মেয়াদ এডিট')+'</button> <button type="button" class="x" data-d="'+i.id+'">মুছুন</button>');
+      if(!i.days)return '<div class="ri">'+head+'<small>'+(lang!=='bn'?'Days not set':'মেয়াদ এখনও সেট করা হয়নি')+'</small></div><div>'+acts+'</div></div>';
       var n=left2(i),e=end(i).toISOString().slice(0,10),d=e.replace(/-/g,'');
-      var msg=n>0?(lang==='en'?num(n)+' days left':'আর মাত্র '+num(n)+' দিন আছে'):n===0?(lang==='en'?'Due today':'আজই শেষ দিন'):(lang==='en'?num(-n)+' days overdue':num(-n)+' দিন পার হয়ে গেছে');
+      var msg=n>0?(lang!=='bn'?num(n)+' days left':'আর মাত্র '+num(n)+' দিন আছে'):n===0?(lang!=='bn'?'Due today':'আজই শেষ দিন'):(lang!=='bn'?num(-n)+' days overdue':num(-n)+' দিন পার হয়ে গেছে');
       var col='#d00000';
       var w=n<=0?100:Math.min(100,Math.max(4,n/i.days*100));
       var next=new Date(end(i));next.setUTCDate(next.getUTCDate()+1);
@@ -681,11 +689,11 @@ Object.keys(BILLS).forEach(function(k){if(cats.debt.indexOf(k)<0)cats.debt.splic
     if(!$('rf').hidden){$('rf').hidden=true;return}
     var seen={};$('rk').innerHTML='';
     items.forEach(function(i){if(i.type!=='debt'||left(i)<=0.004||seen[key(i)])return;var k=key(i);seen[k]=1;var sum=owed(k).reduce(function(a,x){return a+left(x)},0);$('rk').add(new Option(tx(i.cat)+(i.who?' · '+i.who:'')+' · '+eur(sum),k))});
-    if(!$('rk').options.length)return alert(lang==='en'?'Add a debt first':'আগে দেনা ঘরে কিছু যোগ করুন');
+    if(!$('rk').options.length)return alert(lang!=='bn'?'Add a debt first':'আগে দেনা ঘরে কিছু যোগ করুন');
     $('rf').hidden=false;$('rdy').value='';
   };
   $('rs1').onclick=function(){
-    var days=Math.floor(+$('rdy').value),k=$('rk').value;if(!k||!(days>0))return alert(lang==='en'?'Enter the number of days':'কত দিন মেয়াদ তা লিখুন');
+    var days=Math.floor(+$('rdy').value),k=$('rk').value;if(!k||!(days>0))return alert(lang!=='bn'?'Enter the number of days':'কত দিন মেয়াদ তা লিখুন');
     setDue(k,days);$('rf').hidden=true;save();render();
   };
   $('rl').onclick=function(e){
@@ -694,11 +702,11 @@ Object.keys(BILLS).forEach(function(k){if(cats.debt.indexOf(k)<0)cats.debt.splic
     var t=e.target.dataset,c=t.pay||t.set;
     if(c){
       var l=owed(c);
-      if(t.set){var cur=rows().filter(function(x){return x.key===c})[0];ask((lang==='en'?'How many days?':'কত দিনের মেয়াদ?'),cur?cur.days:'',function(d){d=Math.floor(d);if(d>0){setDue(c,d,cur&&cur.date);save();render()}})}
+      if(t.set){var cur=rows().filter(function(x){return x.key===c})[0];ask((lang!=='bn'?'How many days?':'কত দিনের মেয়াদ?'),cur?cur.days:'',function(d){d=Math.floor(d);if(d>0){setDue(c,d,cur&&cur.date);save();render()}})}
       else{var total=l.reduce(function(a,x){return a+left(x)},0);ask(tx('কত শোধ করলেন?')+' (€'+total.toFixed(2)+')','',function(v){l.forEach(function(x){var p=Math.min(v,left(x));x.back=(x.back||0)+p;v-=p});save();render()})}
       return;
     }
-    if(t.ed){var m=items.filter(function(x){return x.id===+t.ed})[0];ask((lang==='en'?'How many days?':'কত দিনের মেয়াদ?'),m.days,function(d){d=Math.floor(d);if(d>0){m.days=d;save();render()}});return}
+    if(t.ed){var m=items.filter(function(x){return x.id===+t.ed})[0];ask((lang!=='bn'?'How many days?':'কত দিনের মেয়াদ?'),m.days,function(d){d=Math.floor(d);if(d>0){m.days=d;save();render()}});return}
     var id=+(t.p||t.d);if(!id)return;
     var i=items.filter(function(x){return x.id===id})[0];
     if(!confirm(t.p?'পরিশোধ হয়েছে?':'মুছে ফেলবেন?'))return;
@@ -721,16 +729,16 @@ Object.assign(EN,{'কত দিনের মধ্যে পরিশোধ ক
     var seen={},h='';
     items.forEach(function(i){
       var k=key(i);if(i.type!==tab||left(i)<=0.004||seen[k])return;seen[k]=1;var l=owed(k);
-      h+='<div class="li"><div><b>'+(i.who?esc(i.who.trim()):tx(i.cat))+'</b><small>'+l.map(function(x){return x.date+' · '+eur(left(x))}).join('<br>')+'</small></div><div class="amt" style="color:var('+(due?'--in':'--out')+')">'+eur(total(l))+'<br><button type="button" class="x" data-part="'+esc(k)+'">'+(due?(lang==='en'?'Part received':'কিছু পেয়েছি'):(lang==='en'?'Part pay':'কিছু পরিশোধ'))+'</button> &nbsp; <button type="button" class="x" data-full="'+esc(k)+'">'+(due?(lang==='en'?'All received ✓':'সব পেয়েছি ✓'):(lang==='en'?'All paid ✓':'পরিশোধ করেছি ✓'))+'</button></div></div>';
+      h+='<div class="li"><div><b>'+(i.who?esc(i.who.trim()):tx(i.cat))+'</b><small>'+l.map(function(x){return x.date+' · '+eur(left(x))}).join('<br>')+'</small></div><div class="amt" style="color:var('+(due?'--in':'--out')+')">'+eur(total(l))+'<br><button type="button" class="x" data-part="'+esc(k)+'">'+(due?(lang!=='bn'?'Part received':'কিছু পেয়েছি'):(lang!=='bn'?'Part pay':'কিছু পরিশোধ'))+'</button> &nbsp; <button type="button" class="x" data-full="'+esc(k)+'">'+(due?(lang!=='bn'?'All received ✓':'সব পেয়েছি ✓'):(lang!=='bn'?'All paid ✓':'পরিশোধ করেছি ✓'))+'</button></div></div>';
     });
-    box.innerHTML='<b>'+(due?(lang==='en'?'Still to receive':'বাকি পাওনা'):(lang==='en'?'Unpaid debts':'বাকি দেনা'))+'</b>'+(h||'<div class="empty">'+(due?(lang==='en'?'Nothing to receive':'কোনো পাওনা বাকি নেই'):(lang==='en'?'Nothing to pay':'কোনো দেনা বাকি নেই'))+'</div>');
+    box.innerHTML='<b>'+(due?(lang!=='bn'?'Still to receive':'বাকি পাওনা'):(lang!=='bn'?'Unpaid debts':'বাকি দেনা'))+'</b>'+(h||'<div class="empty">'+(due?(lang!=='bn'?'Nothing to receive':'কোনো পাওনা বাকি নেই'):(lang!=='bn'?'Nothing to pay':'কোনো দেনা বাকি নেই'))+'</div>');
   }
   box.onclick=function(e){
     var t=e.target.dataset,k=t.part||t.full;if(!k)return;
     var l=owed(k),sum=total(l);
     var due=tab==='due';function pay(v){l.forEach(function(i){var p=Math.min(v,left(i));i.back=(i.back||0)+p;v-=p;if(due&&i.amt-i.back<0.005)i.paid=true});save();render()}
     if(t.full)ask(tx(due?'সব টাকা পেয়েছেন?':'পরিশোধ হয়েছে?')+' (€'+sum.toFixed(2)+')',null,function(){pay(sum)});
-    else ask((due?(lang==='en'?'How much did you receive?':'কত টাকা পেলেন?'):tx('কত শোধ করলেন?'))+' (€'+sum.toFixed(2)+')','',pay);
+    else ask((due?(lang!=='bn'?'How much did you receive?':'কত টাকা পেলেন?'):tx('কত শোধ করলেন?'))+' (€'+sum.toFixed(2)+')','',pay);
   };
   var r=render;render=function(){r();draw()};var st=setTab;setTab=function(t){st(t);draw()};draw();
 })();
@@ -738,7 +746,7 @@ Object.assign(EN,{'কত দিনের মধ্যে পরিশোধ ক
 (function(){
   function until(){return +localStorage.getItem('pt-until')||0}
   function reset(){localStorage.removeItem('pt-fail');localStorage.removeItem('pt-until')}
-  function wait(){return (lang==='en'?'Too many tries. Seconds to wait: ':'অনেকবার ভুল হয়েছে। অপেক্ষা করুন (সেকেন্ড): ')+Math.ceil((until()-Date.now())/1000)}
+  function wait(){return (lang!=='bn'?'Too many tries. Seconds to wait: ':'অনেকবার ভুল হয়েছে। অপেক্ষা করুন (সেকেন্ড): ')+Math.ceil((until()-Date.now())/1000)}
   var pe=perr;perr=function(t){
     if(t==='ভুল PIN'||t==='ইমেইল বা উত্তর মেলেনি'){var n=(+localStorage.getItem('pt-fail')||0)+1;localStorage.setItem('pt-fail',n);if(n>=5){localStorage.setItem('pt-until',Date.now()+Math.min(3600,30*Math.pow(2,n-5))*1000);pe(t);$('le').textContent=wait();return}}
     pe(t);
@@ -771,7 +779,7 @@ Object.assign(EN,{'যোগাযোগ / অভিযোগ':'Contact / Compla
   var out=document.createElement('div');out.className='c';out.hidden=true;
   var list=$('list');list.parentNode.insertBefore(q,list);list.parentNode.insertBefore(out,list);
   EN[q.placeholder]='🔍 Search name or anything (all years)';
-  function T(bn,en){return lang==='en'?en:bn}
+  function T(bn,en){return lang!=='bn'?en:bn}
   function norm(v){return String(v||'').normalize('NFC').trim().toLowerCase()}
   function line(a,b,c){return '<div class="li"><span>'+a+'</span><b style="color:'+(c||'inherit')+'">'+b+'</b></div>'}
   function find(){
@@ -815,7 +823,7 @@ Object.assign(EN,{'যোগাযোগ / অভিযোগ':'Contact / Compla
     var l=list.querySelectorAll('.li'),n=l.length-3;
     [].forEach.call(l,function(e,i){e.classList.toggle('more',!open&&i>2)});
     b.hidden=n<1||list.hidden;b.setAttribute('aria-expanded',open);
-    var t=open?(lang==='en'?'See less':'কম দেখুন'):(lang==='en'?'See more ('+n+')':'আরও দেখুন ('+n.toLocaleString('bn-BD')+'টি)');
+    var t=open?(lang!=='bn'?'See less':'কম দেখুন'):(lang!=='bn'?'See more ('+n+')':'আরও দেখুন ('+n.toLocaleString('bn-BD')+'টি)');
     b.innerHTML='<span>'+t+'</span><b>'+(open?'▲':'▼')+'</b>';
   }
   b.onclick=function(){open=!open;draw();if(!open)$('lt').scrollIntoView({behavior:'smooth'})};
@@ -840,12 +848,36 @@ Object.assign(EN,{'যোগাযোগ / অভিযোগ':'Contact / Compla
   ['সিগারেট ও মদ','অন্যান্য','সিগারেট:cigarros,তামাক:tabaco,লাইটার:isqueiro,ওয়াইন:vinho,হুইস্কি:whisky,বিয়ার:cerveja,ভদকা:vodka,রাম:rum,জিন:gin,অন্যান্য মদ:bebidas alcoólicas,এনার্জি ড্রিংক:bebida energética'],
   ['জামাকাপড় ও জুতা','জামাকাপড়','বড় জামা:casaco,শার্ট:camisa,টি-শার্ট:t-shirt,প্যান্ট:calças,জিন্স:calças de ganga,জ্যাকেট:blusão,সোয়েটার:camisola,লুঙ্গি:lungi,পাঞ্জাবি:panjabi,শাড়ি:sari,সালোয়ার কামিজ:salwar kameez,অন্তর্বাস:roupa interior,মোজা:meias,টুপি:gorro,জুতা:sapatos,স্যান্ডেল:chinelos,ছাতা:guarda-chuva,ব্যাগ:mala'],
   ['চকলেট ও মিষ্টি','বাজার/মুদি','ডার্ক চকলেট:chocolate negro,মিল্ক চকলেট:chocolate de leite,ক্যান্ডি:rebuçados,চুইংগাম:pastilhas,কেক:bolo,মিষ্টি:doces'],
+  ['রান্নাঘরে প্রায়ই ভুলি','বাজার/মুদি','বেকিং পাউডার:fermento,ইস্ট:levedura,কর্নফ্লাওয়ার:amido de milho,বেসন:farinha de grão,তেঁতুল:tamarindo,কালোজিরা:nigela,মেথি:feno-grego,জায়ফল:noz-moscada,কারি পাতা:folhas de caril,কিমা:carne picada,নারিকেল দুধ:leite de coco,টমেটো পেস্ট:polpa de tomate,আচার:achar,পাঁপড়:papadum,বরফ:gelo'],
+  ['ঘরে প্রায়ই ভুলি','ঘরের জিনিসপত্র','হাত ধোয়ার সাবান:sabonete líquido,কাপড় নরমকারক:amaciador,টয়লেট ক্লিনার:limpa-sanitas,গ্লাস ক্লিনার:limpa-vidros,বাসন মাজার জালি:esfregão,ক্লিং ফিল্ম:película aderente,বেকিং পেপার:papel vegetal,ফ্রিজ ব্যাগ:sacos de congelação,এয়ার ফ্রেশনার:ambientador,পোকার স্প্রে:inseticida,মোমবাতি:velas,সুই-সুতা:agulha e linha,কাপড়ের ক্লিপ:molas da roupa,এক্সটেনশন কর্ড:extensão elétrica,আঠা:cola'],
+  ['নিজের জন্য প্রায়ই ভুলি','সেলুন/প্রসাধনী','কটন বাড:cotonetes,ডেন্টাল ফ্লস:fio dentário,মাউথওয়াশ:elixir oral,সানস্ক্রিন:protetor solar,লিপ বাম:batom do cieiro,ভেজা টিস্যু:toalhitas,হ্যান্ড স্যানিটাইজার:álcool gel,চুলের তেল:óleo para cabelo,পারফিউম:perfume'],
+  ['কাপড় ও বাসন ধোয়া','লন্ড্রি','লিকুইড ডিটারজেন্ট:detergente líquido,কাপড় কাচার সাবান:sabão azul,দাগ তোলার পাউডার:tira-nódoas,ভিম (বাসন ধোয়ার):lava-loiça,কাপড় কাচার ব্রাশ:escova de roupa,বালতি:balde,মগ:caneca,কাপড় শুকানোর স্ট্যান্ড:estendal,হ্যাঙ্গার:cabides'],
+  ['খাতা-কলম ও স্টেশনারি','পড়াশোনা/কোর্স','কলম:caneta,পেন্সিল:lápis,খাতা:caderno,রাবার:borracha,শার্পনার:afia,স্কেল:régua,মার্কার:marcador,কাগজ:papel A4,ফাইল/ফোল্ডার:pasta de arquivo,খাম:envelope,স্ট্যাপলার:agrafador,স্কচটেপ:fita-cola,কাঁচি:tesoura'],
+  ['বাচ্চার জিনিস','বাচ্চার খরচ','বেবি ফুড:papa de bebé,বেবি মিল্ক:leite em pó infantil,ফিডার:biberão,বেবি লোশন:creme de bebé,খেলনা:brinquedo'],
+  ['মোবাইল ও ইলেকট্রনিক্স','ইলেকট্রনিক্স','চার্জার:carregador,চার্জিং ক্যাবল:cabo USB,ইয়ারফোন:auriculares,পাওয়ার ব্যাংক:bateria externa,মাল্টিপ্লাগ:tomada múltipla'],
+  ['গ্যাস, রিচার্জ ও অন্যান্য','অন্যান্য','গ্যাস সিলিন্ডার:botija de gás,মোবাইল রিচার্জ:carregamento,ট্রান্সপোর্ট পাস:passe,বিরিয়ানি মসলা:mistura biryani,চিকেন কিউব:caldo de galinha,কর্নফ্লেক্স:cereais,পিনাট বাটার:manteiga de amendoim,পরোটা:paratha'],
+  ['স্বাস্থ্য ও জরুরি','ওষুধ','কনডম:preservativos,প্রেগন্যান্সি টেস্ট কিট:teste de gravidez,ব্যথার মলম:pomada para dores,কাশির সিরাপ:xarope para a tosse,গ্যাস্ট্রিকের ওষুধ:antiácido,অ্যালার্জির ওষুধ:anti-histamínico,তুলা:algodão,আই ড্রপ:colírio'],
+  ['রান্নাঘরের সরঞ্জাম','ঘরের জিনিসপত্র','ছুরি:faca,কাটিং বোর্ড:tábua de cortar,চামচ:colheres,কড়াই:frigideira,প্রেশার কুকার:panela de pressão,রাইস কুকার:panela de arroz,কেতলি:chaleira,ছাঁকনি:coador,খাবারের বক্স:caixas de comida,পানির বোতল:garrafa de água'],
+  ['ঘরের দরকারি','ঘরের জিনিসপত্র','তালা-চাবি:cadeado,জায়নামাজ:tapete de oração,আয়না:espelho,ডাস্টবিন:caixote do lixo,মপ:esfregona,টর্চ:lanterna,জুতার কালি:graxa,ইস্ত্রি:ferro de engomar'],
   ['ওষুধ ও প্রাথমিক চিকিৎসা','ওষুধ','প্যারাসিটামল:paracetamol,স্যালাইন (ORS):soro oral,ব্যান্ডেজ:pensos rápidos,অ্যান্টিসেপটিক:antisséptico,থার্মোমিটার:termómetro,ভিটামিন:vitaminas,মাস্ক:máscara']];
   var E={"চাল": "Rice", "বাসমতি চাল": "Basmati rice", "পোলাও চাল": "Aromatic rice", "আটা": "Wholemeal flour", "ময়দা": "Flour", "সুজি": "Semolina", "চিড়া": "Flattened rice", "মুড়ি": "Puffed rice", "মসুর ডাল": "Red lentils", "মুগ ডাল": "Mung beans", "ছোলা": "Chickpeas", "বুটের ডাল": "Split chickpeas", "রাজমা": "Kidney beans", "নুডলস": "Noodles", "পাস্তা": "Pasta", "ওটস": "Oats", "সেমাই": "Vermicelli", "পাউরুটি": "Bread", "আলু": "Potato", "পেঁয়াজ": "Onion", "রসুন": "Garlic", "আদা": "Ginger", "টমেটো": "Tomato", "কাঁচা মরিচ": "Green chilli", "বেগুন": "Eggplant", "ফুলকপি": "Cauliflower", "বাঁধাকপি": "Cabbage", "গাজর": "Carrot", "শসা": "Cucumber", "লাউ": "Bottle gourd", "মিষ্টি কুমড়া": "Pumpkin", "করলা": "Bitter gourd", "ঢেঁড়স": "Okra", "পটল": "Pointed gourd", "শিম": "Flat beans", "বরবটি": "Green beans", "মটরশুঁটি": "Peas", "মুলা": "Radish", "ক্যাপসিকাম": "Bell pepper", "ব্রকলি": "Broccoli", "পালং শাক": "Spinach", "লাল শাক": "Red amaranth", "পুঁই শাক": "Malabar spinach", "লেটুস": "Lettuce", "ধনে পাতা": "Coriander leaves", "পুদিনা": "Mint", "লেবু": "Lemon", "কচু": "Taro", "মিষ্টি আলু": "Sweet potato", "মাশরুম": "Mushroom", "আপেল": "Apple", "কলা": "Banana", "কমলা": "Orange", "মাল্টা": "Sweet orange", "আঙুর": "Grapes", "আম": "Mango", "পেয়ারা": "Guava", "পেঁপে": "Papaya", "আনারস": "Pineapple", "তরমুজ": "Watermelon", "বাঙ্গি": "Melon", "ডালিম": "Pomegranate", "নাশপাতি": "Pear", "স্ট্রবেরি": "Strawberry", "কিউই": "Kiwi", "পীচ": "Peach", "বরই": "Plum", "চেরি": "Cherry", "অ্যাভোকাডো": "Avocado", "নারিকেল": "Coconut", "খেজুর": "Dates", "মুরগি": "Chicken", "গরুর মাংস": "Beef", "খাসির মাংস": "Goat/Lamb", "হাঁস": "Duck", "রুই মাছ": "Rohu fish", "ইলিশ": "Hilsa", "পাঙ্গাস": "Pangasius", "তেলাপিয়া": "Tilapia", "চিংড়ি": "Shrimp", "সার্ডিন": "Sardine", "বাকালাও": "Codfish", "টুনা": "Tuna", "শুঁটকি": "Dried fish", "ডিম": "Eggs", "দুধ": "Milk", "দই": "Yogurt", "মাখন": "Butter", "ঘি": "Ghee", "পনির": "Cheese", "সয়াবিন তেল": "Soybean oil", "সরিষার তেল": "Mustard oil", "সূর্যমুখী তেল": "Sunflower oil", "অলিভ অয়েল": "Olive oil", "লবণ": "Salt", "চিনি": "Sugar", "গুড়": "Jaggery", "হলুদ": "Turmeric", "মরিচ গুঁড়া": "Chilli powder", "ধনে গুঁড়া": "Coriander powder", "জিরা": "Cumin", "গরম মসলা": "Garam masala", "দারুচিনি": "Cinnamon", "এলাচ": "Cardamom", "লবঙ্গ": "Clove", "তেজপাতা": "Bay leaf", "গোল মরিচ": "Black pepper", "পাঁচফোড়ন": "Five spice", "সরিষা": "Mustard", "ভিনেগার": "Vinegar", "সয়া সস": "Soy sauce", "টমেটো সস": "Ketchup", "চা পাতা": "Tea leaves", "কফি": "Coffee", "পানি": "Water", "জুস": "Juice", "কোমল পানীয়": "Soft drink", "বিস্কুট": "Biscuits", "চানাচুর": "Chanachur mix", "চিপস": "Chips", "জ্যাম": "Jam", "মধু": "Honey", "বাদাম": "Peanuts", "কিসমিস": "Raisins", "চকলেট": "Chocolate", "আইসক্রিম": "Ice cream", "কাপড় ধোয়ার পাউডার": "Laundry detergent", "থালা ধোয়ার সাবান": "Dish soap", "মেঝে পরিষ্কারক": "Floor cleaner", "ব্লিচ": "Bleach", "ঝাড়ু": "Broom", "স্পঞ্জ": "Sponge", "ময়লার ব্যাগ": "Bin bags", "টিস্যু": "Tissues", "টয়লেট পেপার": "Toilet paper", "কিচেন রোল": "Kitchen roll", "অ্যালুমিনিয়াম ফয়েল": "Foil", "দিয়াশলাই": "Matches", "বাল্ব": "Light bulb", "ব্যাটারি": "Batteries", "হাঁড়ি-পাতিল": "Pots and pans", "প্লেট-গ্লাস": "Plates and glasses", "বিছানার চাদর": "Bed sheet", "বালিশ": "Pillow", "কম্বল": "Blanket", "তোয়ালে": "Towel", "সাবান": "Soap", "শ্যাম্পু": "Shampoo", "টুথপেস্ট": "Toothpaste", "টুথব্রাশ": "Toothbrush", "নারিকেল তেল": "Coconut oil", "লোশন/ক্রিম": "Lotion/Cream", "ডিওডোরেন্ট": "Deodorant", "রেজার": "Razor", "শেভিং ফোম": "Shaving foam", "চিরুনি": "Comb", "নেইল কাটার": "Nail cutter", "স্যানিটারি প্যাড": "Sanitary pads", "ডায়াপার": "Diapers", "সিগারেট": "Cigarettes", "তামাক": "Tobacco", "লাইটার": "Lighter", "ওয়াইন": "Wine", "হুইস্কি": "Whisky", "বিয়ার": "Beer", "ভদকা": "Vodka", "রাম": "Rum", "জিন": "Gin", "অন্যান্য মদ": "Other alcohol", "এনার্জি ড্রিংক": "Energy drink", "বড় জামা": "Coat", "শার্ট": "Shirt", "টি-শার্ট": "T-shirt", "প্যান্ট": "Trousers", "জিন্স": "Jeans", "জ্যাকেট": "Jacket", "সোয়েটার": "Sweater", "লুঙ্গি": "Lungi", "পাঞ্জাবি": "Panjabi", "শাড়ি": "Saree", "সালোয়ার কামিজ": "Salwar kameez", "অন্তর্বাস": "Underwear", "মোজা": "Socks", "টুপি": "Cap", "জুতা": "Shoes", "স্যান্ডেল": "Sandals", "ছাতা": "Umbrella", "ব্যাগ": "Bag", "ডার্ক চকলেট": "Dark chocolate", "মিল্ক চকলেট": "Milk chocolate", "ক্যান্ডি": "Candy", "চুইংগাম": "Chewing gum", "কেক": "Cake", "মিষ্টি": "Sweets", "প্যারাসিটামল": "Paracetamol", "স্যালাইন (ORS)": "Oral saline (ORS)", "ব্যান্ডেজ": "Bandages", "অ্যান্টিসেপটিক": "Antiseptic", "থার্মোমিটার": "Thermometer", "ভিটামিন": "Vitamins", "মাস্ক": "Mask", "চাল-ডাল-আটা": "Rice, lentils & flour", "শাকসবজি": "Vegetables", "ফল": "Fruit", "মাছ-মাংস-ডিম-দুধ": "Fish, meat, eggs & dairy", "তেল-মসলা": "Oil & spices", "নাস্তা ও পানীয়": "Snacks & drinks", "পরিষ্কার ও ঘরের জিনিস": "Cleaning & household", "ব্যক্তিগত যত্ন": "Personal care", "সিগারেট ও মদ": "Cigarettes & alcohol", "জামাকাপড় ও জুতা": "Clothes & shoes", "চকলেট ও মিষ্টি": "Chocolate & sweets", "ওষুধ ও প্রাথমিক চিকিৎসা": "Medicine & first aid", "আমার যোগ করা": "Added by me", "🛒 কিনতে হবে": "🛒 To buy"};
-  function L(x){return lang==='en'&&E[x]?E[x]:x}
+  Object.assign(E,{"রান্নাঘরে প্রায়ই ভুলি": "Often forgotten: kitchen", "বেকিং পাউডার": "Baking powder", "ইস্ট": "Yeast", "কর্নফ্লাওয়ার": "Cornflour", "বেসন": "Gram flour", "তেঁতুল": "Tamarind", "কালোজিরা": "Black seed", "মেথি": "Fenugreek", "জায়ফল": "Nutmeg", "কারি পাতা": "Curry leaves", "কিমা": "Minced meat", "নারিকেল দুধ": "Coconut milk", "টমেটো পেস্ট": "Tomato paste", "আচার": "Pickle", "পাঁপড়": "Papad", "বরফ": "Ice", "ঘরে প্রায়ই ভুলি": "Often forgotten: home", "হাত ধোয়ার সাবান": "Hand wash", "কাপড় নরমকারক": "Fabric softener", "টয়লেট ক্লিনার": "Toilet cleaner", "গ্লাস ক্লিনার": "Glass cleaner", "বাসন মাজার জালি": "Scourer", "ক্লিং ফিল্ম": "Cling film", "বেকিং পেপার": "Baking paper", "ফ্রিজ ব্যাগ": "Freezer bags", "এয়ার ফ্রেশনার": "Air freshener", "পোকার স্প্রে": "Insect spray", "মোমবাতি": "Candles", "সুই-সুতা": "Needle and thread", "কাপড়ের ক্লিপ": "Clothes pegs", "এক্সটেনশন কর্ড": "Extension cord", "আঠা": "Glue", "নিজের জন্য প্রায়ই ভুলি": "Often forgotten: personal", "কটন বাড": "Cotton buds", "ডেন্টাল ফ্লস": "Dental floss", "মাউথওয়াশ": "Mouthwash", "সানস্ক্রিন": "Sunscreen", "লিপ বাম": "Lip balm", "ভেজা টিস্যু": "Wet wipes", "হ্যান্ড স্যানিটাইজার": "Hand sanitiser", "চুলের তেল": "Hair oil", "পারফিউম": "Perfume"});
+  Object.assign(E,{"কাপড় ও বাসন ধোয়া": "Laundry & washing up", "লিকুইড ডিটারজেন্ট": "Liquid detergent", "কাপড় কাচার সাবান": "Laundry bar soap", "দাগ তোলার পাউডার": "Stain remover", "ভিম (বাসন ধোয়ার)": "Vim dishwash", "কাপড় কাচার ব্রাশ": "Laundry brush", "বালতি": "Bucket", "মগ": "Mug", "কাপড় শুকানোর স্ট্যান্ড": "Drying rack", "হ্যাঙ্গার": "Hangers", "খাতা-কলম ও স্টেশনারি": "Stationery", "কলম": "Pen", "পেন্সিল": "Pencil", "খাতা": "Notebook", "রাবার": "Eraser", "শার্পনার": "Sharpener", "স্কেল": "Ruler", "মার্কার": "Marker", "কাগজ": "A4 paper", "ফাইল/ফোল্ডার": "Folder", "খাম": "Envelope", "স্ট্যাপলার": "Stapler", "স্কচটেপ": "Sticky tape", "কাঁচি": "Scissors", "বাচ্চার জিনিস": "Baby items", "বেবি ফুড": "Baby food", "বেবি মিল্ক": "Baby formula", "ফিডার": "Feeding bottle", "বেবি লোশন": "Baby lotion", "খেলনা": "Toy", "মোবাইল ও ইলেকট্রনিক্স": "Mobile & electronics", "চার্জার": "Charger", "চার্জিং ক্যাবল": "Charging cable", "ইয়ারফোন": "Earphones", "পাওয়ার ব্যাংক": "Power bank", "মাল্টিপ্লাগ": "Multiplug", "গ্যাস, রিচার্জ ও অন্যান্য": "Gas, top-up & more", "গ্যাস সিলিন্ডার": "Gas cylinder", "মোবাইল রিচার্জ": "Mobile top-up", "ট্রান্সপোর্ট পাস": "Transport pass", "বিরিয়ানি মসলা": "Biryani spice mix", "চিকেন কিউব": "Stock cube", "কর্নফ্লেক্স": "Cornflakes", "পিনাট বাটার": "Peanut butter", "পরোটা": "Paratha"});
+  Object.assign(E,{"স্বাস্থ্য ও জরুরি": "Health & essentials", "কনডম": "Condoms", "প্রেগন্যান্সি টেস্ট কিট": "Pregnancy test", "ব্যথার মলম": "Pain relief ointment", "কাশির সিরাপ": "Cough syrup", "গ্যাস্ট্রিকের ওষুধ": "Antacid", "অ্যালার্জির ওষুধ": "Allergy medicine", "তুলা": "Cotton wool", "আই ড্রপ": "Eye drops", "রান্নাঘরের সরঞ্জাম": "Kitchen tools", "ছুরি": "Knife", "কাটিং বোর্ড": "Cutting board", "চামচ": "Spoons", "কড়াই": "Frying pan", "প্রেশার কুকার": "Pressure cooker", "রাইস কুকার": "Rice cooker", "কেতলি": "Kettle", "ছাঁকনি": "Strainer", "খাবারের বক্স": "Food containers", "পানির বোতল": "Water bottle", "ঘরের দরকারি": "Home essentials", "তালা-চাবি": "Lock and key", "জায়নামাজ": "Prayer mat", "আয়না": "Mirror", "ডাস্টবিন": "Dustbin", "মপ": "Mop", "টর্চ": "Torch", "জুতার কালি": "Shoe polish", "ইস্ত্রি": "Iron"});
+  var P={};G.forEach(function(g){g[2].split(',').forEach(function(x){var a=x.split(':');P[a[0]]=a[1].charAt(0).toUpperCase()+a[1].slice(1)})});
+  function catOf(n,c){
+    if(cats.expense.indexOf(n)>=0)return n;
+    var f={'গ্যাস সিলিন্ডার':'গ্যাস বিল','মোবাইল রিচার্জ':'মোবাইল/ইন্টারনেট','ট্রান্সপোর্ট পাস':'যাতায়াত','বিরিয়ানি মসলা':'বাজার/মুদি','চিকেন কিউব':'বাজার/মুদি','কর্নফ্লেক্স':'বাজার/মুদি','পিনাট বাটার':'বাজার/মুদি','পরোটা':'বাজার/মুদি'}[n];if(f)return f;
+    if(/^(সিগারেট|তামাক|লাইটার)$/.test(n))return 'সিগারেট';
+    if(n==='জুতা'||n==='স্যান্ডেল')return 'জুতা';
+    return cats.expense.indexOf(c)>=0&&c!=='অন্যান্য'?c:'বাজার/মুদি';
+  }
+  function L(x){if(lang==='pt'){if(P[x])return P[x];if(E[x])return E[x]}return lang!=='bn'&&E[x]?E[x]:x}
   Object.assign(EN,{'বাজার নোট':'Shopping note','📝 বাজার নোট':'📝 Shopping note','✕ বন্ধ করুন':'✕ Close','★ যোগ':'★ Add','নিজের মতো নাম লিখুন':'Type your own item','জিনিস খুঁজুন (বাংলা বা পর্তুগিজ)':'Search items (English, Bangla or Portuguese)','☆ চাপলে "কিনতে হবে" তালিকায় যাবে। কেনার পর নামে চাপ দিয়ে টাকা লিখুন, খরচে যোগ হবে।':'Tap ☆ to add to your to-buy list. After buying, tap the name and enter the amount to add it to expenses.'});
+  var openG={};
   var K='pt-mylist',m;try{m=JSON.parse(localStorage.getItem(K))}catch(e){}
   if(!m||!m.want||!m.add)m={want:[],add:[]};
+  if(!m.qty)m.qty={};
   function keep(){localStorage.setItem(K,JSON.stringify(m))}
   var o=document.createElement('div');o.id='bz';o.hidden=true;
   o.innerHTML='<div><button type="button" class="save" id="bx" style="background:#d00000">✕ বন্ধ করুন</button><h1 style="margin:0">📝 বাজার নোট</h1><small>☆ চাপলে "কিনতে হবে" তালিকায় যাবে। কেনার পর নামে চাপ দিয়ে টাকা লিখুন, খরচে যোগ হবে।</small><div class="c" style="display:flex;gap:6px"><input id="bn" maxlength="60" placeholder="নিজের মতো নাম লিখুন"><button type="button" class="save" id="ba" style="white-space:nowrap">★ যোগ</button></div><input type="search" id="bq" placeholder="জিনিস খুঁজুন (বাংলা বা পর্তুগিজ)"><div id="bl"></div></div>';
@@ -853,20 +885,26 @@ Object.assign(EN,{'যোগাযোগ / অভিযোগ':'Contact / Compla
   function n(v){return v.normalize('NFC').trim().toLowerCase()}
   function draw(){
     var q=n($('bq').value),mon=today.slice(0,7),got={},all={};
-    items.forEach(function(i){if(i.type==='expense'&&i.note&&i.date.slice(0,7)===mon)got[i.note]=(got[i.note]||0)+i.amt});
+    items.forEach(function(i){if(i.type==='expense'&&i.note&&i.date.slice(0,7)===mon){var k=i.note.split(' · ')[0];got[k]=(got[k]||0)+i.amt}});
     var groups=G.map(function(g){return [g[0],g[1],g[2].split(',').map(function(x){return x.split(':')})]});
     if(m.add.length)groups.push(['আমার যোগ করা','বাজার/মুদি',m.add.map(function(x){return [x,'']})]);
     groups.forEach(function(g){g[2].forEach(function(x){all[x[0]]=[x[0],x[1],g[1]]})});
-    function paid(b){return (got[b]||0)+(E[b]?got[E[b]]||0:0)}
-    function row(x){var w=m.want.indexOf(x[0])>=0;return '<div class="bi"><button type="button" class="nm" data-buy="'+esc(x[0])+'" data-c="'+esc(x[2])+'">'+esc(L(x[0]))+'<small>'+esc(x[1])+'</small>'+(paid(x[0])?'<em>✓ '+eur(paid(x[0]))+'</em>':'')+'</button><button type="button" class="'+(w?'on':'')+'" data-w="'+esc(x[0])+'">'+(w?'★':'☆')+'</button></div>'}
-    function box(t,l){return l.length?'<div class="c" style="margin-bottom:8px"><b>'+esc(L(t))+'</b>'+l.map(row).join('')+'</div>':''}
+    function paid(b){return (got[b]||0)+(E[b]?got[E[b]]||0:0)+(P[b]&&P[b]!==E[b]?got[P[b]]||0:0)}
+    function row(x,inList){var w=m.want.indexOf(x[0])>=0;return '<div class="bi"><button type="button" class="nm" data-buy="'+esc(x[0])+'" data-c="'+esc(x[2])+'">'+esc(L(x[0]))+(paid(x[0])?'<em>✓ '+eur(paid(x[0]))+'</em>':'')+'</button><button type="button" class="'+(w?'on':'')+'" data-w="'+esc(x[0])+'">'+(w?'★':'☆')+'</button>'+(m.add.indexOf(x[0])>=0?'<button type="button" class="rm" data-rm="'+esc(x[0])+'">'+(lang!=='bn'?'Delete':'মুছুন')+'</button>':'')+'</div>'+(inList===true?'<input class="qt" maxlength="30" data-q="'+esc(x[0])+'" value="'+esc(m.qty[x[0]]||'')+'" placeholder="'+(lang!=='bn'?'Quantity, e.g. 2 kg':'পরিমাণ, যেমন ২ কেজি')+'">':'')}
+    function box(t,l,fold){
+      if(!l.length)return '';
+      var on=!fold||!!q||!!openG[t];
+      var head=fold?'<button type="button" class="gh" data-g="'+esc(t)+'" aria-expanded="'+on+'"><span>'+esc(L(t))+' ('+l.length+')</span><span>'+(on?'▲':'▼')+'</span></button>':'<b>'+esc(L(t))+'</b>';
+      return '<div class="c" style="margin-bottom:8px">'+head+(on?l.map(function(x){return row(x,!fold)}).join(''):'')+(fold?'':'<button type="button" class="wa" data-wa="1">'+(lang!=='bn'?'Send on WhatsApp':'WhatsApp-এ পাঠান')+'</button><button type="button" class="wa" data-pdf="1" style="background:#d00000">'+(lang!=='bn'?'Download PDF':'PDF ডাউনলোড')+'</button>')+'</div>';
+    }
     function hit(x){return !q||n(x[0]+' '+(E[x[0]]||'')+' '+x[1]).indexOf(q)>=0}
     var h=box('🛒 কিনতে হবে',m.want.map(function(w){return all[w]}).filter(function(x){return x&&hit(x)}));
-    groups.forEach(function(g){h+=box(g[0],g[2].map(function(x){return all[x[0]]}).filter(hit))});
-    if(q&&!Object.keys(all).some(function(k){return n(k)===q||n(E[k]||'')===q}))h+='<button type="button" class="save" data-new="1" style="width:100%">+ "'+esc($('bq').value.trim())+'" '+(lang==='en'?'add to list':'তালিকায় যোগ করুন')+'</button>';
+    groups.forEach(function(g){h+=box(g[0],g[2].map(function(x){return all[x[0]]}).filter(hit),true)});
+    if(q&&!Object.keys(all).some(function(k){return n(k)===q||n(E[k]||'')===q}))h+='<button type="button" class="save" data-new="1" style="width:100%">+ "'+esc($('bq').value.trim())+'" '+(lang!=='bn'?'add to list':'তালিকায় যোগ করুন')+'</button>';
     $('bl').innerHTML=h;applyLang();
   }
   $('bq').oninput=draw;
+  $('bl').addEventListener('input',function(e){var k=e.target.dataset.q;if(k){m.qty[k]=e.target.value;keep()}});
   $('ba').onclick=function(){
     var v=$('bn').value.trim().slice(0,60);if(!v)return $('bn').focus();
     var known=m.add.indexOf(v)>=0||G.some(function(g){return g[2].split(',').some(function(x){return x.split(':')[0]===v})});
@@ -877,10 +915,29 @@ Object.assign(EN,{'যোগাযোগ / অভিযোগ':'Contact / Compla
   $('bl').onclick=function(e){
     var t=e.target.closest('button');if(!t)return;
     var d=t.dataset;
+    if(d.wa){
+      var txt=(lang!=='bn'?'Shopping list':'বাজারের তালিকা')+':\n'+m.want.map(function(w){return '• '+L(w)+(m.qty[w]?' - '+m.qty[w]:'')}).join('\n');
+      window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');return;
+    }
+    if(d.pdf){
+      var pp=document.createElement('div');pp.id='pp';
+      pp.innerHTML='<h2>'+(lang!=='bn'?'Shopping list':'বাজারের তালিকা')+' · '+today+'</h2>'+m.want.map(function(w){return '<p>☐ '+esc(L(w))+(m.qty[w]?' - '+esc(m.qty[w]):'')+'</p>'}).join('');
+      var old=document.title;document.title='bazar-'+today;document.body.appendChild(pp);document.body.classList.add('pl');
+      var done=function(){document.body.classList.remove('pl');pp.remove();document.title=old};
+      window.print();setTimeout(function(){document.addEventListener('pointerdown',done,{once:true})},1000);return;
+    }
+    if(d.rm){
+      if(confirm(d.rm+(lang!=='bn'?' — delete?':' — মুছে ফেলবেন?'))){
+        var no=function(x){return x!==d.rm};m.add=m.add.filter(no);m.want=m.want.filter(no);delete m.qty[d.rm];keep();draw();
+      }
+      return;
+    }
+    if(d.g){openG[d.g]=!openG[d.g];draw();return}
     if(d.new){var v=$('bq').value.trim().slice(0,60);if(v){m.add.push(v);m.want.push(v);keep();$('bq').value='';draw()}return}
-    if(d.w){var k=m.want.indexOf(d.w);if(k<0)m.want.push(d.w);else m.want.splice(k,1);keep();draw();return}
-    if(d.buy)ask(L(d.buy)+(lang==='en'?' — how much (€)?':' — কত ইউরো (€)?'),'',function(v){
-      items.push({id:Date.now(),type:'expense',amt:v,date:today,cat:d.c,note:L(d.buy)});
+    if(d.w){var k=m.want.indexOf(d.w);if(k<0)m.want.push(d.w);else{m.want.splice(k,1);delete m.qty[d.w]}keep();draw();return}
+    if(d.buy)ask(L(d.buy)+(lang!=='bn'?' — how much (€)?':' — কত ইউরো (€)?'),'',function(v){
+      items.push({id:Date.now(),type:'expense',amt:v,date:today,cat:catOf(d.buy,d.c),note:L(d.buy)+(m.qty[d.buy]?' · '+m.qty[d.buy]:'')});
+      delete m.qty[d.buy];
       m.want=m.want.filter(function(x){return x!==d.buy});keep();
       $('mon').value=today.slice(0,7);save();render();draw();
     });
@@ -890,6 +947,37 @@ Object.assign(EN,{'যোগাযোগ / অভিযোগ':'Contact / Compla
   var acc=[].filter.call($('dr').querySelectorAll('button.mi'),function(b){var i=b.querySelector('i');return i&&i.textContent==='👤'})[0];
   if(acc)$('dr').insertBefore(btn,acc.nextElementSibling.nextSibling);else $('dr').appendChild(btn);
   new MutationObserver(function(){o.inert=!$('lock').hidden}).observe($('lock'),{attributes:true});o.inert=!$('lock').hidden;
+})();
+</script>
+<script>
+(function(){
+  var PT={"Enter new PIN": "Novo PIN", "Re-enter PIN": "Repita o PIN", "Re-enter new PIN": "Repita o novo PIN", "PINs did not match, try again": "Os PIN não coincidem", "PIN lock turned off": "Bloqueio por PIN desativado", "PIN created": "PIN criado", "PIN changed": "PIN alterado", "Cancel": "Cancelar", "Create PIN": "Criar PIN", "Change PIN": "Alterar PIN", "Remove PIN": "Remover PIN", "4-digit PIN to lock the app": "PIN de 4 dígitos para bloquear", "Enter PIN": "Introduza o PIN", "Unlock": "Desbloquear", "Wrong PIN": "PIN errado", "Set/change PIN lock": "Definir/alterar PIN", "Enter current PIN": "Introduza o PIN atual", "Enter new PIN (4-6 digits). Leave empty to turn lock off.": "Novo PIN (4-6 dígitos). Deixe vazio para desativar.", "PIN must be 4-6 digits": "O PIN deve ter 4-6 dígitos", "PIN set": "PIN definido", "In hand this month (income − expenses − sent home)": "Disponível este mês (receitas − despesas − envios)", "Total income": "Receita total", "Expenses": "Despesas", "Sent home": "Enviado para casa", "Still to receive (all months)": "Por receber (todos os meses)", "I owe: total due to creditors (all months)": "Devo: total em dívida (todos os meses)", "Income": "Receitas", "Salary": "Salário", "Send home": "Enviar", "I will get": "A receber", "I owe": "Devo", "Euro (€)": "Euro (€)", "Rate (1€ = ? Taka)": "Câmbio (1€ = ? Taka)", "Fee (€)": "Comissão (€)", "Note (optional)": "Nota (opcional)", "Creditor name (who you owe)": "Nome do credor", "Save income": "Guardar receita", "Save expense": "Guardar despesa", "Save transfer": "Guardar envio", "Save receivable": "Guardar a receber", "Save debt": "Guardar dívida", "This month’s list": "Lista deste mês", "Monthly salary": "Salário mensal", "Overtime": "Horas extra", "Bonus": "Bónus", "Other": "Outro", "Rent": "Renda", "Food": "Alimentação", "Transport": "Transporte", "Mobile/Internet": "Telemóvel/Internet", "Documents/Visa": "Documentos/Visto", "Medical": "Saúde", "Bank": "Banco", "Friend/Hundi": "Amigo/Hundi", "Salary unpaid": "Salário em atraso", "Overtime unpaid": "Horas extra por pagar", "Withheld": "Retido", "Friend/Relative": "Amigo/Familiar", "Bank/Loan": "Banco/Empréstimo", "Shop credit": "Fiado na loja", " (received)": " (recebido)", " (repaid)": " (pago)", "Received ✓": "Recebido ✓", "Delete": "Apagar", "I repaid": "Paguei", "Nothing added this month yet. Use the form above.": "Nada adicionado este mês. Use o formulário acima.", "Google Drive backup": "Cópia no Google Drive", "Sync Google Drive": "Sincronizar Google Drive", "Google Client ID (enter once)": "Google Client ID (uma vez)", "File backup": "Cópia em ficheiro", "Restore from file": "Restaurar de ficheiro", "Data is kept in a hidden app folder in your Drive, separate from your normal files.": "Os dados ficam numa pasta oculta da sua Drive.", "Backup": "Cópia de segurança", "Download backup file": "Descarregar cópia", "Choose Google Drive when saving the backup file.": "Escolha o Google Drive ao guardar o ficheiro.", "If you are logged in to Claude, data is saved privately to your account. Otherwise it stays on this phone only, so back up regularly.": "Se tiver sessão no Claude, os dados ficam na sua conta. Caso contrário ficam só neste telemóvel.", "Saved on this phone only": "Guardado só neste telemóvel", "Drive sync pending — tap the button above": "Sincronização pendente — toque no botão acima", "Syncing…": "A sincronizar…", "✓ Saved to Google Drive": "✓ Guardado no Google Drive", "Sync failed. Check internet and tap again": "Falha na sincronização. Verifique a internet", "Sign-in failed": "Falha no início de sessão", "Client ID saved. Now tap Sync.": "Client ID guardado. Toque em Sincronizar.", "Tap Sync to save to Drive": "Toque em Sincronizar para guardar", "✓ Saved to cloud": "✓ Guardado na nuvem", "Saved on this phone only (cloud off)": "Guardado só neste telemóvel (sem nuvem)", "Backup copied. Paste it somewhere safe.": "Cópia copiada. Guarde-a num local seguro.", "Delete this?": "Apagar isto?", "Enter Google Client ID first": "Introduza primeiro o Client ID", "Internet required": "É necessária internet", "Data restored": "Dados restaurados", "Invalid file": "Ficheiro inválido", "How much did you repay?": "Quanto pagou?", "Received ": "Recebido ", "Rate ": "Câmbio ", "Fee ": "Comissão ", "Repaid ": "Pago ", "Left ": "Falta ", "Groceries": "Mercearia", "Restaurant/Snacks": "Restaurante/Lanches", "Electricity": "Eletricidade", "Water": "Água", "Gas": "Gás", "Clothes": "Roupa", "Shoes": "Calçado", "Gifts": "Presentes", "Salon/Care": "Cabeleireiro/Higiene", "Laundry": "Lavandaria", "Household": "Casa", "Furniture": "Mobília", "Electronics": "Eletrónica", "Medicine": "Medicamentos", "Study/Course": "Estudos/Curso", "Children": "Filhos", "Family": "Família", "Travel": "Viagens", "Entertainment": "Lazer", "Sports/Gym": "Desporto/Ginásio", "Subscriptions": "Subscrições", "Tax/Fees": "Impostos/Taxas", "Insurance": "Seguros", "Repairs": "Reparações", "Car/Fuel": "Carro/Combustível", "Charity": "Donativos", "Festivals": "Festas", "Cigarettes": "Tabaco", "Fines": "Multas", "Emergency": "Emergência", "Owed to me": "Devem-me", "Owed to me: total (all months)": "Devem-me: total (todos os meses)", "I owe: total (all months)": "Devo: total (todos os meses)", "Type or pick a name": "Escreva ou escolha um nome", " (paid)": " (pago)", "Paid": "Pago", "Tap a name to settle": "Toque num nome para liquidar", "Change Client ID": "Alterar Client ID", "Received the full amount?": "Recebeu o valor total?", "Print": "Imprimir", "Google": "Google", "Language": "Idioma", "Theme": "Tema", "Send": "Enviar", "History": "Histórico", "Night mode": "Modo noturno", "Day mode": "Modo diurno", "Everything": "Tudo", "Today": "Hoje", "2 days": "2 dias", "This month": "Este mês", "This year": "Este ano", "All time": "Sempre", "From": "De", "To": "Até", "Download (Excel/CSV)": "Descarregar (Excel/CSV)", "Print / PDF": "Imprimir / PDF", "Close": "Fechar", "No entries in this period": "Sem registos neste período", "Forgot PIN?": "Esqueceu o PIN?", "PIN recovery": "Recuperar PIN", "Your email": "O seu email", "Your own question": "A sua pergunta", "Answer": "Resposta", "Save": "Guardar", "Enter a valid email, question and answer": "Introduza email, pergunta e resposta válidos", "Saved": "Guardado", "Verify": "Verificar", "Email or answer does not match": "Email ou resposta não coincidem", "Recovery question was not set up": "Pergunta de recuperação não definida", "Account": "Conta", "Security (PIN)": "Segurança (PIN)", "About": "Sobre", "Creator": "Criador", "Kafi Money Manager was created by Abdulla Hil Kafi, to keep income, expenses, money sent home, and dues and debts simple and organised.": "Kafi Money Manager foi criado por Abdulla Hil Kafi para organizar de forma simples receitas, despesas, envios e dívidas.", "1 week": "1 semana", "Time (leave empty for now)": "Hora (deixe vazio)", "Mobile banking": "Banca móvel", "Money transfer services": "Serviços de transferência", "Bank account": "Conta bancária", "Other ways": "Outras formas", "bKash": "bKash", "Nagad": "Nagad", "Rocket": "Rocket", "Upay": "Upay", "Tap": "Tap", "Islami Bank": "Islami Bank", "Dutch-Bangla Bank": "Dutch-Bangla Bank", "BRAC Bank": "BRAC Bank", "City Bank": "City Bank", "Pubali Bank": "Pubali Bank", "Sonali Bank": "Sonali Bank", "Agrani Bank": "Agrani Bank", "Janata Bank": "Janata Bank", "Rupali Bank": "Rupali Bank", "Turn on fingerprint / face unlock": "Ativar impressão digital / rosto", "Turn off fingerprint / face unlock": "Desativar impressão digital / rosto", "Unlock with fingerprint / face": "Desbloquear com impressão digital / rosto", "Fingerprint / face unlock is on": "Impressão digital / rosto ativo", "Could not turn on. Check that fingerprint or face lock is set up on your phone": "Não foi possível ativar. Verifique o bloqueio do telemóvel", "Not verified, enter PIN": "Não verificado, introduza o PIN", "Christmas allowance (Natal)": "Subsídio de Natal", "Holiday allowance (Férias)": "Subsídio de férias", "Meal allowance": "Subsídio de alimentação", "Part-time job": "Trabalho parcial", "Online income": "Rendimento online", "Outsourcing/Freelancing": "Freelancing", "YouTube/Social media": "YouTube/Redes sociais", "Business": "Negócio", "Delivery/Rides": "Entregas/Viagens", "Tips": "Gorjetas", "Commission": "Comissão", "Rent received": "Renda recebida", "Gift received": "Presente recebido", "Tax refund (IRS)": "Reembolso IRS", "Government benefit": "Apoio do Estado", "Investment/Profit": "Investimento/Lucro", "Money lent": "Dinheiro emprestado", "Holiday allowance unpaid": "Subsídio de férias em atraso", "Christmas allowance unpaid": "Subsídio de Natal em atraso", "Final settlement": "Acerto final", "Commission/Tips unpaid": "Comissão/Gorjetas por receber", "Online/Freelance unpaid": "Online/Freelance por receber", "Business receivable": "Negócio a receber", "Rent owed to me": "Renda que me devem", "Deposit refund (Caução)": "Caução a devolver", "Tax refund pending (IRS)": "Reembolso IRS pendente", "Savings group": "Grupo de poupança", "Personal loan from someone": "Empréstimo pessoal", "Credit card": "Cartão de crédito", "Instalments": "Prestações", "Rent due": "Renda a pagar", "Bill due": "Fatura a pagar", "Salary advance": "Adiantamento de salário", "Tax/Social security": "Impostos/Segurança Social", "Visa/Agent/Documents": "Visto/Agente/Documentos", "Flight ticket": "Bilhete de avião", "Medical debt": "Dívida médica", "Mobile bill": "Fatura do telemóvel", "Internet bill": "Fatura da internet", "Visa/Residence card expiry": "Validade do visto/residência", "🔔 Reminders": "🔔 Lembretes", "+ Add reminder": "+ Adicionar lembrete", "Start date": "Data de início", "Period (days)": "Prazo (dias)", "Name or note (optional)": "Nome ou nota (opcional)", "Repeat every period": "Repetir em cada período", "Save reminder": "Guardar lembrete", "Paid ✓": "Pago ✓", "Add to calendar": "Adicionar ao calendário", "No reminders": "Sem lembretes", "Has it been paid?": "Já foi pago?", "TV/Cable": "TV/Cabo", "Condominium fee": "Condomínio", "School/Child fee": "Propinas/Creche", "Transport pass": "Passe", "Gym fee": "Mensalidade do ginásio", "Tolls (Via Verde)": "Portagens (Via Verde)", "Social Security": "Segurança Social", "Health insurance": "Seguro de saúde", "Car insurance": "Seguro automóvel", "Home insurance": "Seguro da casa", "Car road tax (IUC)": "IUC", "Car inspection (IPO)": "Inspeção (IPO)", "Property tax (IMI)": "IMI", "Income tax (IRS)": "IRS", "Passport renewal": "Renovar passaporte", "Driving licence renewal": "Renovar carta de condução", "Domain/Hosting": "Domínio/Alojamento", "Pay within how many days": "Pagar em quantos dias", "Enter days to get a reminder": "Introduza os dias para o lembrete", "All paid ✓": "Tudo pago ✓", "Contact / Complaint": "Contacto / Reclamação", "Back online. Tap here to sync": "Online de novo. Toque para sincronizar", "Thank you for being with us": "Obrigado por estar connosco", "🔍 Search name or anything (all years)": "🔍 Procurar nome ou qualquer coisa (todos os anos)", "Shopping note": "Nota de compras", "📝 Shopping note": "📝 Nota de compras", "✕ Close": "✕ Fechar", "★ Add": "★ Adicionar", "Type your own item": "Escreva o seu artigo", "Search items (English, Bangla or Portuguese)": "Procurar artigos", "Tap ☆ to add to your to-buy list. After buying, tap the name and enter the amount to add it to expenses.": "Toque em ☆ para juntar à lista. Depois de comprar, toque no nome e escreva o valor.", "See less": "Ver menos", "OK": "OK", "Pay": "Pagar", "✏️ Edit days": "✏️ Editar prazo", "Days not set": "Prazo não definido", "Due today": "Vence hoje", "Still to receive": "Por receber", "Unpaid debts": "Dívidas por pagar", "Nothing to receive": "Nada a receber", "Nothing to pay": "Nada a pagar", "Part received": "Recebi parte", "Part pay": "Pagar parte", "All received ✓": "Recebi tudo ✓", "Send on WhatsApp": "Enviar por WhatsApp", "Download PDF": "Descarregar PDF", "Quantity, e.g. 2 kg": "Quantidade, ex. 2 kg", "Nothing found": "Nada encontrado", "Owed to me (total)": "Devem-me (total)", "Received back": "Já recebi", "I owed (total)": "Devia (total)", "I have paid": "Já paguei", "Still to pay": "Por pagar", "Added by me": "Adicionados por mim", "🛒 To buy": "🛒 Para comprar", "Rice, lentils & flour": "Arroz, leguminosas e farinha", "Vegetables": "Legumes", "Fruit": "Fruta", "Fish, meat, eggs & dairy": "Peixe, carne, ovos e laticínios", "Oil & spices": "Óleo e especiarias", "Snacks & drinks": "Lanches e bebidas", "Cleaning & household": "Limpeza e casa", "Personal care": "Higiene pessoal", "Cigarettes & alcohol": "Tabaco e álcool", "Clothes & shoes": "Roupa e calçado", "Chocolate & sweets": "Chocolate e doces", "Medicine & first aid": "Medicamentos", "Often forgotten: kitchen": "Esquecidos: cozinha", "Often forgotten: home": "Esquecidos: casa", "Often forgotten: personal": "Esquecidos: higiene", "Laundry & washing up": "Roupa e loiça", "Stationery": "Papelaria", "Baby items": "Bebé", "Mobile & electronics": "Telemóvel e eletrónica", "Gas, top-up & more": "Gás, carregamentos e outros", "Health & essentials": "Saúde", "Kitchen tools": "Utensílios de cozinha", "Home essentials": "Essenciais da casa"};
+  var R=[[/^See more \((\d+)\)$/,'Ver mais ($1)'],[/(\d+) days left/,'Faltam $1 dias'],[/(\d+) days overdue/,'$1 dias de atraso'],[/\bRepaid (?=€)/g,'Pago '],[/\bLeft (?=€)/g,'Falta '],[/\bReceived (?=€)/g,'Recebido '],[/ \(total\)$/,' (total)']];
+  function one(t){
+    var k=t.trim();if(!k)return t;
+    if(Object.prototype.hasOwnProperty.call(PT,k))return t.replace(k,function(){return PT[k]});
+    var o=k;R.forEach(function(r){o=o.replace(r[0],r[1])});
+    o=o.split(' · ').map(function(x){return Object.prototype.hasOwnProperty.call(PT,x)?PT[x]:x}).join(' · ');
+    return o===k?t:t.replace(k,function(){return o});
+  }
+  var done=[];
+  function run(){
+    if(lang!=='pt')return;
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+    while(n=w.nextNode()){
+      if(/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.tagName))continue;
+      var v=one(n.nodeValue);
+      if(v!==n.nodeValue){if(n.__src===undefined)done.push(n);n.__src=n.nodeValue;n.__pt=v;n.nodeValue=v}
+    }
+    [].forEach.call(document.querySelectorAll('[placeholder]'),function(e){var v=one(e.placeholder);if(v!==e.placeholder)e.placeholder=v});
+  }
+  var base=applyLang;
+  applyLang=function(){
+    done.forEach(function(n){if(n.nodeValue===n.__pt)n.nodeValue=n.__src;delete n.__src});done=[];
+    base();run();
+  };
+  new MutationObserver(run).observe(document.body,{childList:true,subtree:true,characterData:true});
+  render();setTab(tab);setStatus(lastSt);applyLang();
 })();
 </script>
 </body>
