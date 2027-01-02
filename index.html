@@ -180,6 +180,17 @@ button.x[data-a="unpay"]{display:inline-block;margin:4px 2px 0;padding:3px 12px;
 #hs.off,#hl.off{display:none}#hseg .tg.on{background:#bd2c3e;color:#fff;border-color:#bd2c3e}
 @media print{#hs.off,#hl.off{display:block}}
 @media print{#hv[data-p="sum"] #hl,#hv[data-p="all"] #hs{display:none!important}}
+/* compact balance boxes */
+#pair{margin:8px 0;gap:6px}
+#pair .big{padding:8px 6px}
+#pair .big small{font-size:12px}
+#pair .big b{font-size:clamp(17px,5.2vw,23px)}
+#wdb{margin-top:3px!important;padding:1px 8px!important;font-size:10px!important}
+.w>.big{padding:9px 12px;margin:8px 0}.w>.big b{font-size:23px}
+#ccbox{padding:9px 12px!important;margin:8px 0!important}#ccav{font-size:22px!important}
+#ccbox button{padding-top:4px!important;padding-bottom:4px!important;font-size:13px!important}
+#sumg{gap:6px;margin-top:8px}#sumg .c{padding:8px 6px}#sumg .c b{font-size:18px}
+#sumg .c small,#sumg .c .tm{font-size:11px}
 </style>
 </head>
 <body>
@@ -189,15 +200,15 @@ button.x[data-a="unpay"]{display:inline-block;margin:4px 2px 0;padding:3px 12px;
   <div class="top"><h1>Monetrix<small class="tl">Smart Money Manager</small></h1><div style="width:175px"><input type="month" id="mon"></div></div>
 
   <div id="pair">
-  <div class="big" style="background:#1d6b47"><small>ক্যাশ ব্যালেন্স</small><b id="cashv">€0</b><button type="button" id="cashundo" hidden style="background:none;border:0;padding:0;color:#fff;font-size:12px;text-decoration:underline;cursor:pointer">শেষ উইথড্র মুছুন</button></div>
   <div class="big"><small>ব্যাংক ব্যালেন্স</small><b id="bal">€0</b>
     <button type="button" id="wdb" style="margin-top:6px;background:#ffffff22;color:#fff;border:1px solid #ffffff66;border-radius:99px;padding:3px 12px;font-size:12px;cursor:pointer">ব্যাংক → ক্যাশ উইথড্র</button>
     <div id="wdrow" hidden><div style="display:flex;gap:8px;margin-top:8px"><input type="number" step="0.01" min="0.01" id="cashin" inputmode="decimal" placeholder="ইউরো (€)" style="min-width:0;color:var(--ink)"><button type="button" class="tg" id="atmb">তুলুন</button></div></div>
     
   </div>
+  <div class="big" style="background:#1d6b47"><small>ক্যাশ ব্যালেন্স</small><b id="cashv">€0</b><button type="button" id="cashundo" hidden style="background:none;border:0;padding:0;color:#fff;font-size:12px;text-decoration:underline;cursor:pointer">শেষ উইথড্র মুছুন</button></div>
   </div>
 
-  <div class="big" style="background:#3a1580"><small>মোট ব্যালেন্স (ব্যাংক + ক্যাশ)</small><b id="totv">€0</b></div>
+  <div class="big" style="background:linear-gradient(135deg,#0f766e,#155e75);color:#fff"><small>মোট ব্যালেন্স (ব্যাংক + ক্যাশ)</small><b id="totv">€0</b></div>
 
   <div id="ccbox" style="margin:12px 0;padding:18px;border-radius:16px;color:#fff;background:#27395a">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-weight:700;font-size:13px">💳 ক্রেডিট ব্যালেন্স</span><button type="button" id="ccset" style="background:#ffffff22;color:#fff;border:1px solid #ffffff66;border-radius:99px;padding:2px 10px;font:inherit;font-size:12px">লিমিট বসান</button></div>
@@ -331,6 +342,7 @@ function auditRows(a,b){
 Object.assign(EN,{'সামারি':'Summary','সব লেনদেন':'All transactions'});
 Object.assign(EN,{'প্রিন্ট / ডাউনলোডে কী থাকবে':'Print / download what','দুটো একসাথে':'Both together','শুধু সামারি':'Summary only','শুধু লেনদেন':'Transactions only'});
 Object.assign(EN,{'অপর্যাপ্ত ব্যালেন্স':'Short by','টাকা যথেষ্ট নেই, তাই সেভ হয়নি। আগে আয় বা ধার তুলুন।':'Not enough money, so this was not saved. Add income or a loan first.'});
+Object.assign(EN,{'ব্যাংক থেকে':'From bank'});
 function lastPm(){return 'debit'}
 function pmOpts(no){var l=lastPm();return Object.keys(PAY).filter(function(k){return !(no&&k==='credit')}).map(function(k){return '<option value="'+k+'"'+(k===l?' selected':'')+'>'+PAY[k]+'</option>'}).join('')}
 function paidBy(i,a,m){if(!PAY[m]||!(a>0))return;
@@ -352,7 +364,7 @@ function clean(a){
   return (Array.isArray(a)?a:[]).filter(function(i){return i&&isFinite(+i.id)&&T.indexOf(i.type)>=0&&D.test(i.date)&&!isNaN(Date.parse(i.date))}).map(function(i){
     var o={id:+i.id,type:i.type,date:i.date,amt:n(i.amt),cat:t(i.cat,60).replace(/[<>&"']/g,''),note:t(i.note,200),who:t(i.who,80)};
     ['rate','fee','back','days','rd','when','up'].forEach(function(k){if(i[k]!==undefined)o[k]=n(i[k])});
-    ['paid','rep'].forEach(function(k){if(i[k]!==undefined)o[k]=!!i[k]});
+    ['paid','rep','got'].forEach(function(k){if(i[k]!==undefined)o[k]=!!i[k]});
     if(D.test(i.rs))o.rs=i.rs;
     if(PAY.hasOwnProperty(i.pm))o.pm=i.pm;
     if(BT.hasOwnProperty(i.bt))o.bt=i.bt;
@@ -480,8 +492,9 @@ $('f').onsubmit=function(e){
     }else if(bt)it.bt=bt;
     $('btp').value='';$('bdy').value='';$('bdt').value='';bdyShow();
   }
+  if(it.type==='debt')it.got=$('got').checked;
   if(save()===false){render();return}
-  $('amt').value='';$('nt').value='';$('fee').value='';$('pmt').value='debit';$('who').value='';$('ccat').value='';
+  $('got').checked=false;$('amt').value='';$('nt').value='';$('fee').value='';$('pmt').value='debit';$('who').value='';$('ccat').value='';
   $('mon').value=it.date.slice(0,7); render();setTimeout(defCat,0);
 };
 $('mon').onchange=render;
@@ -492,6 +505,7 @@ $('list').onclick=function(e){
   var id=+e.target.dataset.id; if(!id)return;
   if(e.target.dataset.a==='del'){ask(tx('মুছে ফেলবেন?'),null,function(){items.forEach(function(i){if(i.id===id||i.src===id)gone.push(i.id)});items=items.filter(function(i){return i.id!==id&&i.src!==id});save();render()});return}
   if(e.target.dataset.a==='edit'){editItem(id);return}
+  if(e.target.dataset.a==='got'){var q=items.filter(function(i){return i.id===id})[0];q.got=!q.got;q.up=Date.now();save();render();return}
   if(e.target.dataset.a==='unpay'){var u=items.filter(function(i){return i.id===id})[0];ask(tx(u.type==='due'?'টাকা পাইনি, ফিরিয়ে আনুন':'শোধ হয়নি, ফিরিয়ে আনুন')+'?',null,function(){if(u.type==='due')u.paid=false;u.back=0;delete u.pb;delete u.cl;u.up=Date.now();save();render()});return}
   if(e.target.dataset.a==='pay'){var it=items.filter(function(i){return i.id===id})[0],rest=it.amt-(it.back||0);ask(tx('কত শোধ করলেন?')+' (€'+rest+')',rest,function(v,m){paidBy(it,Math.min(v,rest),m);it.back=Math.min(it.amt,(it.back||0)+v);save();render()},true);return}
   if(e.target.dataset.a==='paid'){var d=items.filter(function(i){return i.id===id})[0];ask(tx('সব টাকা পেয়েছেন?')+' (€'+left(d).toFixed(2)+')',null,function(v,m){paidBy(d,left(d),m);d.paid=true;save();render()},'in');return}
@@ -501,7 +515,7 @@ $('list').onclick=function(e){
 function ask(msg,val,cb,pay){
   var o=document.createElement('div');o.id='dlg';o.style.cssText='position:fixed;inset:0;z-index:90;background:#0009;display:flex;align-items:center;justify-content:center;padding:20px';
   o.innerHTML='<div class="c" style="width:100%;max-width:340px;display:grid;gap:10px"><b></b><input type="number" step="0.01" min="0"><select aria-label="পেমেন্ট মাধ্যম"></select><button type="button" class="save" id="dy">'+(lang!=='bn'?'OK':'হ্যাঁ, ঠিক আছে')+'</button><button type="button" class="tg" id="dn">'+(lang!=='bn'?'Cancel':'বাতিল')+'</button></div>';
-  var sel=o.querySelector('select');if(pay)sel.innerHTML=pmOpts(pay==='in');else sel.hidden=true;
+  var sel=o.querySelector('select');if(pay==='bank')sel.innerHTML='<option value="debit">'+tx('ব্যাংক থেকে')+'</option>';else if(pay)sel.innerHTML=pmOpts(pay==='in');else sel.hidden=true;
   o.querySelector('b').textContent=msg;var n=o.querySelector('input');if(val===null)n.hidden=true;else n.value=val;
   o.querySelector('#dn').onclick=function(){o.remove()};
   o.querySelector('#dy').onclick=function(){var v=+n.value;if(val!==null&&!(v>0))return n.focus();o.remove();cb(v,pay?sel.value:'')};
@@ -537,7 +551,7 @@ function ccDraw(){
 }
 Object.assign(EN,{'মেয়াদ বাকি ':'Days left: ','কার্ড বিল পরিশোধ':'Card bill payment','কার্ডের বাকি বিল ':'Card bill due ','লিমিট ':'Limit ','সময় পার হয়েছে: ':'Overdue: ','দিন':'days','ক্রেডিট কার্ড বিল':'Credit card bill','ক্যালেন্ডারে যোগ করুন':'Add to calendar','পরিশোধ করুন':'Pay'});
 function ccPay(a){ask(tx('কত শোধ করলেন?')+' (€'+a.toFixed(2)+')',a.toFixed(2),function(v,m){
-  items.push({id:Date.now(),type:'ccpay',date:today,amt:Math.min(v,a),cat:'ক্রেডিট কার্ড বিল',note:'',pm:m});localStorage.setItem('pt-paym',m);$('mon').value=today.slice(0,7);save();render()},'in')}
+  items.push({id:Date.now(),type:'ccpay',date:today,amt:Math.min(v,a),cat:'ক্রেডিট কার্ড বিল',note:'',pm:m});localStorage.setItem('pt-paym',m);$('mon').value=today.slice(0,7);save();render()},'bank')}
 $('ccpayb').onclick=function(){var a=Math.round(ccBills().reduce(function(t,x){return t+x.amt},0)*100)/100;if(a>0)ccPay(a)};
 $('ccset').onclick=function(){ask(tx('ক্রেডিট কার্ডের মোট লিমিট (€)'),localStorage.getItem('pt-cclim')||'',function(v){localStorage.setItem('pt-cclim',v);render()})};
 // Running balances up to a date (all entries by default)
@@ -546,7 +560,7 @@ function totals(upto){
   items.forEach(function(i){
     if(i.date>upto)return;
     // Lending takes money out; borrowing from a person or bank puts money in.
-    var loan=i.type==='due'&&i.cat==='ধার দিয়েছি'?-1:i.type==='debt'&&['বন্ধু/আত্মীয়','ব্যাংক/লোন','ব্যক্তিগত ধার'].indexOf(i.cat)>=0?1:0;
+    var loan=i.type==='due'&&i.cat==='ধার দিয়েছি'?-1:i.type==='debt'&&i.got&&['বন্ধু/আত্মীয়','ব্যাংক/লোন','ব্যক্তিগত ধার'].indexOf(i.cat)>=0?1:0;
     if(loan&&i.pm==='debit')bank+=loan*i.amt;
     if(loan&&i.pm==='cash'&&(!set||i.id>set.id))cash+=loan*i.amt;
     if(i.pb&&(i.type==='due'||i.type==='debt')){var sg=i.type==='due'?1:-1;bank+=sg*(i.pb.debit||0);if(!set||i.id>set.id)cash+=sg*(i.pb.cash||0)}
@@ -588,7 +602,7 @@ function render(){
     if(i.type==='debt')extra='<small>'+tx('শোধ ')+'€'+(i.back||0)+' · '+tx('বাকি ')+'€'+(i.amt-(i.back||0))+'</small>';
     var act=i.type==='debt'&&(i.back||0)<i.amt?'<button class="x" data-a="pay" data-id="'+i.id+'">শোধ দিলাম</button> &nbsp; ':i.type==='due'&&!i.paid?'<button class="x" data-a="paid" data-id="'+i.id+'">পেয়েছি ✓</button> &nbsp; ':'';
     var st=i.type==='due'&&i.paid?' (পরিশোধ)':i.type==='debt'&&(i.back||0)>=i.amt?' (পরিশোধ)':'';
-    return '<div class="li"><div><span class="tag" style="color:'+color[i.type]+'">'+tx(lbl[i.type])+tx(st)+'</span>'+(i.who?'<b class="'+(done?'done':'')+'">'+esc(i.who)+'</b> · ':'')+tx(i.cat)+'<small>'+sub+'</small>'+pmTags(i)+extra+'<small>🕒 '+stamp(i)+'</small></div><div class="amt" style="color:'+color[i.type]+'">'+sign(i.type)+eur(i.amt)+'</div><div class="acts">'+'<button type="button" class="x rcb" data-rc="'+i.id+'"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M10 3h4v8h4l-6 6-6-6h4zM5 19h14v2.5H5z"/></svg>'+(lang==='bn'?'রসিদ':lang==='pt'?'Recibo':'Receipt')+'</button> &nbsp; '+act+((i.type==='due'&&(i.paid||i.back>0))||(i.type==='debt'&&i.back>0)?'<button class="x" data-a="unpay" data-id="'+i.id+'">'+tx(i.type==='due'?'টাকা পাইনি, ফিরিয়ে আনুন':'শোধ হয়নি, ফিরিয়ে আনুন')+'</button> &nbsp; ':'')+'<button class="x" data-a="edit" data-id="'+i.id+'">'+tx('এডিট')+'</button> &nbsp; <button class="x" data-a="del" data-id="'+i.id+'">মুছুন</button></div></div>';
+    return '<div class="li"><div><span class="tag" style="color:'+color[i.type]+'">'+tx(lbl[i.type])+tx(st)+'</span>'+(i.who?'<b class="'+(done?'done':'')+'">'+esc(i.who)+'</b> · ':'')+tx(i.cat)+'<small>'+sub+'</small>'+pmTags(i)+extra+'<small>🕒 '+stamp(i)+'</small></div><div class="amt" style="color:'+color[i.type]+'">'+sign(i.type)+eur(i.amt)+'</div><div class="acts">'+'<button type="button" class="x rcb" data-rc="'+i.id+'"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M10 3h4v8h4l-6 6-6-6h4zM5 19h14v2.5H5z"/></svg>'+(lang==='bn'?'রসিদ':lang==='pt'?'Recibo':'Receipt')+'</button> &nbsp; '+act+((i.type==='due'&&(i.paid||i.back>0))||(i.type==='debt'&&i.back>0)?'<button class="x" data-a="unpay" data-id="'+i.id+'">'+tx(i.type==='due'?'টাকা পাইনি, ফিরিয়ে আনুন':'শোধ হয়নি, ফিরিয়ে আনুন')+'</button> &nbsp; ':'')+(i.type==='debt'&&['বন্ধু/আত্মীয়','ব্যাংক/লোন','ব্যক্তিগত ধার'].indexOf(i.cat)>=0?'<button class="x" data-a="got" data-id="'+i.id+'">'+tx(i.got?'✓ টাকা ব্যালেন্সে যোগ আছে (বাদ দিন)':'টাকা ব্যালেন্সে যোগ নেই (যোগ করুন)')+'</button> &nbsp; ':'')+'<button class="x" data-a="edit" data-id="'+i.id+'">'+tx('এডিট')+'</button> &nbsp; <button class="x" data-a="del" data-id="'+i.id+'">মুছুন</button></div></div>';
   }).join(''):'<div class="empty">এই মাসে এখনও কিছু লেখা হয়নি। উপরের ফর্ম থেকে যোগ করুন।</div>';
 }
 function h(s){var a=0xdeadbeef,b=0x41c6ce57;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)}
@@ -1769,6 +1783,14 @@ function syncSplit(){
 }
 document.addEventListener('change',function(e){if(e.target.tagName==='SELECT')syncSplit()});
 document.addEventListener('click',function(){setTimeout(syncSplit,0)});
+Object.assign(EN,{'ধারের টাকা হাতে/ব্যাংকে পেয়েছি (ব্যালেন্সে যোগ হবে)':'I received this money (add to balance)','✓ টাকা ব্যালেন্সে যোগ আছে (বাদ দিন)':'✓ Added to balance (remove)','টাকা ব্যালেন্সে যোগ নেই (যোগ করুন)':'Not in balance (add)'});
+(function(){
+  var l=document.createElement('label');l.id='gotw';l.style.cssText='display:flex;gap:8px;align-items:center;grid-column:1/-1;margin:6px 0';
+  l.innerHTML='<input type="checkbox" id="got" style="width:22px;height:22px;flex:none"><span></span>';
+  var p=$('pmt').closest('label')||$('pmt');p.insertAdjacentElement('afterend',l);
+  function show(){l.lastChild.textContent=tx('ধারের টাকা হাতে/ব্যাংকে পেয়েছি (ব্যালেন্সে যোগ হবে)');l.style.display=tab==='debt'?'flex':'none'}
+  show();document.addEventListener('click',function(){setTimeout(show,0)});
+})();
 // outermost guard, added after every other save wrapper
 (function(){var s=save;save=function(){
   var bad=window.splitBad,c=+window.splitC||0;window.splitBad=0;
